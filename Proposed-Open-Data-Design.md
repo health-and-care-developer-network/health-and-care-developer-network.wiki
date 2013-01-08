@@ -1,25 +1,23 @@
 # Logical Stack components
 
 ## Triplestore
-The choice of triplestore is 4store. This is available as Ubuntu package, in the Ubuntu package manager, that runs on the 64-bit Windows Azure Linux VM. The tooling is straight forward and works without difficulty with curl. The store itself is designed to work with graph data - it is not a relational database wrapper. The store is also capable of being used in a cluster based on distributed hashing, although since it uses Multicast-DNS for this, some sort of ipsec / VPN would be required.
+The choice of triplestore is [4store](http://4store.org/). This is available as Ubuntu package, in the Ubuntu package manager, that runs on the 64-bit Windows Azure Linux VM. The tooling is straight forward and works without difficulty with curl. The store itself is designed to work with graph data - it is not a relational database wrapper. The store is also capable of being used in a cluster based on distributed hashing, although since it uses Multicast-DNS for this, some sort of ipsec / VPN would be required.
 
-Data is trivially imported using HTTP (a one-line curl put) or command line tools (seem unnecessary), and may also be updated incrementally using curl.
+Data is trivially imported using HTTP ([a one-line curl put](http://4store.org/trac/wiki/SparqlServer#ReplacedatawithPUT)) or command line tools (seem unnecessary), and may also be [http://4store.org/trac/wiki/SparqlServer#AppenddatawithPOST](updated incrementally) using curl.
 
 ## SPARQL Endpoint
-The 4store triplestore provides effective SPARQL 1.1 endpoints. It provides SPARQL 1.1 update support, best exploited using tools such as curl. Additionally, there is support for adding CORS (Cross-Origin Resource Sharing) headers to the SPARQL http output, which are needed by some web browser plugins. Setting up a SPARQL endpoint for the very first time involves just 4 command line actions.
+The 4store triplestore provides effective SPARQL 1.1 endpoints. It provides SPARQL 1.1 update support, best exploited using tools such as curl. Additionally, there is support for adding CORS (Cross-Origin Resource Sharing) headers to the SPARQL http output, which may be needed by some web browser javascript libraries. Setting up a SPARQL endpoint for the very first time involves just 4 command line actions.
 
 ## Linked Data API
-To make triplestore data accessible to web developers, the open source community (significantly influenced by data.gov.uk) have developed the Linked Data API. The most commonly used implementation of this is [Elda](http://code.google.com/p/elda/).
+To make triplestore data accessible to web developers, the open source community (significantly influenced by data.gov.uk) have developed the [Linked Data API](http://code.google.com/p/linked-data-api/). The most commonly used implementation of this is [Elda](http://code.google.com/p/elda/). ([Documentation](http://elda.googlecode.com/hg/deliver-elda/src/main/webapp/lda-assets/docs/E1.2.16-index.html))
 
 Using Elda gives us a complete website look-and-feel that is identical to [education.data.gov.uk](http://education.data.gov.uk/doc/school) and similar websites.
-
-([Documentation](http://elda.googlecode.com/hg/deliver-elda/src/main/webapp/lda-assets/docs/E1.2.16-index.html))
 
 ## Data manipulation tooling
 Converting formats can be done by using a combination of Elda, 4store, and, if necessary, tools such as rdfpipe or raptor (both of which are packaged for ubuntu and require no additional changes as known).
 
 # Proxy
-The SPARQL endpoints and 
+The SPARQL endpoints and Linked Data endpoints are exposed on different ports. They have sub-urls which should not be generally accessible, and update URLs / HTTP methods, which need a degree of access control.
 
 # Complexities
 ## 4store specific
