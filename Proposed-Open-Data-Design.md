@@ -14,10 +14,16 @@ To make triplestore data accessible to web developers, the open source community
 Using Elda gives us a complete website look-and-feel that is identical to [education.data.gov.uk](http://education.data.gov.uk/doc/school) and similar websites.
 
 ## Data manipulation tooling
-Converting formats can be done by using a combination of Elda, 4store, and, if necessary, tools such as rdfpipe or raptor (both of which are packaged for ubuntu and require no additional changes as known).
+Converting formats can be done by using a combination of Elda, 4store, and, if necessary, tools such as [rdfpipe](http://manpages.ubuntu.com/manpages/lucid/man1/rdfpipe.1.html) or [rapper](http://librdf.org/raptor/rapper.html) (both of which are packaged for ubuntu.
 
-# Proxy
-The SPARQL endpoints and Linked Data endpoints are exposed on different ports. They have sub-urls which should not be generally accessible, and update URLs / HTTP methods, which need a degree of access control.
+## Reverse Proxy
+The SPARQL endpoints and Linked Data endpoints are exposed on different TCP ports. They have sub-urls which should not be generally accessible, and update URLs / HTTP methods, which need a degree of access control. As such, they need to site behind a reverse-proxy. nginx would be a pragmatic choice.
+
+## Caching
+SPARQL queries can be expensive, and the data changes infrequently. A simple solution is to augment, with a reverse proxy, endpoint results with standard HTTP headers - allowing clients to locally cache effectively. [nginx](http://nginx.com/) fulfils this role.
+
+## Content Distribution Network (CDN): *NO OPTION AVAILABLE*
+A Content Distribution Network allows local national caching, reducing server load and making results re-usable amongst many developers. Windows Azure apparently provides a CDN solution, but unfortunately only for static content (unlike Amazon).
 
 # Complexities
 ## 4store specific
@@ -25,6 +31,9 @@ The ubuntu 4store package does not have integrations with Ubuntu upstart (necess
 
 ## elda specific
 Elda wraps jetty, and does so by customising jetty's (slightly bizarre) 'package structure'. Elda will need build scripting to create a deployable package and configuration, as it does not exist in ubuntu's package manager.
+
+## nginx
+Some degree of configuration packaging is needed to add ubuntu upstart jobs. Raphael Cohn has done this previously.
 
 ## elda and 4store
 Both of these services expose HTTP paths that should be hidden from public view. This is best achieved by using a proxy. Nginx would work well in this regard - and could also act as a reverse cache.
