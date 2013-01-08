@@ -9,9 +9,11 @@ Data is trivially imported using HTTP (a one-line curl put) or command line tool
 The 4store triplestore provides effective SPARQL 1.1 endpoints. It provides SPARQL 1.1 update support, best exploited using tools such as curl. Additionally, there is support for adding CORS (Cross-Origin Resource Sharing) headers to the SPARQL http output, which are needed by some web browser plugins. Setting up a SPARQL endpoint for the very first time involves just 4 command line actions.
 
 ## Linked Data API
-To make triplestore data accessible to web developers, the open source community (significantly influenced by data.gov.uk) have developed the Linked Data API. The most commonly used implementation of this is Elda.
+To make triplestore data accessible to web developers, the open source community (significantly influenced by data.gov.uk) have developed the Linked Data API. The most commonly used implementation of this is [Elda](http://code.google.com/p/elda/).
 
 Using Elda gives us a complete website look-and-feel that is identical to [education.data.gov.uk](http://education.data.gov.uk/doc/school) and similar websites.
+
+([Documentation](http://elda.googlecode.com/hg/deliver-elda/src/main/webapp/lda-assets/docs/E1.2.16-index.html))
 
 ## Data manipulation tooling
 Converting formats can be done by using a combination of Elda, 4store, and, if necessary, tools such as rdfpipe or raptor (both of which are packaged for ubuntu and require no additional changes as known).
