@@ -4,16 +4,25 @@ The build uses orogeny, a self-parallelising build tool for java. It assumes JDK
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
 
-## Mac OS X
+## OS Specific
+### Mac OS X
 Open a terminal and paste at the prompt:-
 
     curl -fsSkL https://raw.github.com/health-and-care-developer-network/health-and-care-developer-network/master/source/build/prepare-to-build/prepare-mac-os-x | bash
 
-## Linux Debian or Ubuntu
+### Linux Debian or Ubuntu
 _The build assumes Ubuntu 12.04 LTS_
 At a shell login or terminal prompt, paste:-
 
     curl -fsSkL https://raw.github.com/health-and-care-developer-network/health-and-care-developer-network/master/source/build/prepare-to-build/prepare-linux-debian-or-ubuntu | bash
+
+## Setting up package keys
+
+At a shell login or terminal prompt, paste:-
+
+    source/build/prepare-to-build/create-keyring-with-key hdn USER
+
+where `USER` is a user name that makes that in package files.
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
