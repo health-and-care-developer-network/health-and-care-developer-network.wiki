@@ -22,7 +22,7 @@ At a shell login or terminal prompt, paste:-
 
     source/build/prepare-to-build/create-keyring-with-key hdn USER
 
-where `USER` is a user name that makes that in package files.
+where `USER` is a user name that makes that in package files. If you already have keys on another machine, you should rsync its `source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private`.
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
