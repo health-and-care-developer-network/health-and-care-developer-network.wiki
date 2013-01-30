@@ -70,3 +70,18 @@ The structure of the build outputs is as follows:-
 13. Same as 8.
 14. Different to 5. Contains the source of this module and all it module dependencies, including any generate source.
 15. Same as 10.
+
+# Build Maintenance
+
+## Building for Release
+Iterating a large number of git changelog events is very slow, so the build only iterates those from a known good last version. This uses a file, `source/build/package-templates/last-released-commit`. To update this file:-
+* make sure you have nothing to commit or add.
+* then run the file `source/build/prepare-to-build/change-last-released-commit.`
+* check in
+
+## Fixing a dirty build
+Occasionally, build output 'dirties' the repository by mistake. To rectify this, paste at the root when the working directory is the repository's root:-
+
+    git checkout -- .
+
+*Be careful!* This will delete any outstanding changes.
