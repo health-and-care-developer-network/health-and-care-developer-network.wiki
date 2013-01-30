@@ -22,6 +22,13 @@ To build, make sure you have no outstanding git changes. At a terminal prompt, m
 
 Where `TASK_NAME` is the name of a build task. Note the use of single quotes - this allows the use of build tasks with spaces in them.
 
+# Building on a Server
+
+1. ssh onto the server
+2. `cd ~/Documents/health-and-care-developer-network`
+3. `git pull`
+4. `./build`
+
 ## Common build tasks
 
 * `compile MODULE` where `MODULE` is then name of a module. This compiles a module as a jar, and all its dependencies, zips up its source and then makes sure its manifest has a class path incorporating its dependencies.
