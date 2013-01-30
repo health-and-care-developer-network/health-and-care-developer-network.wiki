@@ -1,5 +1,5 @@
 # Technology
-The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic).
+The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
@@ -20,16 +20,53 @@ To build, make sure you have no outstanding git changes. At a terminal prompt, m
 
     ./build 'TASK_NAME'
 
-Where TASK_NAME is the name of a build task. Note the use of single quotes - this allows the use of build tasks with spaces in them.
+Where `TASK_NAME` is the name of a build task. Note the use of single quotes - this allows the use of build tasks with spaces in them.
 
 ## Common build tasks
 
-* `executables` - this will build all modules, jar them and their sources, and then create a special folder of standalone executable jars with dependencies embedded. These jars are designed to run with java as simply as possible:-
+* `compile MODULE` where `MODULE` is then name of a module. This compiles a module as a jar, and all its dependencies, zips up its source and then makes sure its manifest has a class path incorporating its dependencies.
+* `executables` - this will build all modules and their dependencies that give rise to an executable, jar them and their sources, and then create a special folder of standalone executable jars with dependencies embedded.
+* `packages` - this is the 'ultimate' build task that builds all other dependencies. Unfortunately, since it uses the debian packaging tools, it will only run successfully on Debian/Linux.
 
-    java -jar XXXX.jar
+# Build Outputs
 
-Where XXXX is the name of the jar file.
+## Structure
+The structure of the build outputs is as follows:-
 
-# Building on a Server
+    <root>/
+          intellij/ - 1
+                    out/
+                                 production/
+                                             MODULE_NAME/ - 2
+                                 test/
+                                             MODULE_NAME/
+          release/ - 3
+                    MODULE_NAME/
+                                 generatedSource/ - 4
+                                 MODULE_NAME.source.zip - 5
+                                 classes/ - 6
+                                 distribution/ - 7
+                                                        MODULE_NAME.jar - 8
+                                                        EXTERNAL_DEPENDENCY.jar [0 .. n] - 9
+                                                        MODULE_DEPENDENCY.jar [0 .. n] - 10
+                    EXECUTABLE/ - 11
+                                 EXECUTABLE.jar - 12
+                                 EXECUTABLE-without-dependencies.jar - 13
+                                 EXECUTABLE.source.jar - 14
+                                 EXTERNAL_DEPENDENCY.jar [0 .. n] - 15
 
-curl -fsSkL https://raw.github.com/health-and-care-developer-network/health-and-care-developer-network/master/source/build/prepare-to-build/prepare-linux-debian-or-ubuntu | bash
+1. This is not produced by the build, but is the structure used by IntelliJ when compiling code. This folder is set to be ignored by `.gitignore`.
+2. IntelliJ places compiled java classes under this path, with the hierarchy reflecting java package names.
+3. This is produced by the build, and is set to be ignored by `.gitignore`.
+4. Currently empty - a place to put any generated source.
+5. Contains a zip of all the source for this module only, including any generated source.
+6. Contains compiled java classes for this module only, with a folder hierarchy reflecting java package names.
+7. Contains the 'distribution' - compiled java jars suitable for use by third parties.
+8. Contains a jar, with a class path embedded, of this modules class files only.
+9. Third party libraries this module depends on that where originally in `library\`, eg `jopt-simple-4.4.jar`
+10. Compiled modules this module depends on - and their dependencies. These will be the same as the those in their own `distribution` folders.
+11. Executables, conventionally starting as `hdn-`, eg `hdn-client-rats`.
+12. Despite a naming similarity, different to 8. Instead, this is a complete standalone jar, suitable for running with `java -jar`, eg `java -jar EXECUTABLE.jar`. Use the `--help` switch to see options.
+13. Same as 8.
+14. Different to 5. Contains the source of this module and all it module dependencies, including any generate source.
+15. Same as 10.
