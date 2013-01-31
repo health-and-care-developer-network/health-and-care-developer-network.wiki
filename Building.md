@@ -25,7 +25,13 @@ At a shell login or terminal prompt, paste:-
 where `USER` is a user name that makes that in package files and EMAIL is your email. If you already have keys on another machine, you should rsync its `source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private`.
 
 ### _Warning_
-On some virtual servers, particularly those running on Azure, there may not be enough entropy to generate keys. This is particularly acute with `gnupg`, because it uses `/dev/random`, rather than `/dev/urandom`. There are some hideous workarounds for this. One day I'll write a program to feed random data into `/dev/random`...
+On some virtual servers, particularly those running on Azure, there may not be enough entropy to generate keys. This is particularly acute with `gnupg`, because it uses `/dev/random`, rather than `/dev/urandom`.
+
+If you have a locally created key using `create-keyring-with-key`, you can rsync it on to the box:-
+
+    rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/ USER@SERVER:Documents/health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/
+
+Where `USER` is the user on the server, and `SERVER` is the Azure server.
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
