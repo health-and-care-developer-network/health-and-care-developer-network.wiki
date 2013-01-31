@@ -48,7 +48,7 @@ A typical build output fail might contain lines like:-
 	stderr:debuild: fatal error at line 1271:
 	stderr:running debsign failed
 
-In this case, one could run `create-keyring-with-key hdn "Health and Care Developer Network (Raphael Cohn)" "raphael.cohn@stormmq.com"` and rebuild.
+In this case, one could run `create-keyring-with-key hdn "Health and Care Developer Network (Raphael Cohn)" "health-and-care-developer-network@stormmq.com"` and rebuild.
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
