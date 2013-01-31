@@ -1,7 +1,7 @@
 # Technology
 The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
-The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using `apt-ftparchive` or `reprepro`.
+The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using [apt-frparchive](http://cihar.com/publications/misc/debian-repository-howto/) or `reprepro`. These tools make managing staged deployments easier, but one still has to import and trust keys, so they add nothing much to local deployment.
 
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
