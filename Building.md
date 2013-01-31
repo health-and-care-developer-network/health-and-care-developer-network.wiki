@@ -1,6 +1,8 @@
 # Technology
 The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
+The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using `apt-ftparchive` or `reprepro`.
+
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
 
@@ -96,12 +98,16 @@ The structure of the build outputs is as follows:-
                                  EXECUTABLE-without-dependencies.jar - 13
                                  EXECUTABLE.source.jar - 14
                                  EXTERNAL_DEPENDENCY.jar [0 .. n] - 15
-                    packages/ - 16
-                                 PACKAGE_ARCH.deb - 17
-                                 PACKAGE_ARCH.changes - 18
-                    changelog-templates/ - 19
-                                 changelog.template - 20
-                                 NEWS.template - 21
+                    changelog-templates/ - 16
+                                 changelog.template - 17
+                                 NEWS.template - 18
+                    packages/ - 19
+                                 PACKAGE_ARCH.deb - 20
+                                 PACKAGE_ARCH.changes - 21
+                                 Packages - 22
+                                 Packages.gz - 22
+                                 Packages.bz2 - 22
+                                 hdn.sources.list - 23
 
 1. This is not produced by the build, but is the structure used by IntelliJ when compiling code. This folder is set to be ignored by `.gitignore`.
 2. IntelliJ places compiled java classes under this path, with the hierarchy reflecting java package names.
@@ -118,12 +124,14 @@ The structure of the build outputs is as follows:-
 13. Same as 8.
 14. Different to 5. Contains the source of this module and all it module dependencies, including any generate source.
 15. Same as 10.
-16. Creates by the `packages` task, this folder contains compiled debian packages, 17 and signed changes files 18 (named similarly to those in package-templates, but with version stamps and architecture stamps; one source package-template may produce several binary packages here)
-17. Binary debian packages
-18. Signed changes files, suitable for upload to a Debian repository manager
-19. Produces by the `generate changelog` task, this folder contains templated changelogs for packages contain a git revision history, truncated by the last-commit file (see later).
-20. Changelog template for changelog in a debian package
-21. Changelog tempalte for NEWS in a debian package
+16. Produces by the `generate changelog` task, this folder contains templated changelogs for packages contain a git revision history, truncated by the last-commit file (see later).
+17. Changelog template for changelog in a debian package
+18. Changelog tempalte for NEWS in a debian package
+19. Created by the `packages` task, this folder contains compiled debian packages, 20 and signed changes files 21 (named similarly to those in package-templates, but with version stamps and architecture stamps; one source package-template may produce several binary packages here)
+20. Binary debian packages
+21. Signed changes files, suitable for upload to a Debian repository manager
+22. This file, and the .gz and .bz2 variants, are a Packages file suitable for use by a local apt repository
+23. An apt sources.list snippet, suitable for linking to `/etc/apt/sources.list.d` to create a local, insecure repository. It can be linked in by using `sudo ln -s /home/HCDNAdmin/Documents/health-and-care-developer-network/source/build/build/../../../release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list` and then `sudo apt-get update`.
 
 # Build Maintenance
 
