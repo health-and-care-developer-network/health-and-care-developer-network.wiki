@@ -24,6 +24,9 @@ At a shell login or terminal prompt, paste:-
 
 where `USER` is a user name that makes that in package files and EMAIL is your email. If you already have keys on another machine, you should rsync its `source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private`.
 
+### _Warning_
+On some virtual servers, particularly those running on Azure, there may not be enough entropy to generate keys. This is particularly acute with `gnupg`, because it uses `/dev/random`, rather than `/dev/urandom`. There are some hideous workarounds for this. One day I'll write a program to feed random data into `/dev/random`...
+
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
 
