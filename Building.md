@@ -31,7 +31,9 @@ If you have a locally created key using `create-keyring-with-key`, you can rsync
 
     rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/ USER@SERVER:Documents/health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/
 
-Where `USER` is the user on the server, and `SERVER` is the Azure server.
+Where `USER` is the user on the server, and `SERVER` is the Azure server, eg
+
+    rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/ HCDNAdmin@hcdn-services-dev.cloudapp.net:Documents/health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
@@ -42,7 +44,7 @@ Where `TASK_NAME` is the name of a build task. Note the use of single quotes - t
 
 # Building on a Server
 
-1. ssh onto the server
+1. ssh onto the server, eg `ssh HCDNAdmin@hcdn-services-dev.cloudapp.net`
 2. `cd ~/Documents/health-and-care-developer-network`
 3. `git pull`
 4. `./build`
