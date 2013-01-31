@@ -24,7 +24,7 @@ At a shell login or terminal prompt, paste:-
 
 where `USER` is a user name that makes that in package files and EMAIL is your email. If you already have keys on another machine, you should rsync its `source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private`.
 
-### _Warning_
+### _Warning 1_
 On some virtual servers, particularly those running on Azure, there may not be enough entropy to generate keys. This is particularly acute with `gnupg`, because it uses `/dev/random`, rather than `/dev/urandom`.
 
 If you have a locally created key using `create-keyring-with-key`, you can rsync it on to the box:-
@@ -34,6 +34,23 @@ If you have a locally created key using `create-keyring-with-key`, you can rsync
 Where `USER` is the user on the server, and `SERVER` is the Azure server, eg
 
     rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/ HCDNAdmin@hcdn-services-dev.cloudapp.net:Documents/health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/
+
+### _Warning 2_
+The build uses debian package maintenance tools (unsurprsingly, as we deploy onto Ubuntu). These need to be signed. By default, packages are signed using a key in the keyring (above) with the same name as the last user to commit to git on the branch being built. If you get a build error like 'secret key not available'*, this is because `gpg` can't find this user in the private keyring. To fix this, either (a) add a key with the same name and email (using `create-keyring-with-key` - this can be run against an existing keyring) and re-build, or (b) ...
+
+* A typical build output fail might contain lines like:-
+
+	stdout:Now signing changes and any dsc files...
+	stdout: signfile hdn-template_2013.01.31.1057_amd64.changes Health and Care Developer Network (Raphael Cohn) <health-and-care-developer-network@stormmq.com>
+	stdout:gpg: skipped "Health and Care Developer Network (Raphael Cohn) <health-and-care-developer-network@stormmq.com>": secret key not available
+	stdout:gpg: /tmp/debsign.ruVPQWun/hdn-template_2013.01.31.1057_amd64.changes: clearsign failed: secret key not available
+	stdout:debsign: gpg error occurred!  Aborting....
+	stderr:debuild: fatal error at line 1271:
+	stderr:running debsign failed
+
+In this case, one could run `create-keyring-with-key hdn "Health and Care Developer Network (Raphael Cohn)" "raphael.cohn@stormmq.com"`.
+
+Health and Care Developer Network (Raphael Cohn) <health-and-care-developer-network@stormmq.com>
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
