@@ -36,9 +36,9 @@ Where `USER` is the user on the server, and `SERVER` is the Azure server, eg
     rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/ HCDNAdmin@hcdn-services-dev.cloudapp.net:Documents/health-and-care-developer-network/source/build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/
 
 ### _Warning 2_
-The build uses debian package maintenance tools (unsurprsingly, as we deploy onto Ubuntu). These need to be signed. By default, packages are signed using a key in the keyring (above) with the same name as the last user to commit to git on the branch being built. If you get a build error like 'secret key not available'*, this is because `gpg` can't find this user in the private keyring. To fix this, either (a) add a key with the same name and email (using `create-keyring-with-key` - this can be run against an existing keyring) and re-build, or (b) ...
+The build uses debian package maintenance tools (unsurprsingly, as we deploy onto Ubuntu). These need to be signed. By default, packages are signed using a key in the keyring (above) with the same name as the last user to commit to git on the branch being built. If you get a build error like 'secret key not available' (_see below_), this is because `gpg` can't find this user in the private keyring. To fix this, either (a) add a key with the same name and email (using `create-keyring-with-key` - this can be run against an existing keyring) and re-build, or (b) ...
 
-* A typical build output fail might contain lines like:-
+A typical build output fail might contain lines like:-
 
 	stdout:Now signing changes and any dsc files...
 	stdout: signfile hdn-template_2013.01.31.1057_amd64.changes Health and Care Developer Network (Raphael Cohn) <health-and-care-developer-network@stormmq.com>
