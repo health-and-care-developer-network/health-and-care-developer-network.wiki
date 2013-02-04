@@ -209,7 +209,7 @@ Endpoints can run standalone but are intended to be deployed with other componen
 * hdn-services - installs the ELDA, 4store and GS1-Server endpoints and provides a reverse proxy configuration for them. Installs the firewall, smtp, etc.
 
 ### Clients
-These provide debian packages of java jars along with simple wrapper scripts so that they can run as native linux commands.
+These provide debian packages of java jars along with simple wrapper scripts so that they can run as native linux commands. Also bundle the source code.
 * hdn-gs1-client
 * hdn-dts-out
 * hdn-dts-read
