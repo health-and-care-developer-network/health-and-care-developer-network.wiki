@@ -214,3 +214,4 @@ These provide debian packages of java jars along with simple wrapper scripts so 
 * hdn-dts-out
 * hdn-dts-read
 * hdn-dts-rats
+* hdn-number-client - client to validate NHS numbers and generate NHS numbers check digits
