@@ -147,3 +147,25 @@ Occasionally, build output 'dirties' the repository by mistake. To rectify this,
     git checkout -- .
 
 *Be careful!* This will delete any outstanding changes.
+
+# Understanding Packaging
+Packaging uses `package-templates` in `source/build/package-templates`:-
+
+    /
+     changelog.template - 1
+     NEWS.template - 2
+     last-released-commit - 3
+     SOURCE_PACKAGE_NAME/ - 4
+                         BINARY_PACKAGE_NAME/ [1..n] - 5
+                                              <FHS template> - 6
+                                                     .hg.emptyfolder - 7
+                                                     /usr/share/BINARY_PACKAGE_NAME/diversions/ - 8
+     compay, conffiles, control, copyright, lintian-overrides, postinst, prerm, preinst, postrm, rules, etc - 9
+
+1. A template to provide the binary packages' changelog, built using git check in messages. If there is a file `changelog` in `SOURCE_PACKAGE_NAME`, it is not used.
+2. A template to provide the binary packages' NEWS. If there is a file `NEWS` in `SOURCE_PACKAGE_NAME`, it is not used.
+3. A file to truncate the git changelog (a large changelog slows the build to a crawl) to a known good point - typically the last major release made.
+4. As named
+5. A source packages builds one or more binary packages. Typically there is only one, and it is named the same as the source package.
+6. 
+      
