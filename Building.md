@@ -1,7 +1,7 @@
 # Technology
 The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
-The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using [apt-frparchive](http://cihar.com/publications/misc/debian-repository-howto/) or `reprepro`. These tools make managing staged deployments easier, but one still has to import and trust keys, so they add nothing much to local deployment.
+The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using [apt-ftparchive](http://cihar.com/publications/misc/debian-repository-howto/) or `reprepro`. These tools make managing staged deployments easier, but one still has to import and trust keys, so they add nothing much to local deployment.
 
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
@@ -149,6 +149,8 @@ Occasionally, build output 'dirties' the repository by mistake. To rectify this,
 *Be careful!* This will delete any outstanding changes.
 
 # Understanding Packaging
+
+## Package Templates
 Packaging uses `package-templates` in `source/build/package-templates`:-
 
     /
@@ -171,4 +173,44 @@ Packaging uses `package-templates` in `source/build/package-templates`:-
 7. Since git, mercurial _et al_ do not support empty folders (a silly design decision by Linus, but such is the C OS programming perspective), one can force the check in of an empty folder by putting a hidden file called `.hg.emptyfolder` inside it. The build system knows to ignore these.
 8. Occasionally, one needs to divert files installed by other packages (eg Jetty's config). The file to replace the diverted file is placed under this root. So to divert `/etc/default/jetty`, place a file in `PACKAGE_NAME/usr/share/PACKAGE_NAME/diversions/etc/default/jetty`, and use `postinst` and `preinst` to manage it (see the `hdn-jetty` files for examples of how to do this).
 9. Standard debian files for package management.
-      
+
+## Packages Designed
+Packages are prefixed `hdn-` to avoid conflicts with those already in Debian / Ubuntu. If a package needs to be made to replace one in debian, this is also the preferred way to avoid future upgrade conflicts (eg for nginx). Binaries are typically prefixed `hdn-` for similar reasons.
+
+### Utility Packages
+
+* hdn-template - a small package that provides a binary, `hdn-template`, for simple replacement templating of text files.
+* hdn-jstatd - a small package that provides a proper daemon wrapper and policy file for jstatd. This allows remote monitoring of any java process' heap, etc using visualvm.
+
+### Baseline Packages
+
+* hdn-sysctl - a package providing common sysctl settings suitable for Azure. It also installs dpkg triggers, so that files added to /etc/sysctl.d by dependant packages cause immediate reload of sysctl settings without reboot.
+* hdn-smtp  - a package that installs a dummy MTA (mail transfer agent) so that other packages depending on a mail service do not accidentally install an insecure mail relay.
+* hdn-apt - a package that provides useful wrappers to apt commands (`hdn-apt-` binaries) and also functions used by other package installers (postinst, prerm, etc) so that they can start and stop upstart and init daemons, divert files, etc.
+* hdn-firewall - a comprehensive package wrapping iptables and ip6tables with a robust, locked down firewall profile that by default denies everything in apart from ssh, and everything out apart from DNS and HTTP 9to access Azure's insecure repositories). It also logs all suspicious activity. Provides dpkg triggers so dependant packages (eg hdn-nginx) can install additional rules and have the firewall change. Superior to ifw, etc.
+* hdn-keyring-private - a non-deployed package containing the private keyring used to sign packages (and, if done in the future) repositories.
+
+### Wrappers
+Wrappers wrap standard ubuntu packages and modify config, ensure a suitable dependency graph or fix common problems with them.
+
+* hdn-java-common - provides a common framework for java 7, including a runtime script to record JVM crashes. If needed, this is the place to install overrides of export policy for security.
+* hdn-nginx - customised nginx compilation and configuration with proper upstart daemon.
+* hdn-ssh-server - customisations and dependencies for ssh, including blacklists. If desired, additional ssh config and lockdowns can be deployed with this package (eg to prevent users installing their own trusted keys).
+* hdn-jetty - customisation of jetty with suitable config to avoid port conflicts, etc.
+
+### Endpoints
+Endpoints can run standalone but are intended to be deployed with other components.
+
+* hdn-elda - installs ELDA along with a suitable web.xml configuration. Runs under jetty on port 8000.
+* hdn-4store - wraps 4store, and provides suitable configuration and installation of default RDF data. Runs http (globally, unfortunately) on port 9000
+* hdn-gs1-server - runs the GS1 endpoint as a HTTP server using the Sun framework. Highly efficient single jar deployment.
+
+### Tying it All together
+* hdn-services - installs the ELDA, 4store and GS1-Server endpoints and provides a reverse proxy configuration for them. Installs the firewall, smtp, etc.
+
+### Clients
+These provide debian packages of java jars along with simple wrapper scripts so that they can run as native linux commands.
+* hdn-gs1-client
+* hdn-dts-out
+* hdn-dts-read
+* hdn-dts-rats
