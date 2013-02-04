@@ -202,7 +202,7 @@ Wrappers wrap standard ubuntu packages and modify config, ensure a suitable depe
 Endpoints can run standalone but are intended to be deployed with other components.
 
 * hdn-elda - installs ELDA along with a suitable web.xml configuration. Runs under jetty on port 8000.
-* hdn-4store - wraps 4store, and provides suitable configuration and installation of default RDF data. Runs http (globally, unfortunately) on port 9000
+* hdn-4store - wraps 4store, and provides suitable configuration and installation of default RDF data. Runs http (globally, unfortunately) on port 9000. RDF files are in /usr/share/4store/data
 * hdn-gs1-server - runs the GS1 endpoint as a HTTP server using the Sun framework. Highly efficient single jar deployment.
 
 ### Tying it All together
