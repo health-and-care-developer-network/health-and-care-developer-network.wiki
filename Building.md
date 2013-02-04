@@ -165,7 +165,10 @@ Packaging uses `package-templates` in `source/build/package-templates`:-
 1. A template to provide the binary packages' changelog, built using git check in messages. If there is a file `changelog` in `SOURCE_PACKAGE_NAME`, it is not used.
 2. A template to provide the binary packages' NEWS. If there is a file `NEWS` in `SOURCE_PACKAGE_NAME`, it is not used.
 3. A file to truncate the git changelog (a large changelog slows the build to a crawl) to a known good point - typically the last major release made.
-4. As named
-5. A source packages builds one or more binary packages. Typically there is only one, and it is named the same as the source package.
-6. 
+4. As named. If comparing to the debian package documentation, this is the 'DEBIAN' package root. The build transforms the file structure under here to one rooted `debian/`. This is done to avoid the fundamental flaw in debian's packaging, which defecates onto itself, making source control inordinately hard.
+5. A source packages builds one or more binary packages. Typically there is only one, and it is named the same as the source package. 
+6. A set of folders and files to overlay on to the server's file system. (Standard debian stuff). Permissions and owners are mostly managed via standard Debian 'rules' files.
+7. Since git, mercurial _et al_ do not support empty folders (a silly design decision by Linus, but such is the C OS programming perspective), one can force the check in of an empty folder by putting a hidden file called `.hg.emptyfolder` inside it. The build system knows to ignore these.
+8. Occasionally, one needs to divert files installed by other packages (eg Jetty's config). The file to replace the diverted file is placed under this root. So to divert `/etc/default/jetty`, place a file in `PACKAGE_NAME/usr/share/PACKAGE_NAME/diversions/etc/default/jetty`, and use `postinst` and `preinst` to manage it (see the `hdn-jetty` files for examples of how to do this).
+9. Standard debian files for package management.
       
