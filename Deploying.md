@@ -14,6 +14,8 @@ Deployment does not currently make use of machine profiles, but this would be a 
 4. Make sure apt is up-to-date and the server is current: `sudo apt-get update && sudo apt-get --yes --purge --auto-remove --no-install-recommends apt-get dist-upgrade'. You may have to make decisions about config files and grub. Sorry - that's a flaw in Azure / Ubuntu's cloud-init software.
 4. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
 5. In a terminal prompt, type `sudo ln -s ~/Documents/health-and-care-developer-network/release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list`
+6. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
+7. On Azure, check that the `/etc/hosts` file contains entries for the `SERVER_NAME` and the IPv6 localhosts.
 
 _Note_: Step 4 is not quite perfect. It is possible for a build server to have a different set of referenced packages to the deployment server. This is a weakness in Ubuntu / Debian's deployment system. There are solutions to this, but this is out-of-scope.
 
