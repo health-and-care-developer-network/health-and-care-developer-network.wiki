@@ -52,6 +52,13 @@ A typical build output fail might contain lines like:-
 
 In this case, one could run `create-keyring-with-key hdn "Health and Care Developer Network (Raphael Cohn)" "health-and-care-developer-network@stormmq.com"` and rebuild.
 
+## ITK Static Content
+Currently, the ITK team do not want their outputs in source control. This means one needs to rsync a local copy to the build server, so it can correctly deploy it. For instance, use this at a terminal prompt:-
+
+    rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-services/hdn-services/srv/hdn-nginx/hdn-services/content/itk/ USER@SERVER:Documents/health-and-care-developer-network/source/build/package-templates/hdn-services/hdn-services/srv/hdn-nginx/hdn-services/content/itk/
+
+Where `USER` and `SERVER` are for the remote build server.
+
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
 
