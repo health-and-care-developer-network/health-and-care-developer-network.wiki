@@ -52,12 +52,16 @@ A typical build output fail might contain lines like:-
 
 In this case, one could run `create-keyring-with-key hdn "Health and Care Developer Network (Raphael Cohn)" "health-and-care-developer-network@stormmq.com"` and rebuild.
 
-## ITK Static Content
+## ITK
+### _Static Content_
 Currently, the ITK team do not want their outputs in source control. This means one needs to rsync a local copy to the build server, so it can correctly deploy it. For instance, use this at a terminal prompt:-
 
-    rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-services/hdn-services/srv/hdn-nginx/hdn-services/content/itk/ USER@SERVER:Documents/health-and-care-developer-network/source/build/package-templates/hdn-services/hdn-services/srv/hdn-nginx/hdn-services/content/itk/
+    rsync --exclude=.hg.emptyfolder -a -v health-and-care-developer-network/source/build/package-templates/hdn-itk-documentation/hdn-itk-documentation/srv/hdn-itk-documentation/itk/ USER@SERVER:Documents/health-and-care-developer-network/source/build/package-templates/hdn-itk-documentation/hdn-itk-documentation/srv/hdn-itk-documentation/itk/
 
 Where `USER` and `SERVER` are for the remote build server.
+
+### _ITK Samples WAR Version_
+The build needs to know the version of the itk-samples war to deploy. This is controlled by the configuration variable `ITK_SAMPLES_VERSION` in the header of the `hdn-itk-samples` package's `rules` file (at `health-and-care-developer-network/source/build/package-templates/hdn-itk-samples/rules`).
 
 # Building
 To build, make sure you have no outstanding git changes. At a terminal prompt, make sure you are in the root of the repository, and paste
