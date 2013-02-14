@@ -152,6 +152,9 @@ Usually due to the generate changelog task taking too long. See building for rel
 ## 'clean' task fails with 'can not delete directory'
 Usually due to the build having been done as root or another user to the one you're running as. Try `sudo rm -r ~/Documents/health-and-care-developer-network/release`.
 
+## `cannot stat `/home/HCDNAdmin/Documents/health-and-care-developer-network/source/build/build/../../build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn/*.gpg': Permission denied`
+Or similar. Similar reasons to the clean task failing. In this case, try `sudo chown -R USER:USER ~/Documents/health-and-care-developer-network/source/build/build/../../build/package-templates/hdn-keyring-private/hdn-keyring-private/etc/hdn-keyring-private/hdn` on the files `*.gpg` where `USER` is the build user.
+
 # Build Maintenance
 
 ## Building for Release
