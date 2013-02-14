@@ -144,6 +144,14 @@ The structure of the build outputs is as follows:-
 22. This file, and the .gz and .bz2 variants, are a Packages file suitable for use by a local apt repository
 23. An apt sources.list snippet, suitable for linking to `/etc/apt/sources.list.d` to create a local, insecure repository. It can be linked in by using `sudo ln -s /home/HCDNAdmin/Documents/health-and-care-developer-network/source/build/build/../../../release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list` and then `sudo apt-get update`.
 
+# Build Troubleshooting
+
+## Slow Build
+Usually due to the generate changelog task taking too long. See building for release below for ways to speed this up.
+
+## 'clean' task fails with 'can not delete directory'
+Usually due to the build having been done as root or another user to the one you're running as. Try `sudo rm -r ~/Documents/health-and-care-developer-network/release`.
+
 # Build Maintenance
 
 ## Building for Release
