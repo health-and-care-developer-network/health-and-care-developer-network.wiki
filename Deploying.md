@@ -35,11 +35,12 @@ _Note: A sophisticated user should be able to reduce the steps above if using mu
 #### Configuring to use a remote http repository
 1. Choose the remote repository to use. In this case, we shall call it `HTTP_SERVER`
 2. `ssh` on to the server to be deployed on
-3. Type `
+3. Type `curl -fsSkL http://HTTP_SERVER/repositories/apt/hdn/hdn.sh | bash`
+4. Follow the password prompts
 
 ## Installing the Latest Build Repository
 1. `ssh` on to the build server, or any other server acting as a build archive.
-2. `rsync` the repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/packages/ USER@SERVER:Documents/health-and-care-developer-network/release/packages/ where `USER` is the remote user and `SERVER` is the server to be deployed onto. Note that this command will _not_ delete any existing packages, although they won't be listed as installable packages.
+2. If configured by hand, and only if configured by hand, `rsync` the repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/packages/ USER@SERVER:Documents/health-and-care-developer-network/release/packages/ where `USER` is the remote user and `SERVER` is the server to be deployed onto. Note that this command will _not_ delete any existing packages, although they won't be listed as installable packages.
 3. `sudo apt-get update`
 
 ## Installing a package
