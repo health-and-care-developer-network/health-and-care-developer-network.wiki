@@ -120,7 +120,7 @@ The structure of the build outputs is as follows:-
                                  Packages.bz2 - 22
                                  hdn.sources.list - 23
                     secure-apt-repositories/ - 24
-                                 <repository>/ - 25
+                                 REPOSITORY_NAME/ - 25
                                         apt-ftparchive.config - 26
                                         cache/ - 27
                                         archive/ - 28
@@ -128,7 +128,7 @@ The structure of the build outputs is as follows:-
                                            REPOSITORY_NAME.secure.file.sources.list - 30
                                            REPOSITORY_NAME.secure.http.sources.list - 31
                                            REPOSITORY_NAME.secure.https.sources.list - 32
-                                           REPOSITORY_NAME.sh - 31
+                                           REPOSITORY_NAME.sh - 33
 
 1. This is not produced by the build, but is the structure used by IntelliJ when compiling code. This folder is set to be ignored by `.gitignore`.
 2. IntelliJ places compiled java classes under this path, with the hierarchy reflecting java package names.
@@ -154,7 +154,15 @@ The structure of the build outputs is as follows:-
 22. This file, and the .gz and .bz2 variants, are a Packages file suitable for use by a local apt repository
 23. An apt sources.list snippet, suitable for linking to `/etc/apt/sources.list.d` to create a local, insecure repository. It can be linked in by using `sudo ln -s /home/HCDNAdmin/Documents/health-and-care-developer-network/source/build/build/../../../release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list` and then `sudo apt-get update`.
 24. A location for secure apt repositories, which have been signed.
-25. Each repository is under a different name. Currently, this is 
+25. Each repository is under a different name. Currently, the only one is `hdn`.
+26. The configuration file used by apt-ftparchive to create the repository.
+27. A cache folder used by apt-ftparchive. No further use.
+28. The 'root' of the repository if it is served over http(s) to clients.
+29. A GPG public key that can be imported using `apt-key add` so that this repository is trusted. Exported from the hdn.gpg keyring.
+30. An apt sources list for linking to `/etc/apt/sources.list.d` if using local `file` access to the repository.
+31. As for 30, but for remote `http` access.
+32. As for 31, but for remote `https` access.
+33. A generate shell script that when run with an argument of `file`, `http` or `https`, installs the repository key and apt sources. It does not depend on its location or any of the other files listed above. Suitable for serving over http(s), so that clients can self-add the repository, eg:- `curl -fsSkL http://hcdn-services-dev/repositories/apt/REPOSITORY_NAME/REPOSITORY_NAME.sh | bash`
 
 # Build Troubleshooting
 
