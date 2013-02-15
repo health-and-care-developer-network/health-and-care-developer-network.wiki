@@ -257,16 +257,20 @@ Wrappers wrap standard ubuntu packages and modify config, ensure a suitable depe
 * hdn-nginx - customised nginx compilation and configuration with proper upstart daemon.
 * hdn-ssh-server - customisations and dependencies for ssh, including blacklists. If desired, additional ssh config and lockdowns can be deployed with this package (eg to prevent users installing their own trusted keys).
 * hdn-jetty - customisation of jetty with suitable config to avoid port conflicts, etc.
+* hdn-reverse-proxy - package that customises nginx and provides configuration file plugins in for upstreams (eg jetty) and locations (proxied components)
 
-### Endpoints
-Endpoints can run standalone but are intended to be deployed with other components.
+### Components
+Components are intended to be deployed with each other and the reverse proxy.
 
 * hdn-elda - installs ELDA along with a suitable web.xml configuration. Runs under jetty on port 8000.
 * hdn-4store - wraps 4store, and provides suitable configuration and installation of default RDF data. Runs http (globally, unfortunately) on port 9000. RDF files are in /usr/share/4store/data
 * hdn-gs1-server - runs the GS1 endpoint as a HTTP server using the Sun framework. Highly efficient single jar deployment.
+* hdn-itk-samples - installs ITK's samples.war
+* hdn-itk-documentation - installs ITK's documentation
 
 ### Tying it All together
-* hdn-services - installs the ELDA, 4store and GS1-Server endpoints and provides a reverse proxy configuration for them. Installs the firewall, smtp, etc.
+* hdn-data - installs 4store, its RDFs, ELDA and the itk-documentation
+* hdn-services - installs GS1 server endpoint and itk-samples war
 
 ### Clients
 These provide debian packages of java jars along with simple wrapper scripts so that they can run as native linux commands. Also bundle the source code.
@@ -275,3 +279,6 @@ These provide debian packages of java jars along with simple wrapper scripts so 
 * hdn-dts-read
 * hdn-dts-rats
 * hdn-number-client - client to validate NHS numbers and generate NHS numbers check digits
+* hdn-dbs-request - client to create DBS requests
+* hdn-dbs-response - client to create DBS responses
+
