@@ -1,7 +1,7 @@
 # Technology
 The build uses [orogeny](http://code.google.com/p/orogeny/), a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
-The build's ultimate output is a secure apt repository.
+The build's ultimate output is a secure apt repository. This can be referenced locally or remotely.
 
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
@@ -70,18 +70,36 @@ To build, make sure you have no outstanding git changes. At a terminal prompt, m
 
 Where `TASK_NAME` is the name of a build task. Note the use of single quotes - this allows the use of build tasks with spaces in them.
 
-# Building on a Server
+If `TASK_NAME` is omitted, the build will build the task `packages`.
+
+## Common build tasks
+
+* `compile MODULE` where `MODULE` is then name of a module. This compiles a module as a jar, and all its dependencies, zips up its source and then makes sure its manifest has a class path incorporating its dependencies.
+* `compile` - this will compile all modules.
+* `executables` - this will build all modules and their dependencies that give rise to an executable, jar them and their sources, and then create a special folder of standalone executable jars with dependencies embedded.
+* `package PACKAGE_NAME` - build an individual package, where `PACKAGE_NAME` is a package template in `source/build/package-templates/PACKAGE_NAME`. Unfortunately, since it uses the debian packaging tools, it will only run successfully on Debian/Ubuntu.
+* `packages` - this is the 'ultimate' build task that builds all other dependencies. Also only runs on Debian/Ubuntu. Produces an insecure and a secure apt repository.
+
+## Building on a Server
 
 1. ssh onto the server, eg `ssh HCDNAdmin@hcdn-services-dev.cloudapp.net`
 2. `cd ~/Documents/health-and-care-developer-network`
 3. `git pull`
 4. `./build`
 
-## Common build tasks
+## After Building for the First Time
+You may want to add the secure apt repository to the local apt sources list so you can install build outputs locally. To do this, run the generated script in `release/secure-apt-repositories/REPOSITORY_NAME/archive/REPOSITORY_NAME.sh`.
 
-* `compile MODULE` where `MODULE` is then name of a module. This compiles a module as a jar, and all its dependencies, zips up its source and then makes sure its manifest has a class path incorporating its dependencies.
-* `executables` - this will build all modules and their dependencies that give rise to an executable, jar them and their sources, and then create a special folder of standalone executable jars with dependencies embedded.
-* `packages` - this is the 'ultimate' build task that builds all other dependencies. Unfortunately, since it uses the debian packaging tools, it will only run successfully on Debian/Linux.
+## After Building for a Subsequent Time
+If you are planning to try to install a built package, make sure you at first *purge* all installed hdn packages:-
+
+    sudo apt-get --auto-remove --yes purge hdn-*
+
+Then make sure you update the known packages:-
+
+    sudo apt-get --yes install PACKAGE_NAME
+
+These steps are very important. If you built broken packages, you may find you end up in an impossible situation. Ideally, packages should be tested in a chroot.
 
 # Build Outputs
 
