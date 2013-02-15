@@ -51,3 +51,8 @@ _Note: A sophisticated user should be able to reduce the steps above if using mu
 ## Upgrading a package
 1. Follow the steps for Installing the Latest Build Repository
 2. `sudo apt-get --yes --purge --auto-remove --no-install-recommends apt-get dist-upgrade`
+
+# Troubleshooting
+
+* It is highly recommended to restart the server if an apt `dist-upgrade` or `upgrade` is performed, and after a package is installed for the first time.
+* The `hdn-firewall` triggers have been known not to fire, causing services to be blocked. This can be remedied by `sudo restart hdn-firewall`. If this fails, try `sudo hdn-firewall stop` (note the different syntax; the latter bypasses Ubuntu's upstart system).
