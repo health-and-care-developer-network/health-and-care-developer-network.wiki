@@ -1,5 +1,5 @@
 # Technology
-The build uses orogeny, a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
+The build uses [orogeny](http://code.google.com/p/orogeny/), a self-parallelising build tool for java. It assumes JDK 7. It uses as its input the IntelliJ project file, `source/subprojects.ipr`, and the java build definition, `source\build\build\BuildScript.java` (sic) (Please note this file can actually be run in Debug by IntelliJ to produce the build). Building can also be done by IntelliJ.
 
 The build's ultimate output is an insecure apt repository suitable for local use. Securing this is possible, eg using [apt-ftparchive](http://cihar.com/publications/misc/debian-repository-howto/) or `reprepro`. These tools make managing staged deployments easier, but one still has to import and trust keys, so they add nothing much to local deployment.
 
@@ -119,6 +119,16 @@ The structure of the build outputs is as follows:-
                                  Packages.gz - 22
                                  Packages.bz2 - 22
                                  hdn.sources.list - 23
+                    secure-apt-repositories/ - 24
+                                 <repository>/ - 25
+                                        apt-ftparchive.config - 26
+                                        cache/ - 27
+                                        archive/ - 28
+                                           REPOSITORY_NAME.key - 29
+                                           REPOSITORY_NAME.secure.file.sources.list - 30
+                                           REPOSITORY_NAME.secure.http.sources.list - 31
+                                           REPOSITORY_NAME.secure.https.sources.list - 32
+                                           REPOSITORY_NAME.sh - 31
 
 1. This is not produced by the build, but is the structure used by IntelliJ when compiling code. This folder is set to be ignored by `.gitignore`.
 2. IntelliJ places compiled java classes under this path, with the hierarchy reflecting java package names.
@@ -143,6 +153,8 @@ The structure of the build outputs is as follows:-
 21. Signed changes files, suitable for upload to a Debian repository manager
 22. This file, and the .gz and .bz2 variants, are a Packages file suitable for use by a local apt repository
 23. An apt sources.list snippet, suitable for linking to `/etc/apt/sources.list.d` to create a local, insecure repository. It can be linked in by using `sudo ln -s /home/HCDNAdmin/Documents/health-and-care-developer-network/source/build/build/../../../release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list` and then `sudo apt-get update`.
+24. A location for secure apt repositories, which have been signed.
+25. Each repository is under a different name. Currently, this is 
 
 # Build Troubleshooting
 
