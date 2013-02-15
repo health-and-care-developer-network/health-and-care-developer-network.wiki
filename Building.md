@@ -248,7 +248,7 @@ Packages are prefixed `hdn-` to avoid conflicts with those already in Debian / U
 * hdn-smtp  - a package that installs a dummy MTA (mail transfer agent) so that other packages depending on a mail service do not accidentally install an insecure mail relay.
 * hdn-apt - a package that provides useful wrappers to apt commands (`hdn-apt-` binaries) and also functions used by other package installers (postinst, prerm, etc) so that they can start and stop upstart and init daemons, divert files, etc.
 * hdn-firewall - a comprehensive package wrapping iptables and ip6tables with a robust, locked down firewall profile that by default denies everything in apart from ssh, and everything out apart from DNS and HTTP 9to access Azure's insecure repositories). It also logs all suspicious activity. Provides dpkg triggers so dependant packages (eg hdn-nginx) can install additional rules and have the firewall change. Superior to ifw, etc.
-* hdn-keyring-private - a non-deployed package containing the private keyring used to sign packages (and, if done in the future) repositories.
+* hdn-keyring-private - a non-deployed package containing the private keyring used to sign packages' changes files and repositories.
 
 ### Wrappers
 Wrappers wrap standard ubuntu packages and modify config, ensure a suitable dependency graph or fix common problems with them.
