@@ -13,11 +13,29 @@ Deployment does not currently make use of machine profiles, but this would be a 
 3. `ssh` to the the server to be deployed on
 4. Make sure apt is up-to-date and the server is current: `sudo apt-get update && sudo apt-get --yes --purge --auto-remove --no-install-recommends apt-get dist-upgrade'. You may have to make decisions about config files and grub. Sorry - that's a flaw in Azure / Ubuntu's cloud-init software.
 4. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
-5. In a terminal prompt, type `sudo ln -s ~/Documents/health-and-care-developer-network/release/packages/hdn.sources.list /etc/apt/sources.list.d/00hdn.sources.list`
-6. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
-7. On Azure, check that the `/etc/hosts` file contains entries for the `SERVER_NAME` and the IPv6 localhosts.
+5. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
+6. On Azure, check that the `/etc/hosts` file contains entries for the `SERVER_NAME` and the IPv6 localhosts.
+7. Install a reference to the secure apt repository
 
 _Note_: Step 4 is not quite perfect. It is possible for a build server to have a different set of referenced packages to the deployment server. This is a weakness in Ubuntu / Debian's deployment system. There are solutions to this, but this is out-of-scope.
+
+### Installing a reference to the Secure Apt Repository
+The secure apt repository can be served over http and https, but, due to a lack of suitable infrastructure, this is not the way we can configure servers currently. Follow the instructions for Configuring by hand.
+
+#### Configuring by hand
+1. `ssh` on to the server to be deployed onto, and `mkdir -p ~/Documents/health-care-and-developer-network/release/secure-apt-repositories/hdn/archive/`
+2. Exit from ssh
+3. `ssh` on to the build server
+4. `rsync` the secure apt repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ USER@SERVER:Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ where `USER` is the remote user and `SERVER` is the server to be deployed onto.
+5. Exit from ssh
+6. `ssh` on to the server to be deployed onto, and run `~/Documents//health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/hdn.sh file`. Follow password prompts.
+
+_Note: A sophisticated user should be able to reduce the steps above if using multiple terminals_
+
+#### Configuring to use a remote http repository
+1. Choose the remote repository to use. In this case, we shall call it `HTTP_SERVER`
+2. `ssh` on to the server to be deployed on
+3. Type `
 
 ## Installing the Latest Build Repository
 1. `ssh` on to the build server, or any other server acting as a build archive.
