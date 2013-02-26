@@ -15,8 +15,9 @@ Deployment does not currently make use of machine profiles, but this would be a 
 4. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
 5. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
 6. On Azure, check that the `/etc/hosts` file contains entries for the `SERVER_NAME` and the IPv6 localhosts. If missing, add postpend `SERVER_NAME` preceeded by a space to the line containing `127.0.0.1 localhost`, eg `127.0.0.1 localhost SERVER_NAME`.
-7. Exit ssh and then log back on with ssh. Reboot if so directed with `sudo shutdown -r now`
-7. Install a reference to the secure apt repository (see below) then follow the steps from 'Installing a package'
+7. On Azure, check that your administrator has configured the locale correctly. To be safe, run the following `sudo dpkg-reconfigure locales && sudo apt-get --yes install language-pack-en && sudo locale-gen en_GB.UTF-8`
+8. Exit ssh and then log back on with ssh. Reboot if so directed with `sudo shutdown -r now`
+9. Install a reference to the secure apt repository (see below) then follow the steps from 'Installing a package'
 
 _Note_: Step 4 is not quite perfect. It is possible for a build server to have a different set of referenced packages to the deployment server. This is a weakness in Ubuntu / Debian's deployment system. There are solutions to this, but this is out-of-scope.
 
