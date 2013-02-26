@@ -46,8 +46,11 @@ _Note: A sophisticated user should be able to reduce the steps above if using mu
 
 ## Installing a package
 1. Follow the steps for Installing the Latest Build Repository
-2. `sudo apt-get --yes --purge --auto-remove --no-install-recommends apt-get dist-upgrade`
-3. `sudo apt-get install PACKAGE_NAME` where `PACKAGE_NAME` is the appropriate package.
+2. `sudo apt-get --yes --purge --auto-remove --no-install-recommends dist-upgrade`
+3. `sudo apt-get install PACKAGE_NAME` where `PACKAGE_NAME` is the appropriate package, usually one of:-
+
+* `hdn-services` for the services
+* `hdn-data` for the data
 
 ## Upgrading a package
 1. Follow the steps for Installing the Latest Build Repository
