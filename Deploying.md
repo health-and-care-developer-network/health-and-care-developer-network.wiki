@@ -27,7 +27,7 @@ The secure apt repository can be served over http and https, but, due to a lack 
 1. `ssh` on to the server to be deployed onto, and `mkdir -p ~/Documents/health-care-and-developer-network/release/secure-apt-repositories/hdn/archive/`
 2. Exit from ssh
 3. `ssh` on to the build server
-4. `rsync` the secure apt repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ USER@SERVER:Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ where `USER` is the remote user and `SERVER` is the server to be deployed onto.
+4. `rsync` the secure apt repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ USER@SERVER:Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ where `USER` is the remote user and `SERVER` is the server to be deployed onto. If the operation times out, check that the firewall is not barring outbound ssh (turn is off with `sudo hdn-firewall off`, repeat, then turn on with `sudo hdn-firewall on`).
 5. Exit from ssh
 6. `ssh` on to the server to be deployed onto, and run `~/Documents//health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/hdn.sh file`. Follow password prompts.
 
