@@ -11,7 +11,7 @@ Deployment does not currently make use of machine profiles, but this would be a 
 1. Make sure `ssh` is running on the server to be deployed on
 2. Make sure `.ssh` has been created, and `authorized_keys` exists in it with the correct public key for your local account.
 3. `ssh` to the the server to be deployed on
-4. Make sure apt is up-to-date and the server is current: `sudo apt-get update && sudo apt-get --yes --purge --auto-remove --no-install-recommends dist-upgrade`. You may have to make decisions about config files (choose N) and grub (choose sda1). Sorry - that's a flaw in Azure / Ubuntu's cloud-init software.
+4. Make sure apt is up-to-date and the server is current: `sudo apt-get update && sudo apt-get --yes --purge --auto-remove --no-install-recommends dist-upgrade && apt-get --yes --purge autoremove` (the final steps removes any relict packages from Azure's build). You may have to make decisions about config files (choose N) and grub (choose sda1). Sorry - that's a flaw in Azure / Ubuntu's cloud-init software.
 4. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
 5. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
 6. On Azure, check that your administrator has configured the locale correctly. To be safe, run the following `sudo dpkg-reconfigure locales && sudo apt-get --yes install language-pack-en && sudo locale-gen en_GB.UTF-8`
