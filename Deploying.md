@@ -12,12 +12,13 @@ Deployment does not currently make use of machine profiles, but this would be a 
 2. Make sure `.ssh` has been created, and `authorized_keys` exists in it with the correct public key for your local account.
 3. `ssh` to the the server to be deployed on
 4. Make sure apt is up-to-date and the server is current: `sudo apt-get update && sudo apt-get --yes --purge --auto-remove --no-install-recommends dist-upgrade && apt-get --yes --purge autoremove` (the final steps removes any relict packages from Azure's build). You may have to make decisions about config files (choose N) and grub (choose sda1). Sorry - that's a flaw in Azure / Ubuntu's cloud-init software.
-4. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
-5. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
-6. On Azure, check that your administrator has configured the locale correctly. To be safe, run the following `sudo dpkg-reconfigure locales && sudo apt-get --yes install language-pack-en && sudo locale-gen en_GB.UTF-8`
-7. Exit ssh and then log back on with ssh. Reboot if so directed with `sudo shutdown -r now`
-8. Install a reference to the secure apt repository (see below) then follow the steps from 'Installing a package'
-9. _Only for production servers_: Create a file `/etc/hdn-hostname` and put the production full host name in, eg for data, put `data.developer.nhs.uk` and for services `services.developer.nhs.uk`. Do not put in a trailing new line (not that `vi` does. The simplest way is, as root, to do `printf 'CHOSEN_HOSTNAME.developer.nhs.uk' >/etc/hdn-hostname`).
+5. In a terminal prompt, create a skeleton folder structure: `mkdir -p ~/Documents/health-and-care-developer-network/release/packages`.
+6. Check the hostname matches that externally. On Azure, in a terminal, run `sudo hostname SERVER_NAME` to set the hostname.
+7. On Azure, check that your administrator has configured the locale correctly. To be safe, run the following `sudo dpkg-reconfigure locales && sudo apt-get --yes install language-pack-en && sudo locale-gen en_GB.UTF-8`
+8. Exit ssh and then log back on with ssh. Reboot if so directed with `sudo shutdown -r now`
+9. Install a reference to the secure apt repository (see below) then follow the steps from 'Installing a package'
+10. _On all servers on Azure_: Create a file `/etc/hdn-hostname-internal` and put in the *internal* IP address (on Azure, this is usually a 10.0.0.0/8 address). This is because Azure is a broken set up.
+11. _Only for production servers_: Create a file `/etc/hdn-hostname` and put the production full host name in, eg for data, put `data.developer.nhs.uk` and for services `services.developer.nhs.uk`. Do not put in a trailing new line (not that `vi` does. The simplest way is, as root, to do `printf 'CHOSEN_HOSTNAME.developer.nhs.uk' >/etc/hdn-hostname`).
 
 _Note_: Step 4 is not quite perfect. It is possible for a build server to have a different set of referenced packages to the deployment server. This is a weakness in Ubuntu / Debian's deployment system. There are solutions to this, but this is out-of-scope.
 
