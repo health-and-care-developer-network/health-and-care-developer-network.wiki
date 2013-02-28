@@ -42,7 +42,7 @@ _Note: A sophisticated user should be able to reduce the steps above if using mu
 
 ## Installing the Latest Build Repository
 1. `ssh` on to the build server, or any other server acting as a build archive.
-2. If configured by hand, and only if configured by hand, `rsync` the repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/packages/ USER@SERVER:Documents/health-and-care-developer-network/release/packages/ where `USER` is the remote user and `SERVER` is the server to be deployed onto. Note that this command will _not_ delete any existing packages, although they won't be listed as installable packages.
+2. If configured by hand, and only if configured by hand, `rsync` the secure apt repository to the server to be deployed onto: `rsync -a -v ~/Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/ USER@SERVER:Documents/health-and-care-developer-network/release/secure-apt-repositories/hdn/archive/` where `USER` is the remote user and `SERVER` is the server to be deployed onto. If the operation times out, check that the firewall is not barring outbound ssh (turn is off with `sudo hdn-firewall off`, repeat, then turn on with `sudo hdn-firewall on`). Note that this command will _not_ delete any existing packages, although they won't be listed as installable packages.
 3. `sudo apt-get update`
 
 ## Installing a package
