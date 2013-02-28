@@ -17,7 +17,7 @@ Deployment does not currently make use of machine profiles, but this would be a 
 6. On Azure, check that your administrator has configured the locale correctly. To be safe, run the following `sudo dpkg-reconfigure locales && sudo apt-get --yes install language-pack-en && sudo locale-gen en_GB.UTF-8`
 7. Exit ssh and then log back on with ssh. Reboot if so directed with `sudo shutdown -r now`
 8. Install a reference to the secure apt repository (see below) then follow the steps from 'Installing a package'
-9. _Only for production servers_: Create a file `/etc/hdn-hostname` and put the production full host name in, eg for data, put `data.developer.nhs.uk` and for services `services.developer.nhs.uk`. Do not put in a trailing new line.
+9. _Only for production servers_: Create a file `/etc/hdn-hostname` and put the production full host name in, eg for data, put `data.developer.nhs.uk` and for services `services.developer.nhs.uk`. Do not put in a trailing new line (not that `vi` does. The simplest way is, as root, to do `printf 'CHOSEN_HOSTNAME.developer.nhs.uk' >/etc/hdn-hostname`).
 
 _Note_: Step 4 is not quite perfect. It is possible for a build server to have a different set of referenced packages to the deployment server. This is a weakness in Ubuntu / Debian's deployment system. There are solutions to this, but this is out-of-scope.
 
