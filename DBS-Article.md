@@ -53,14 +53,17 @@ This way is most suitable if you're using a non Debian/Ubuntu based Linux (or on
 To use the tar balls, you'll need to make sure the following are installed on your system and are available on the `PATH` of any terminal console you'll be using:-
 
 * bash (at least 3.2, and 4 is preferred)
-* tar (ideally the GNU variant; the BSD one has been known to have trouble)
+* tar (ideally the GNU variant; the BSD one has been known to cause trouble)
+* cURL (usually present as the curl binary; not present by default in cygwin)
 * Preferably one of gzip, bzip2 or XZ Utils (usually present as the xz binary), but these are not essential
 
 ### Downloading, decompressing and installing the tar ball
-Which tar ball you download depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same output, but can reduce the size of the download
+Which tar ball you download and decompress depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same installation, but can reduce the size of the download substantially. The tar balls include a version number. You'll need to know the version number of the tar ball you wish to download.
 
-###If you have XZ Utils installed (it is present on all newer Linux distros)
+#### If you have XZ Utils installed (it is present on all newer Linux distros)
 
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type `curl http://services.developer.nhs.uk/repositories/apt/hdn/
 
 
 
