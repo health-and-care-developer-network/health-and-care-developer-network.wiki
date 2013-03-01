@@ -14,7 +14,7 @@ Being an older NHS service, the DBS has a complex data format and slightly odd u
 To make it easier to query DBS, both from the command line and from Java, we've written some code, open source, which you can use to create the request files and read the response files. To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decresingly convenience, are:-
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn`
-* A tar ball, which contains a complete Linux FHS to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin, provided tar is GNU tar and not BSD tar (on Mac OS X, the default is BSD tar; you should install gnutar using the excellent homebrew package manager).
+* A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
 * A standalone java jar, with all dependencies included, suitable for execution or as a library
 * Source code
 
@@ -29,19 +29,51 @@ This is the preferred way, as it minimises the effort to use any of the other HD
 ### Configuring your system to use our `apt` repository
 _If you've configured your system to use the `apt` repository before you can skip this step_
 
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+2. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/apt/hdn/hdn.sh | bash` and press enter.
+3. Follow the prompts; where a password is requested, it is for the current user (you).
+
+_Note:_ The repository is currently served over HTTP. It could be served over HTTPS, but there is not currently a certificate available for the server.
+
+### Installing the `deb` packages
+
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+2. Make sure your apt sources are up-to-date. Type `apt-get update` and press enter.
+3. Make sure your distribution is current. Type `apt-get --auto-remove --no-install-recommends --purge --yes dist-upgrade` and press enter. You may receive prompts if your system is in an unstable state.
+4. Install the DBS request client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-request` and press enter.
+5. Install the DBS response client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-response` and press enter.
+
+## Using the tar balls
+This way is most suitable if you're using a non Debian/Ubuntu based Linux (or one which is older than Ubuntu 12.04 LTS), a POSIX based system (eg Mac OS X) or cygwin. There are two steps:-
+
+* Installing any necessary prerequisites
+* Downloading, decompressing and installing the tar ball
+
+### Installing Necessary Prerequisites
+To use the tar balls, you'll need to make sure the following are installed on your system and are available on the `PATH` of any terminal console you'll be using:-
+
+* bash (at least 3.2, and 4 is preferred)
+* tar (ideally the GNU variant; the BSD one has been known to have trouble)
+* Preferably one of gzip, bzip2 or XZ Utils (usually present as the xz binary), but these are not essential
+
+### Downloading, decompressing and installing the tar ball
+Which tar ball you download depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same output, but can reduce the size of the download
+
+###If you have XZ Utils installed (it is present on all newer Linux distros)
 
 
-# Creating Request files for DBS
 
-## Installing the tools
 
-### Installing the Debian/Ubuntu `deb` package
-_TODO: Follow the steps in the Deploying HTTP steps_
 
-Adding our repository to your Debian/Ubuntu installation
-The debian packages are developed on Ubuntu 12.04 LTS (Precise Pangolin), but should work on all recent Ubuntu and Debian derivatives. Their major dependency is `openjdk-7-jdk`.
 
-BLAH, similar to deploying instructions
+
+
+
+
+
+
+
+
 
 Forking the Code
 It's very hard to write superb libraries for others to use 'in a vacuum'. The very best libraries are always extracted from real, working systems. (To some extent, this explains the exceedingly poor design of many java-supplied packages, such as collections, and the excellent third-party replacements (eg from Google)). A good counter to this is to see code as suitable to be forked, changed and shared for your projects. This is what we want with the HDN code. Without your efforts, and changes for your environments, we can't improve things. 
