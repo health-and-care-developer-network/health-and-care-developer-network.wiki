@@ -43,6 +43,10 @@ _Note:_ The repository is currently served over HTTP. It could be served over HT
 4. Install the DBS request client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-request` and press enter.
 5. Install the DBS response client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-response` and press enter.
 
+These steps will install the latest versions of these packages. If you need to install an older version, browse to [http://services.developer.nhs.uk/repositories/hdn/precise/main/](http://services.developer.nhs.uk/repositories/hdn/precise/main/), find the version you want and then use `apt-get` features to constrain the version. (For details, see the `apt-get` man pages).
+
+If you want to, you can also download the entire repository using `wget`, and then set up it up locally by running `hdn.sh file`. Be aware that this will mean that you will not receive updates.
+
 ## Using the tar balls
 This way is most suitable if you're using a non Debian/Ubuntu based Linux (or one which is older than Ubuntu 12.04 LTS), a POSIX based system (eg Mac OS X) or cygwin. There are two steps:-
 
@@ -60,11 +64,11 @@ To use the tar balls, you'll need to make sure the following are installed on yo
 ### Downloading, decompressing and installing the tar ball
 Which tar ball you download and decompress depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same installation, but can reduce the size of the download substantially. The tar balls include a version number. You'll need to know the version number of the tar ball you wish to download.
 
-_In the instructions below, `VERSION` refers to the version of the tar ball you are downloading._ Versions are based on time stamps. If you're not sure which one you want, the latest one is always stable. Browse to `http://services.developer.nhs.uk/repositories/hdn/tarballs/` to see the possibilities.
+_In the instructions below, `VERSION` refers to the version of the tar ball you are downloading._ Versions are based on time stamps. If you're not sure which one you want, the latest one is always stable. Browse to [http://services.developer.nhs.uk/repositories/hdn/tarballs/](http://services.developer.nhs.uk/repositories/hdn/tarballs/) to see the possibilities.
 
 #### If you have XZ Utils installed (it is present on all newer Linux distros)
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/XXXX_VERSION_all.tar.xz >`
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-deb-request_VERSION_all.tar.xz >hdn-deb-request_VERSION_all.tar.gz`
 
 
 #### If you don't have XZ Utils, Bzip2 or Gzip installed
