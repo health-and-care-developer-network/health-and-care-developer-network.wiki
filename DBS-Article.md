@@ -30,7 +30,7 @@ This is the preferred way, as it minimises the effort to use any of the other HD
 _If you've configured your system to use the `apt` repository before you can skip this step_
 
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-2. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/apt/hdn/hdn.sh | bash` and press enter.
+2. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/hdn.sh | bash` and press enter.
 3. Follow the prompts; where a password is requested, it is for the current user (you).
 
 _Note:_ The repository is currently served over HTTP. It could be served over HTTPS, but there is not currently a certificate available for the server.
@@ -63,7 +63,7 @@ Which tar ball you download and decompress depends on whether you have XZ Utils,
 #### If you have XZ Utils installed (it is present on all newer Linux distros)
 
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-1. Type `curl http://services.developer.nhs.uk/repositories/apt/hdn/
+1. Type `curl http://services.developer.nhs.uk/repositories/hdn/XXXX_VERSION_all.tar.xz`
 
 
 
