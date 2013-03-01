@@ -68,7 +68,8 @@ _In the instructions below, `VERSION` refers to the version of the tar ball you 
 
 #### If you have XZ Utils installed (it is present on all newer Linux distros)
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-deb-request_VERSION_all.tar.xz >hdn-deb-request_VERSION_all.tar.gz`
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-deb-request_VERSION_all.tar.xz >hdn-deb-request_VERSION_all.tar.gz` where `VERSION` is substituted as above.
+1. Type `sudo tar --extract --xz --file hdn-deb-request_VERSION_all.tar.gz `.
 
 
 #### If you don't have XZ Utils, Bzip2 or Gzip installed
