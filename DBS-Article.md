@@ -13,10 +13,23 @@ Being an older NHS service, the DBS has a complex data format and slightly odd u
 
 To make it easier to query DBS, both from the command line and from Java, we've written some code, open source, which you can use to create the request files and read the response files. To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decresingly convenience, are:-
 
-* Debian/Ubuntu `deb` packages, hosted in our repository at `http://services.developer.nhs.uk/repositories/apt/hdn`
+* Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn`
 * A tar ball, which contains a complete Linux FHS to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin, provided tar is GNU tar and not BSD tar (on Mac OS X, the default is BSD tar; you should install gnutar using the excellent homebrew package manager).
 * A standalone java jar, with all dependencies included, suitable for execution or as a library
 * Source code
+
+# Installing the tools
+
+## Using the `apt` repository
+This is the preferred way, as it minimises the effort to use any of the other HDN provided code libraries. There are two steps:-
+
+* Configure your system to use the `apt` repository
+* Install the packages
+
+### Configuring your system to use our `apt` repository
+_If you've configured your system to use the `apt` repository before you can skip this step_
+
+
 
 # Creating Request files for DBS
 
