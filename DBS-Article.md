@@ -13,7 +13,7 @@ Being an older NHS service, the DBS has a complex data format and slightly odd u
 
 To make it easier to query DBS, both from the command line and from Java, we've written some code, open source, which you can use to create the request files and read the response files. To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decresingly convenience, are:-
 
-* Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn`
+* Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
 * A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
 * A standalone java jar, with all dependencies included, suitable for execution or as a library
 * Source code
@@ -60,11 +60,11 @@ To use the tar balls, you'll need to make sure the following are installed on yo
 ### Downloading, decompressing and installing the tar ball
 Which tar ball you download and decompress depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same installation, but can reduce the size of the download substantially. The tar balls include a version number. You'll need to know the version number of the tar ball you wish to download.
 
-_In the instructions below, `VERSION` refers to the version of the tar ball you are downloading._
+_In the instructions below, `VERSION` refers to the version of the tar ball you are downloading._ Versions are based on time stamps. If you're not sure which one you want, the latest one is always stable. Browse to `http://services.developer.nhs.uk/repositories/hdn/tarballs/` to see the possibilities.
 
 #### If you have XZ Utils installed (it is present on all newer Linux distros)
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/precise/main/XXXX_VERSION_all.tar.xz >`
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/XXXX_VERSION_all.tar.xz >`
 
 
 #### If you don't have XZ Utils, Bzip2 or Gzip installed
