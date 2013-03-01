@@ -124,7 +124,7 @@ The structure of the build outputs is as follows:-
                                                         MODULE_DEPENDENCY.jar [0 .. n] - 10
                     EXECUTABLE/ - 11
                                  EXECUTABLE.jar - 12
-                                 EXECUTABLE-without-dependencies.jar - 13
+                                 EXECUTABLE-without-third-party-dependencies.jar - 13
                                  EXECUTABLE.source.jar - 14
                                  EXTERNAL_DEPENDENCY.jar [0 .. n] - 15
                     changelog-templates/ - 16
