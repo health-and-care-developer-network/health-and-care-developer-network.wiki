@@ -16,7 +16,7 @@ To make it easier to query DBS, both from the command line and from Java, we've 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
 * A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
 * A standalone java jar, with all dependencies included, suitable for execution or as a library
-* Source code
+* A set of java code libraries with source
 
 # Installing the tools
 
@@ -56,7 +56,7 @@ This way is most suitable if you're using a non Debian/Ubuntu based Linux (or on
 ### Installing Necessary Prerequisites
 To use the tar balls, you'll need to make sure the following are installed on your system and are available on the `PATH` of any terminal console you'll be using:-
 
-* bash (at least 3.2, and 4 is preferred)
+* bash (at least version 3.2)
 * tar (ideally the GNU variant; the BSD one has been known to cause trouble)
 * cURL (usually present as the curl binary; not present by default in cygwin)
 * Preferably one of gzip, bzip2 or XZ Utils (usually present as the xz binary), but these are not essential
@@ -97,9 +97,35 @@ _In the instructions below, `VERSION` refers to the version of the tar ball you 
 1. Type `rm hdn-dbs-request_VERSION_all.tar`.
 1. Repeat steps 2 to 4, substituting `hdn-deb-response` for `hdn-dbs-request`.
 
+## Using the standalone jars
+The jars are listed under a version number (`VERSION` below). You'll need to know the version number of the jar you wish to download. Browse to [http://services.developer.nhs.uk/repositories/hdn/jars/](http://services.developer.nhs.uk/repositories/hdn/jars/) to see the possibilities. There are two jars you will need:-
 
+* `hdn-dbs-request.jar`, for creating requests, and
+* `hdn-dbs-response.jar`, for creating responses
 
+These jars are _standalone_. This means that they:-
 
+* have a manifest so you can run as just `java -jar FILE_NAME.jar`
+* include all dependent jars, including third party dependencies.
+
+Once you have downloaded the _standalone_ jar file you want, you can run it:-
+
+* For `hdn-dbs-request`, use `java -jar hdn-dbs-request.jar`
+* For `hdn-dbs-response`, use `java -jar hdn-dbs-response.jar`
+
+If for some reason, you don't want the embedded dependencies, you can download them without:-
+
+* `hdn-dbs-request-without-third-party-dependencies.jar`, for creating requests, and
+* `hdn-dbs-response-without-third-party-dependencies.jar`, for creating responses
+
+This is not to be recommended. If you don't want the dependencies because you want to use the underlying libraries or source (or both), jump to the next section.
+
+## Using the Java libraries with source
+The jars are listed under a version number (`VERSION` below). The sources are named the same as the jar, but with a `.zip` extension. You'll need to know the version number of the jar and zip you wish to download. Browse to [http://services.developer.nhs.uk/repositories/hdn/jars/](http://services.developer.nhs.uk/repositories/hdn/jars/) to see the possibilities.
+
+These jar files are _not standalone_, but they do have a `Class-Path` annotation in their manifest which resolves to the other jar files they depend on. This includes a modicum of third-party dependencies (which, for the libraries, are a compile time dependency on annotations.jar, and for the executable clients, jopt-simple at runtime as well). The 'Class-Path' is set so that the dependencies are in the same folder.
+
+The easiest thing to do is probably to `wget` all the jar files and sources for a particular version.
 
 
 
