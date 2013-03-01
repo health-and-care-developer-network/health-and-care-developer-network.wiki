@@ -63,7 +63,7 @@ Which tar ball you download and decompress depends on whether you have XZ Utils,
 #### If you have XZ Utils installed (it is present on all newer Linux distros)
 
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-1. Type `curl http://services.developer.nhs.uk/repositories/hdn/XXXX_VERSION_all.tar.xz`
+1. Type `curl http://services.developer.nhs.uk/repositories/hdn/precise/main/XXXX_VERSION_all.tar.xz`
 
 
 
