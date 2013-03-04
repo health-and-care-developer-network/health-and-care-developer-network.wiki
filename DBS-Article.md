@@ -93,6 +93,7 @@ If instead it says `unknown version` then it means you're using code you've comp
 This is the preferred way, as it minimises the effort to use any of the other HDN provided code libraries. There are two steps:-
 
 * Configure your system to use the `apt` repository
+* Make sure your system is up-to-date _(Optional)_
 * Install the packages
 
 ### Configuring your system to use our `apt` repository
@@ -101,20 +102,25 @@ _If you've configured your system to use the `apt` repository before you can ski
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
 2. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/hdn.sh | bash` and press enter.
 3. Follow the prompts; where a password is requested, it is for the current user (you).
+4. Type `apt-get update` and press enter to update the system's list of available packages.
 
 _Note:_ The repository is currently served over HTTP. It could be served over HTTPS, but there is not currently a certificate available for the server.
+
+If you want to, you can as an alternative to the steps above you can download the entire repository using `wget`, and then set up it up locally by running `hdn.sh file`. Be aware that this will mean that you will not receive updates.
+
+### Make sure your system is up-to-date _(Optional)_
+You can skip this if your system is up-to-date or you're familiar with using `apt` and its finer points.
+
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Make sure your distribution is current. Type `apt-get --auto-remove --no-install-recommends --purge --yes dist-upgrade` and press enter. You may receive prompts if your system is in an unstable state.
 
 ### Installing the `deb` packages
 
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
-2. Make sure your apt sources are up-to-date. Type `apt-get update` and press enter.
-3. Make sure your distribution is current. Type `apt-get --auto-remove --no-install-recommends --purge --yes dist-upgrade` and press enter. You may receive prompts if your system is in an unstable state.
-4. Install the DBS request client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-request` and press enter.
-5. Install the DBS response client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-response` and press enter.
+1. Install the DBS request client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-request` and press enter.
+1. Install the DBS response client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-dbs-response` and press enter.
 
-These steps will install the latest versions of these packages. If you need to install an older version, browse to [http://services.developer.nhs.uk/repositories/hdn/precise/main/](http://services.developer.nhs.uk/repositories/hdn/precise/main/), find the version you want and then use `apt-get` features to constrain the version. (For details, see the `apt-get` man pages).
-
-If you want to, you can also download the entire repository using `wget`, and then set up it up locally by running `hdn.sh file`. Be aware that this will mean that you will not receive updates.
+These steps will install the latest versions of these packages. If you need to install an older version, browse to [http://services.developer.nhs.uk/repositories/hdn/precise/main/](http://services.developer.nhs.uk/repositories/hdn/precise/main/), find the version you want and then use `apt-get` pinning features to constrain the version. (For details, see the `apt-get` man pages).
 
 ## Using the tar balls
 This way is most suitable if you're using a non Debian/Ubuntu based Linux (or one which is older than Ubuntu 12.04 LTS), a POSIX based system (eg Mac OS X) or cygwin. There are two steps:-
