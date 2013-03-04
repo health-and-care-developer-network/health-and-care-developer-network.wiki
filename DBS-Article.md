@@ -17,6 +17,21 @@ To make it easier to query DBS, both from the command line and from Java, we've 
 * A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
 * A standalone java jar, with all dependencies included, suitable for execution or as a library
 * A set of java code libraries with source
+* Forking from github
+
+See HERE for instructions on how to install one of these.
+
+# Creating Requests
+The best way to get going is to use the command line. We'll look later on how to create requests programmatically using the java library.
+
+## Creating Requests on the Command Line
+The way you do this varies depending on what you used above:-
+
+* If you've installed the `deb` package or the tar ball, you'll have the program `hdn-create-request` on your `PATH`. To use it, open a terminal console and type `hdn-create-request`. It takes standard POSIX options.
+* If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-create-request.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-create-request ...` you can substitute `java -jar hdn-create-request.jar ...`
+* If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' and 'jopt-simple' to the class path. These are in the 'library/' folder.
+
+### Simple Cross-Check 1 using the Command line
 
 # Installing the tools
 
