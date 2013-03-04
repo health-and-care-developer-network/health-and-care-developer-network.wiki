@@ -31,6 +31,60 @@ The way you do this varies depending on what you used above:-
 * If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-create-request.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-create-request ...` you can substitute `java -jar hdn-create-request.jar ...`
 * If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' and 'jopt-simple' to the class path. These are in the 'library/' folder.
 
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-create-request --help` (remember to substitute `java -jar hdn-create-request.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+    
+    Option                                   Description                     
+    ------                                   -----------                     
+    --dob <DbsDate: Date of Birth as         Date of Birth as YYYYMMDD       
+      YYYYMMDD>                                                              
+    --file-sequence-number <Integer:         defaults to 1 (default: 1)      
+      defaults to 1>                                                         
+    --help                                   Displays help for options       
+    --local-patient-identifier               Local PID                       
+      <LocalPatientIdentifier: Local PID>                                    
+    --nhs-number <NhsNumber: 10 digit NHS    10 digit NHS Number             
+      Number>                                                                
+    --organisation                           SDS Organisation Code           
+      <SpineDirectoryServiceOrganisationCode:                                  
+      SDS Organisation Code>                                                 
+    --out <Path to output file, or - to      Path to output file (default: -)
+      use standard out (the default)>                                        
+    --tracing-service-code                   ?                               
+      <TracingServiceCode: Tracing Service                                   
+      Code>                                                                  
+    --version                                Displays version                
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `1`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-create-request -h` and `hdn-create-request --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-create-request --version`:-
+
+    hdn-dbs-request 2013.03.01.1537-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
 ### Simple Cross-Check 1 using the Command line
 
 # Installing the tools
