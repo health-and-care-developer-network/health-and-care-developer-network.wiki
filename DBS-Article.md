@@ -171,7 +171,7 @@ Let's look at how to create some of those arguments from `requestBody`:-
     ...
     
     final LocalPatientIdentifier localPatientIdentifier = new LocalPatientIdentifier("Some string value of PID");
-    final DbsDate dateOfBirth = DbsDate.valueOf("YYYYMMDD");
+    final DbsDate dateOfBirth = DbsDate.valueOf("20130210"); // YYYYMMDD
     final NhsNumber nhsNumber = NhsNumber.valueOf("1234567890"); // Also variants with separators such as "123 456 7890" and "123-456-7890" are supported
     
     ...
@@ -225,7 +225,7 @@ Putting it all together, a sample java file might look this:-
     		final int fileSequenceNumber = 1; // range is 1 to RequestHeader.MaximumFileSequenceNumber
     
     		final LocalPatientIdentifier localPatientIdentifier = new LocalPatientIdentifier("Some string value of PID");
-    		final DbsDate dateOfBirth = DbsDate.valueOf("YYYYMMDD");
+    		final DbsDate dateOfBirth = DbsDate.valueOf("20130210"); // YYYYMMDD
     		final NhsNumber nhsNumber = NhsNumber.valueOf("1234567890"); // Also variants with separators such as "123 456 7890" and "123-456-7890" are supported
     
     		final RequestBody requestBody = new CrossCheck1RequestBody(localPatientIdentifier, dateOfBirth, nhsNumber);
@@ -235,8 +235,87 @@ Putting it all together, a sample java file might look this:-
     	}
     }
 
+To see it in code, look at the class `uk.nhs.dbs.request.client.Example1`.
+
+### Cross-Check 2: Verifies that a patient's NHS number is correct, given uncertain date of birth and name details
+
+To perform a cross-check 2, we change the implementation of request body. Instead of:-
+
+    ...
+    
+    final RequestBody requestBody = new CrossCheck1RequestBody(localPatientIdentifier, dateOfBirth, nhsNumber);
+    
+    ...
+
+we use `CrossCheck2RequestBody`.
+
+    ...
+    
+    final RequestBody requestBody = new CrossCheck2RequestBody(localPatientIdentifier, dateOfBirth, nhsNumber, familyNameFirstThreeCharacters, givenNameFirstCharacter);
+
+    ...
+
+and the variables could be:-
+
+    ...
+    
+    final String familyNameFirstThreeCharacters = "Coh";
+    final char givenNameFirstCharacter = 'R';
+    
+    ...
+
+Note that the `dateOfBirth` can be inaccurate in one of either the day, month or year:-
+
+* For an unknown or inaccurate day, specify day one (eg `DbsDate.valueOf("20130201")` in the example above)
+* Similarly, for the month, specify month one (eg `DbsDate.valueOf("20130110")`).
+* For the year, just specify a best guess.
+
+Putting it all together, it might look like:-
+
+    package uk.nhs.hdn.dbs.request.client;
+    
+    import uk.nhs.hdn.common.serialisers.CouldNotEncodeDataException;
+    import uk.nhs.hdn.dbs.DbsDate;
+    import uk.nhs.hdn.dbs.LocalPatientIdentifier;
+    import uk.nhs.hdn.dbs.SpineDirectoryServiceOrganisationCode;
+    import uk.nhs.hdn.dbs.TracingServiceCode;
+    import uk.nhs.hdn.dbs.request.Request;
+    import uk.nhs.hdn.dbs.request.RequestHeader;
+    import uk.nhs.hdn.dbs.request.requestBodies.CrossCheck2RequestBody;
+    import uk.nhs.hdn.dbs.request.requestBodies.RequestBody;
+    import uk.nhs.hdn.number.NhsNumber;
+    
+    import java.io.IOException;
+    import java.io.OutputStream;
+    
+    import static java.lang.System.out;
+    import static uk.nhs.hdn.dbs.FileVersion.NoPracticeOrPatientAddressReturned;
+    
+    public class Example2
+    {
+    
+    	public void example() throws IOException, CouldNotEncodeDataException
+    	{
+    		final OutputStream outputStream = out;
+    		final SpineDirectoryServiceOrganisationCode requestingOrganisationCode = new SpineDirectoryServiceOrganisationCode("Some code");
+    		final TracingServiceCode tracingServiceCode = new TracingServiceCode("some code");
+    		final int fileSequenceNumber = 1; // range is 1 to RequestHeader.MaximumFileSequenceNumber
+    
+    		final LocalPatientIdentifier localPatientIdentifier = new LocalPatientIdentifier("Some string value of PID");
+    		final DbsDate dateOfBirth = DbsDate.valueOf("20130210"); // YYYYMMDD
+    		final NhsNumber nhsNumber = NhsNumber.valueOf("1234567890"); // Also variants with separators such as "123 456 7890" and "123-456-7890" are supported
+    
+    		final String familyNameFirstThreeCharacters = "Coh";
+    		final char givenNameFirstCharacter = 'R';
+    		final RequestBody requestBody = new CrossCheck2RequestBody(localPatientIdentifier, dateOfBirth, nhsNumber, familyNameFirstThreeCharacters, givenNameFirstCharacter);
+    		final RequestHeader requestHeader = new RequestHeader(NoPracticeOrPatientAddressReturned, requestingOrganisationCode, tracingServiceCode, fileSequenceNumber);
+    		final Request request = new Request(requestHeader, requestBody);
+    		request.serialise(outputStream);
+    	}
+    }
 
 
+To see it in code, look at the class `uk.nhs.dbs.request.client.Example1`.
 
 
 ### Useful API to know
