@@ -27,12 +27,12 @@ The best way to get going is to use the command line. We'll look later on how to
 ## Creating Requests on the Command Line
 The way you do this varies depending on what you used above:-
 
-* If you've installed the `deb` package or the tar ball, you'll have the program `hdn-create-request` on your `PATH`. To use it, open a terminal console and type `hdn-create-request`. It takes standard POSIX options.
-* If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-create-request.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-create-request ...` you can substitute `java -jar hdn-create-request.jar ...`
+* If you've installed the `deb` package or the tar ball, you'll have the program `hdn-dbs-request` on your `PATH`. To use it, open a terminal console and type `hdn-dbs-request`. It takes standard POSIX options.
+* If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-dbs-request.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-dbs-request ...` you can substitute `java -jar hdn-dbs-request.jar ...`
 * If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
 
 ### Checking everything's OK
-Before we get going, let's check that everything works as expected. Run the command `hdn-create-request --help` (remember to substitute `java -jar hdn-create-request.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+Before we get going, let's check that everything works as expected. Run the command `hdn-dbs-request --help` (remember to substitute `java -jar hdn-dbs-request.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
     
     Option                                   Description                     
     ------                                   -----------                     
@@ -57,12 +57,12 @@ Before we get going, let's check that everything works as expected. Run the comm
 
 If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `1`.
 
-Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-create-request -h` and `hdn-create-request --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-dbs-request -h` and `hdn-dbs-request --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
 
 Let's try out one of those options: `--version`.
 
 ### Checking the version installed
-Let's run `hdn-create-request --version`:-
+Let's run `hdn-dbs-request --version`:-
 
     hdn-dbs-request 2013.03.01.1537-development
     © Crown Copyright 2013
@@ -88,7 +88,7 @@ If instead it says `unknown version` then it means you're using code you've comp
 ### Simple Cross-Check 1 using the Command line to verify a patient's NHS Number
 Verifying a NHS number couldn't be simpler. The minimum we need to specify is:-
 
-   hdn-dbs-request --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC
+    hdn-dbs-request --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC
 
 This will produce a file suitable for sending to DBS on standard output (`stdout`).
 
@@ -404,6 +404,99 @@ To see it in code, look at the class `uk.nhs.dbs.request.client.Example3`.
 ### Advanced Search
 
 To perform an advanced search using the full range of criteria that can be used by DBS, use the `AdvancedTraceRequestBody` as the `requestBody`.
+
+
+
+# Reading Responses
+The best way to get going is to use the command line. We'll look later on how to create requests programmatically using the java library.
+
+## Reading Responses on the Command Line
+The way you do this varies depending on what you used above:-
+
+* If you've installed the `deb` package or the tar ball, you'll have the program `hdn-dbs-response` on your `PATH`. To use it, open a terminal console and type `hdn-dbs-response`. It takes standard POSIX options.
+* If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-dbs-response.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-dbs-response ...` you can substitute `java -jar hdn-dbs-response.jar ...`
+* If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.response.client.HdnDbsResponseConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-dbs-response --help` (remember to substitute `java -jar hdn-dbs-response.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option                                 Description                       
+    ------                                 -----------                       
+    --help                                 Displays help for options         
+    --include-header                       Include response header           
+    --response <Path to response file, or  Path to response file (default: -)
+      - to use standard in>                                                  
+    --version                              Displays version                  
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `1`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-dbs-response -h` and `hdn-dbs-response --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-dbs-response --version`:-
+
+    hdn-dbs-response 2013.03.01.1537-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+### Reading a DBS reply
+The client reads a DBS reply and outputs TSV (tab separated value) data on standard out. The output includes a header row as per the IANA TSV specification. You can then redirect this using a pipe (`|`), redirects (`>`) or other POSIX commands as you wish. The output is very suitable for manipulating using `awk` or `cut`.
+
+A simple example:-
+
+    hdn-dbs-response --response /PATH/TO/RESPONSE/FILE
+
+If you don't want the header you can use `tail` to remove it:-
+
+    hdn-dbs-response --response /PATH/TO/RESPONSE/FILE | tail -n +2
+
+You can also take input directly from standard in (`stdin`). For example:-
+
+    cat /PATH/TO/RESPONSE/FILE | hdn-dbs-response
+
+Whilst it isn't particularly useful, you may want to also see the response file's header. This is added as two preceding rows - a TSV header and a TSV value row. The data is structured differently:-
+
+    hdn-dbs-response --response /PATH/TO/RESPONSE/FILE --include-header
+
+If you only want to see this part, you can use `head` to remove the body output:-
+
+    hdn-dbs-response --response /PATH/TO/RESPONSE/FILE --include-header | head -n 2
+
+And to get only the response header's value row:-
+
+    hdn-dbs-response --response /PATH/TO/RESPONSE/FILE --include-header | head -n 2 | tail -n 1
+
+
+ If you don't want this, you can simply use `tail` to remove it:
+Verifying a NHS number couldn't be simpler. The minimum we need to specify is:-
+
+    hdn-dbs-response --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC
+
+This will produce a file suitable for sending to DBS on standard output (`stdout`).
+
+If the response file is invalid, you'll see an error message and the exit code will be set to `2`.
+
+
+
 
 # Installing the tools
 
