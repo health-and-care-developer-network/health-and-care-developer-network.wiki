@@ -29,7 +29,7 @@ The way you do this varies depending on what you used above:-
 
 * If you've installed the `deb` package or the tar ball, you'll have the program `hdn-create-request` on your `PATH`. To use it, open a terminal console and type `hdn-create-request`. It takes standard POSIX options.
 * If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-create-request.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-create-request ...` you can substitute `java -jar hdn-create-request.jar ...`
-* If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' and 'jopt-simple' to the class path. These are in the 'library/' folder.
+* If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
 
 ### Checking everything's OK
 Before we get going, let's check that everything works as expected. Run the command `hdn-create-request --help` (remember to substitute `java -jar hdn-create-request.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
@@ -119,6 +119,24 @@ where `NUMBER` is a positive integer between 1 and 99 999 999 inclusive.
 These are not currently supported. You'll need to use the library to do these - instructions are below.
 
 ## Creating Requests Programmatically using Java
+The way you do this varies depending on what you used above:-
+
+* If you've downloaded or forked source from github, you can use IntelliJ. Open `source/subprojects.ipr` and start hacking.
+* If you've downloaded the jars (and source zips), create a project or add them to an existing project in your favourite IDE (if it isn't IntelliJ, then switch now).
+
+You can either add the `hdn-dbs-request.jar` as is (simple option), or, for more refinement and better integration with other HDN tools, its dependent jar files:-
+
+* common
+* common-postCodes
+* common-reflection
+* common-serialisers
+* common-serialisers-separatedValues
+* dbs
+* dbs-request
+* number
+* and the third-party library `annotations.jar`. This is a compile-time only dependency.
+
+This list may change. To find the most up-to-date list, either extract META-INF/MANIFEST.MF from `hdn-dbs-request.jar` and read the `Class-Path` entry, or open the IntelliJ project (`source/subprojects.ipr`) and look at the dependencies of the module `dbs-request-client` (sensibly, module names match jar names and source zip names). Note that you'll not need the `common-commandLine` module (jar) or `jopt-simple` library.
 
 
 # Installing the tools
@@ -240,6 +258,8 @@ The easiest thing to do is probably to `wget` all the jar files and sources for 
     wget --no-parent --recursive 1 --no-directories --no-host-directories http://services.developer.nhs.uk/repositories/hdn/jars/VERSION/ FOLDER_TO_SAVE_IN/ && rm -r FOLDER_TO_SAVE_IN/index.html
 
 Where `VERSION` is the version (above) and `FOLDER_TO_SAVE_IN` is a local path. You may want to make sure there's nothing in `FOLDER_TO_SAVE_IN` before downloading. We recommend naming it after the `VERSION`.
+
+_*Note:* The source is designed to be compiled using Java 7, in particular `javac`, and has only been tested using OpenJDK 7. There shouldn't be issues with other JDKs, but your mileage may vary. In particular, the Eclipse compiler has been known in the past to differ in its compilation of annotations._
 
 ##Forking and Hacking on GitHub
 It's very hard to write superb libraries for others to use 'in a vacuum'. The very best libraries are always extracted from real, working systems. (To some extent, this explains the exceedingly poor design of many java-supplied packages, such as collections, and the excellent third-party replacements (eg from Google)). A good counter to this is to see code as suitable to be forked, changed and shared for your projects. This is what we want with the HDN code. Without your efforts, and changes for your environments, we can't improve things. 
