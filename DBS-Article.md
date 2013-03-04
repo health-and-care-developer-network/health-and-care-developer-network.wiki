@@ -85,7 +85,35 @@ Standard GNU-like stuff. It's worth understanding the version number, in this ca
 
 If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
 
-### Simple Cross-Check 1 using the Command line
+### Simple Cross-Check 1 using the Command line to verify a patient's NHS Number
+Verifying a NHS number couldn't be simpler. The minimum we need to specify is:-
+
+   hdn-dbs-request --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC
+
+This will produce a file suitable for sending to DBS on standard output (`stdout`).
+
+So what do these mean:-
+ DEFINITION LIST OR TABLE HERE
+
+* `NHS_NUMBER`: The ten digit NHS number. The program will check that the NHS number is valid. Standard hyphen separators (123-456-7890) or space separators (123 456 7890) are valid but not advised. If you use spaces you'll need to escape on the bash command line using single or double quotes to prevent mis-interpretation by the shell (eg `--nhs-number '123 456 7890').
+* `YYYYMMDD`: The patient's exact date of birth.
+* `PID`: If you don't have a suitable input, just use the `NHS_NUMBER`. A future version of this program might default to the `NHS_NUMBER`. Not used by DBS to verify but included so you can correlate you results.
+* `SDS_CODE`: Your organisations's Spine Directory Service Code. Not used by DBS to verify but included so you can correlate you results.
+* `TSC_CODE`: No idea.  Not used by DBS to verify but included so you can correlate you results. 
+
+If you make a mistake, or an argument isn't validly formatted, the program will return an exit code of `2` along with a brief error message on standard error (`stderr`) and a description of the options similar to help.
+
+If you want to put the output in a file, then you can send output to a file using the `--out` switch:-
+
+    hdn-dbs-request --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC --out /PATH/TO/FILE
+
+This will overwrite any existing file.
+
+If you are sending a sequence (series) of requests to DBS, you'll need to use an incrementing sequence number. This is specified using the `--file-sequence-number` switch:-
+
+    hdn-dbs-request --nhs-number NHS_NUMBER --dob YYYYMMDD --local-patient-identifier PID --organisation SDS_CODE --tracing-service-code TSC --out /PATH/TO/FILE --file-sequence-number NUMBER
+
+where `NUMBER` is a positive integer between 1 and 99 999 999 inclusive.
 
 # Installing the tools
 
