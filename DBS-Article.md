@@ -612,28 +612,28 @@ _In the instructions below, `VERSION` refers to the version of the tar ball you 
 1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-dbs-request_VERSION_all.tar.xz >hdn-dbs-request_VERSION_all.tar.xz` where `VERSION` is substituted as above.
 1. Type `sudo tar --extract --xz --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-dbs-request_VERSION_all.tar.xz --directory /`.
 1. Type `rm hdn-dbs-request_VERSION_all.tar.xz`.
-1. Repeat steps 2 to 4, substituting `hdn-deb-response` for `hdn-dbs-request`.
+1. Repeat steps 2 to 4, substituting `hdn-dbs-response` for `hdn-dbs-request`.
 
 #### If you have bzip2 installed
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
 1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-dbs-request_VERSION_all.tar.bz2 >hdn-dbs-request_VERSION_all.tar.bz2` where `VERSION` is substituted as above.
 1. Type `sudo tar --extract --bzip2 --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-dbs-request_VERSION_all.tar.bz2 --directory /`.
 1. Type `rm hdn-dbs-request_VERSION_all.tar.bz2`.
-1. Repeat steps 2 to 4, substituting `hdn-deb-response` for `hdn-dbs-request`.
+1. Repeat steps 2 to 4, substituting `hdn-dbs-response` for `hdn-dbs-request`.
 
 #### If you have gzip installed
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
 1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-dbs-request_VERSION_all.tar.gz >hdn-dbs-request_VERSION_all.tar.gz` where `VERSION` is substituted as above.
 1. Type `sudo tar --extract --gzip --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-dbs-request_VERSION_all.tar.gz --directory /`.
 1. Type `rm hdn-dbs-request_VERSION_all.tar.gz`.
-1. Repeat steps 2 to 4, substituting `hdn-deb-response` for `hdn-dbs-request`.
+1. Repeat steps 2 to 4, substituting `hdn-dbs-response` for `hdn-dbs-request`.
 
 #### If you don't have XZ Utils, Bzip2 or Gzip installed
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
 1. Type `curl --compressed -fsSkL http://services.developer.nhs.uk/repositories/hdn/precise/main/hdn-dbs-request_VERSION_all.tar >hdn-dbs-request_VERSION_all.tar` where `VERSION` is substituted as above.
 1. Type `sudo tar --extract --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-dbs-request_VERSION_all.tar --directory /`.
 1. Type `rm hdn-dbs-request_VERSION_all.tar`.
-1. Repeat steps 2 to 4, substituting `hdn-deb-response` for `hdn-dbs-request`.
+1. Repeat steps 2 to 4, substituting `hdn-dbs-response` for `hdn-dbs-request`.
 
 ## Using the standalone jars
 The jars are listed under a version number (`VERSION` below). You'll need to know the version number of the jar you wish to download. Browse to [http://services.developer.nhs.uk/repositories/hdn/jars/](http://services.developer.nhs.uk/repositories/hdn/jars/) to see the possibilities. There are two jars you will need:-
