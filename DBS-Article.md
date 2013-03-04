@@ -19,7 +19,7 @@ To make it easier to query DBS, both from the command line and from Java, we've 
 * A set of java code libraries with source
 * Forking from github
 
-See HERE for instructions on how to install one of these.
+See below for instructions on how to install one of these.
 
 # Creating Requests
 The best way to get going is to use the command line. We'll look later on how to create requests programmatically using the java library.
