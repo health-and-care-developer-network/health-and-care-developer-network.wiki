@@ -115,6 +115,12 @@ If you are sending a sequence (series) of requests to DBS, you'll need to use an
 
 where `NUMBER` is a positive integer between 1 and 99 999 999 inclusive.
 
+### More advanced searches on the Command line
+These are not currently supported. You'll need to use the library to do these - instructions are below.
+
+## Creating Requests Programmatically using Java
+
+
 # Installing the tools
 
 ## Using the `apt` repository
