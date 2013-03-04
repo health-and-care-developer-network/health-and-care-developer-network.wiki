@@ -497,6 +497,57 @@ If the response file is invalid, you'll see an error message and the exit code w
 
 
 
+## Reading Responses Programmatically using Java
+The way you do this varies depending on what you used above:-
+
+* If you've downloaded or forked source from github, you can use IntelliJ. Open `source/subprojects.ipr` and start hacking.
+* If you've downloaded the jars (and source zips), create a project or add them to an existing project in your favourite IDE (if it isn't IntelliJ, then switch now).
+
+You can either add the `hdn-dbs-response.jar` as is (simple option), or, for more refinement and better integration with other HDN tools, its dependent jar files:-
+
+* common-reflection
+* dbs
+* dbs-parsing
+* dbs-response
+* dbs-response-parsing
+* common-parsers
+* common-serialisers-separatedValues
+* common
+* common-serialisers
+* and the third-party library `annotations.jar`. This is a compile-time only dependency.
+
+This list may change. To find the most up-to-date list, either extract META-INF/MANIFEST.MF from `hdn-dbs-response.jar` and read the `Class-Path` entry, or open the IntelliJ project (`source/subprojects.ipr`) and look at the dependencies of the module `dbs-response-client` (sensibly, module names match jar names and source zip names). Note that you'll not need the `common-commandLine` module (jar) or `jopt-simple` library.
+
+### Simple Cross-Check 1 to verify a patient's NHS Number
+To show how to create requests, we'll look at how to create the same output as the command line.
+
+The core of the response API is the class `ResponseParser` (in `uk.nhs.hdn.dbs.response.parsing.parsers`). In particular, the static method `parseResponse`:-
+
+To illustrate, let's look at a typical code snippet:-
+
+    ...
+    
+    final Response response = parseResponse(inputStream);
+    
+    ...
+
+This parses DBS response data in a standard java `InputStream` and creates a `Response` object. `Response` is inevitably anaemic, as we don't know what you'll want to do with the data. It exposes two public fields:-
+
+    ...
+    
+    final ResponseHeader responseHeader = response.responseHeader;
+    final ResponseBody[] responseBodies = response.responseBodies;
+    
+    ...
+
+The DBS response trailer is not exposed as it provides nothing useful. Instead, the parser validates it is consistent with the header.
+
+ResponseBody may be either known (`KnownResponseBody`) or unknown (`UnknownResponseBody`). The latter occurs when the response is an error condition from DBS. Each of these classes exposes the data retireved from DBS as public fields.
+
+Multiple response bodies may be returned when an Advanced trace or Standard search is performed. They do not occur for other kinds of request.
+
+
+
 
 # Installing the tools
 
