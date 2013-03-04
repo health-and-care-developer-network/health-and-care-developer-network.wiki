@@ -112,6 +112,7 @@ If you want to, you can as an alternative to the steps above you can download th
 You can skip this if your system is up-to-date or you're familiar with using `apt` and its finer points.
 
 1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type apt-get update and press enter to update the system's list of available packages. _(You can skip this step if you're installing the `apt` repository for the first time using the instructions above)._
 1. Make sure your distribution is current. Type `apt-get --auto-remove --no-install-recommends --purge --yes dist-upgrade` and press enter. You may receive prompts if your system is in an unstable state.
 
 ### Installing the `deb` packages
