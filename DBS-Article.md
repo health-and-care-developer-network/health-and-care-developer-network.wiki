@@ -255,7 +255,7 @@ we use `CrossCheck2RequestBody`.
 
     ...
 
-and the variables could be:-
+and the additional variables could be:-
 
     ...
     
@@ -293,7 +293,6 @@ Putting it all together, it might look like:-
     
     public class Example2
     {
-    
     	public void example() throws IOException, CouldNotEncodeDataException
     	{
     		final OutputStream outputStream = out;
@@ -315,15 +314,96 @@ Putting it all together, it might look like:-
     }
 
 
-To see it in code, look at the class `uk.nhs.dbs.request.client.Example1`.
+To see it in code, look at the class `uk.nhs.dbs.request.client.Example2`.
 
 
-### Useful API to know
+### Standard Search (also known as a Trace)
+A standard search tries to find the best matches for NHS Number for an user.
 
+To perform a standard search, we change the implementation of request body. Instead of:-
 
+    ...
+    
+    final RequestBody requestBody = new CrossCheck1RequestBody(localPatientIdentifier, dateOfBirth, nhsNumber);
+    
+    ...
 
-However, a good starting point to understanding them is to look at the source of the `uk.nhs.hdn.dbs.request.client.HdnDbsRequestConsoleEntryPoint` class. You'll find a good place to start is the static `crossCheckNhsNumber` method, which is the point in the code at which there's no more command line parsing going on to distract you.
+we use `StandardSearchRequestBody`.
 
+    ...
+    
+    final RequestBody requestBody = new StandardSearchRequestBody(localPatientIdentifier, dateOfBirth, familyName, givenName, administrativeGender, postCode);
+    
+    ...
+
+and the additional variables could be:-
+
+    ...
+    
+    final NameFragment familyName = new NameFragment("Cohn");
+    final NameFragment givenName = new NameFragment("Raphael");
+    final Gender administrativeGender = Gender.Male;
+    final PostCode postCode = AbstractPostCode.valueOf("LS1 4BY");
+    
+    ...
+
+The variable `nhsNumber` is not needed.
+
+A standard search can return more than one result, and it may be useful to try to distinguish use the resulting addresses and GP practice code (only returned by DBS if known and if not sensitive). To do, this change `NoPracticeOrPatientAddressReturned` for `PracticeAndAddressDataReturnedAlternative` in the request header:-
+
+    ...
+    
+    final RequestHeader requestHeader = new RequestHeader(PracticeAndAddressDataReturnedAlternative, requestingOrganisationCode, tracingServiceCode, fileSequenceNumber);
+    
+    ...
+
+Putting it all together, the code might look like:-
+
+    package uk.nhs.hdn.dbs.request.client;
+    
+    import uk.nhs.hdn.common.postCodes.AbstractPostCode;
+    import uk.nhs.hdn.common.postCodes.PostCode;
+    import uk.nhs.hdn.common.serialisers.CouldNotEncodeDataException;
+    import uk.nhs.hdn.dbs.*;
+    import uk.nhs.hdn.dbs.request.Request;
+    import uk.nhs.hdn.dbs.request.RequestHeader;
+    import uk.nhs.hdn.dbs.request.requestBodies.RequestBody;
+    import uk.nhs.hdn.dbs.request.requestBodies.StandardSearchRequestBody;
+    
+    import java.io.IOException;
+    import java.io.OutputStream;
+    
+    import static java.lang.System.out;
+    import static uk.nhs.hdn.dbs.FileVersion.PracticeAndAddressDataReturnedAlternative;
+    
+    public class Example3
+    {
+    	public void example() throws IOException, CouldNotEncodeDataException
+    	{
+    		final OutputStream outputStream = out;
+    		final SpineDirectoryServiceOrganisationCode requestingOrganisationCode = new SpineDirectoryServiceOrganisationCode("Some code");
+    		final TracingServiceCode tracingServiceCode = new TracingServiceCode("some code");
+    		final int fileSequenceNumber = 1; // range is 1 to RequestHeader.MaximumFileSequenceNumber
+    
+    		final LocalPatientIdentifier localPatientIdentifier = new LocalPatientIdentifier("Some string value of PID");
+    		final DbsDate dateOfBirth = DbsDate.valueOf("20130210"); // YYYYMMDD
+    
+    		final NameFragment familyName = new NameFragment("Cohn");
+    		final NameFragment givenName = new NameFragment("Raphael");
+    		final Gender administrativeGender = Gender.Male;
+    		final PostCode postCode = AbstractPostCode.valueOf("LS1 4BY");
+    		final RequestBody requestBody = new StandardSearchRequestBody(localPatientIdentifier, dateOfBirth, familyName, givenName, administrativeGender, postCode);
+    		final RequestHeader requestHeader = new RequestHeader(PracticeAndAddressDataReturnedAlternative, requestingOrganisationCode, tracingServiceCode, fileSequenceNumber);
+    		final Request request = new Request(requestHeader, requestBody);
+    		request.serialise(outputStream);
+    	}
+    }
+
+To see it in code, look at the class `uk.nhs.dbs.request.client.Example3`.
+
+### Advanced Search
+
+To perform an advanced search using the full range of criteria that can be used by DBS, use the `AdvancedTraceRequestBody` as the `requestBody`.
 
 # Installing the tools
 
