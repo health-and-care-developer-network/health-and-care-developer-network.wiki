@@ -102,8 +102,27 @@ Relative URL | HTTP Method | Results as | Try It! | Notes
 
 ### Search
 
-To search for an organisation using a barcode, append the barcode to the relative URL. For example, for the barcode `5055220798768`, [[http://services.developer.nhs.uk/gs1/organisation/5055220798768]] will find the organisation. Results are returned in the same formats as for all organisations. For the JSON and XML formats, this is the same list structure - but with just one element. This makes parsing simpler.
+To search for an organisation using a barcode, append the barcode to the relative URL. For example, for the barcode `5055220798768`, [[http://services.developer.nhs.uk/gs1/organisation/5055220798768]] will find the organisation. Results are returned in the same formats as for all organisations. For the JSON and XML formats, this is the same list structure - but with just one element. This makes parsing simpler. In the tables below, replace `BARCODE` with a barcode that is either a GTIN-12 (12 digits 0 - 9), GTIN-13 (13 digits 0 - 9) or a GTIN-14 (14 digits 0 - 9). The service validates that the barcode is correctly formatted.
 
+If a match is not found or the barcode is invalid, the service will return 404 Not Found.
+
+Relative URL | HTTP Method | Results as | Try It! | Notes
+--- | --- | --- | --- | ---
+`/gs1/organisation/BARCODE` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/5055220798768` | 
+`/gs1/organisation/BARCODE` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/5055220798768` | 
+`/gs1/organisation/BARCODE` | GET | JSON | [[http://services.developer.nhs.uk/gs1/organisation/5055220798768]] | 
+`/gs1/organisation/BARCODE?format=xml` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=xml` | 
+`/gs1/organisation/BARCODE?format=xml` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=xml` | 
+`/gs1/organisation/BARCODE?format=xml` | GET | XML | [[http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=xml]] | 
+`/gs1/organisation/BARCODE?format=csv` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=csv` | 
+`/gs1/organisation/BARCODE?format=csv` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=csv` | 
+`/gs1/organisation/BARCODE?format=csv` | GET | CSV | [[http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=csv]] | Always includes a header row
+`/gs1/organisation/BARCODE?format=tsv` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=tsv` | 
+`/gs1/organisation/BARCODE?format=tsv` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=tsv` | 
+`/gs1/organisation/BARCODE?format=tsv` | GET | TSV | [[http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=tsv]] | Always includes a header row
+`/gs1/organisation/BARCODE?format=json&callback=FUNCTION` | OPTIONS | List of Headers with `Allow` Header | `curl --head http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=json&callback=FUNCTION` | 
+`/gs1/organisation/BARCODE?format=json&callback=FUNCTION` | HEAD | List of Headers | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=json&callback=FUNCTION` | 
+`/gs1/organisation/BARCODE?format=json&callback=FUNCTION` | GET | JSONP | [[http://services.developer.nhs.uk/gs1/organisation/5055220798768?format=json&callback=FUNCTION]] | `FUNCTION` should be replaced by an appropriate callback name
 
 
 
