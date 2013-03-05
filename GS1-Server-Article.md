@@ -32,7 +32,7 @@ A further complexity is that the GS1 company prefixes vary in length - a bit lik
 All this can make finding information about barcodes hard.
 
 # Finding information - the HDN GS1 Web Service
-To make it easier to find out information about the range of barcodes in use in the NHS, the GS1 Web Service has been written. It's a simple REST interface with an endpoint at `http://services.developer.nhs.uk/gs1/`.
+To make it easier to find out information about the range of barcodes in use in the NHS, the GS1 Web Service has been written. It's a simple REST interface with an endpoint at `http://services.developer.nhs.uk/gs1/organisation/`.
 
 The service provides ways to either:-
 
@@ -75,6 +75,9 @@ If the `OPTIONS` header is specified then an `Allow` header is returned with a c
 ## Resources
 
 ### All Organisations
+
+Relative URL | Try It!
+`/gs1/organisation/` | [[http://services.developer.nhs.uk/gs1/organisation/]]
 
 Markdown | Less | Pretty
 --- | --- | ---
