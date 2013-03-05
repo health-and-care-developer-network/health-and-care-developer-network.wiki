@@ -47,7 +47,7 @@ For convenience, there's also a java client that wraps up using the REST API. Yo
 
 ## Endpoint
 
-The relative path to the REST service endpoint is `/gs1/organisations/`. The public, production endpoint is at `http://services.developer.nhs.uk/gs1/organisations/`. This is hosted on Azure and does not support the use of ping (and other ICMP operations) to determine service availability.
+The relative path to the REST service endpoint is `/gs1/organisation/`. The public, production endpoint is at `http://services.developer.nhs.uk/gs1/organisation/`. This is hosted on Azure and does not support the use of ping (and other ICMP operations) to determine service availability.
 
 ## HTTP Version
 
@@ -74,7 +74,12 @@ If the `OPTIONS` header is specified then an `Allow` header is returned with a c
 
 ## Resources
 
-### 
+### All Organisations
+
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
 
 
 
@@ -92,7 +97,7 @@ The web service is open source. The server is such that it can be used either as
 ## If you've installed the `deb` package
 If you've installed using the `apt` repository, then the server is started automatically. It will also start automatically on boot once the network is available. It is controlled using `upstart`, the Ubuntu replacement for SysV `init.d`. The upstart job is called `hdn-gs1-server` and its configuration file is `/etc/init/hdn-gs1-server.conf`. To stop the server, run `stop hdn-gs1-server`. To start it, run `start hdn-gs1-server`. To find out if it is running, run `status hdn-gs1-server`.
 
-Default settings for binding, ports and the like are controlled using `/etc/default/hdn-gs1-server` (which specifies a profile to use) and `/etc/hdn-gs1-server/profiles/ordinary`. The `upstart` job uses this `ordinary` profile. Additionally, environment variables can be used to control debugging and java functionality. Some example settings for remote debugging and visualvm (using jstatd) are in the profile `/etc/hdn-gs1-server/profiles/debug`. Examine the file `/usr/sbin/hdn-gs1-server` to see other environment variables and how they are used. Firewall settings are in sub folders under `/etc/hdn-firewall/`.
+Default settings for binding, ports and the like are controlled using `/etc/default/hdn-gs1-server` (which specifies a profile to use) and `/etc/hdn-gs1-server/profiles/ordinary`. The `upstart` job uses this `ordinary` profile. Additionally, environment variables can be used to control debugging and java functionality. Some example settings for remote debugging and visualvm (using jstatd) are in the profile `/etc/hdn-gs1-server/profiles/debug`. Examine the file `/usr/sbin/hdn-gs1-server` to see other environment variables and how they are used. Firewall settings are in sub folders under `/etc/hdn-firewall/`. Heap size is controlled by `/etc/hdn-gs1-server/heap-size`.
 
 ## If using the standalone java program
 You can run the program as:-
