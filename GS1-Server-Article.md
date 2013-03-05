@@ -100,9 +100,9 @@ Relative URL | HTTP Method | Results as | Try It! | Notes
 `/gs1/organisation/?format=json&callback=FUNCTION` | HEAD | List of Headers | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/?format=json&callback=FUNCTION` | 
 `/gs1/organisation/?format=json&callback=FUNCTION` | GET | JSONP | [[http://services.developer.nhs.uk/gs1/organisation/?format=json&callback=FUNCTION]] | `FUNCTION` should be replaced by an appropriate callback name
 
-
 ### Search
 
+To search for an organisation using a barcode, append the barcode to the relative URL. For example, for the barcode `5055220798768`, [[http://services.developer.nhs.uk/gs1/organisation/5055220798768]] will find the organisation. Results are returned in the same formats as for all organisations. For the JSON and XML formats, this is the same list structure - but with just one element. This makes parsing simpler.
 
 
 
