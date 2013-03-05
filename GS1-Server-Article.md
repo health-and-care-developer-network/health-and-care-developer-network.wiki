@@ -77,6 +77,7 @@ If the `OPTIONS` header is specified then an `Allow` header is returned with a c
 ### All Organisations
 
 Relative URL | Try It!
+--- | ---
 `/gs1/organisation/` | [[http://services.developer.nhs.uk/gs1/organisation/]]
 
 Markdown | Less | Pretty
