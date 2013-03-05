@@ -72,6 +72,9 @@ Additional headers are added to prevent use by robots, to overcome weaknesses in
 
 If the `OPTIONS` header is specified then an `Allow` header is returned with a comma and whitespace separate string of supported HTTP methods for the resource.
 
+## Return Codes
+Queries using GET and HEAD will return either 200 OK or 404 Not Found. Queries using OPTIONS will return 204 No Content.
+
 ## Character Sets (charset)
 All text results use the `UTF-8` charset without exception. An 'UTF-8 BOM' (sic) does *not* precede the data.
 
@@ -81,23 +84,24 @@ All text results use the `UTF-8` charset without exception. An 'UTF-8 BOM' (sic)
 
 Relative URL | HTTP Method | Results as | Try It! | Notes
 --- | --- | --- | --- | ---
-`/gs1/organisation/` | OPTIONS | List of Headers with `Allow` Header | | 
-`/gs1/organisation/` | HEAD | List of Headers | | 
+`/gs1/organisation/` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/` | 
+`/gs1/organisation/` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/` | 
 `/gs1/organisation/` | GET | JSON | [[http://services.developer.nhs.uk/gs1/organisation/]] | 
-`/gs1/organisation/?format=xml` | OPTIONS | List of Headers with `Allow` Header | | 
-`/gs1/organisation/?format=xml` | HEAD | List of Headers | | 
+`/gs1/organisation/?format=xml` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/?format=xml` | 
+`/gs1/organisation/?format=xml` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/?format=xml` | 
 `/gs1/organisation/?format=xml` | GET | XML | [[http://services.developer.nhs.uk/gs1/organisation/?format=xml]] | 
-`/gs1/organisation/?format=csv` | OPTIONS | List of Headers with `Allow` Header | | 
-`/gs1/organisation/?format=csv` | HEAD | List of Headers | | 
+`/gs1/organisation/?format=csv` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/?format=csv` | 
+`/gs1/organisation/?format=csv` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/?format=csv` | 
 `/gs1/organisation/?format=csv` | GET | CSV | [[http://services.developer.nhs.uk/gs1/organisation/?format=csv]] | Always includes a header row
-`/gs1/organisation/?format=tsv` | OPTIONS | List of Headers with `Allow` Header | | 
-`/gs1/organisation/?format=tsv` | HEAD | List of Headers | | 
+`/gs1/organisation/?format=tsv` | OPTIONS | List of Headers with `Allow` Header | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/?format=tsv` | 
+`/gs1/organisation/?format=tsv` | HEAD | List of Headers | `curl --head http://services.developer.nhs.uk/gs1/organisation/?format=tsv` | 
 `/gs1/organisation/?format=tsv` | GET | TSV | [[http://services.developer.nhs.uk/gs1/organisation/?format=tsv]] | Always includes a header row
-`/gs1/organisation/?format=json&callback=FUNCTION` | OPTIONS | List of Headers with `Allow` Header | | 
-`/gs1/organisation/?format=json&callback=FUNCTION` | HEAD | List of Headers | | 
+`/gs1/organisation/?format=json&callback=FUNCTION` | OPTIONS | List of Headers with `Allow` Header | `curl --head http://services.developer.nhs.uk/gs1/organisation/?format=json&callback=FUNCTION` | 
+`/gs1/organisation/?format=json&callback=FUNCTION` | HEAD | List of Headers | `curl -v -X OPTIONS http://services.developer.nhs.uk/gs1/organisation/?format=json&callback=FUNCTION` | 
 `/gs1/organisation/?format=json&callback=FUNCTION` | GET | JSONP | [[http://services.developer.nhs.uk/gs1/organisation/?format=json&callback=FUNCTION]] | `FUNCTION` should be replaced by an appropriate callback name
 
 
+### Search
 
 
 
