@@ -76,10 +76,12 @@ If the `OPTIONS` header is specified then an `Allow` header is returned with a c
 
 ### All Organisations
 
-Relative URL | HTTP Method | Try It!
+Relative URL | HTTP Method | Results as | Try It!
 --- | --- | ---
-`/gs1/organisation/` | GET | [[http://services.developer.nhs.uk/gs1/organisation/]]
-`/gs1/organisation/` | HEAD | 
+`/gs1/organisation/` | OPTIONS | List of Headers with `Allow` Header |
+`/gs1/organisation/` | HEAD | List of Headers |
+`/gs1/organisation/` | GET | JSON | [[http://services.developer.nhs.uk/gs1/organisation/]]
+
 
 Markdown | Less | Pretty
 --- | --- | ---
