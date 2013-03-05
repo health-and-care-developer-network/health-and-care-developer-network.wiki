@@ -160,21 +160,107 @@ This list may change. To find the most up-to-date list, either extract META-INF/
 
 The 'guts' of the java library's API is the class `ControlFileWriter`. It's in the package `uk.nhs.hdn.dts.client.out`.
 
+Using it is quite straightforward:-
 
+    ...
+    
+    final ControlFileWriter controlFileWriter = new ControlFileWriter(controlFileOutputStream);
+    controlFileWriter.writeControlFile(workflowIdentifier, subject, localIdentifier, dtsIdentifier, contentEncoding, smtpAddresses, dtsNames);
+    
+    ...
 
+The first line creates a `controlFileWriter` around an `OutputStream`. Typically this would be a file. The second line writes the control file, using all the necessary information. It throws as `CouldNotSerialiseException` if it can't (eg because of an IO problem). Some information is optional, such as the localIdentifier. Instead of using `null`, which is bad practice, the java domain for DTS uses the [[Null Object Pattern|http://en.wikipedia.org/wiki/Null_Object_pattern]] (a bit of misnomer, as it should be called the Unknown Object Pattern). For most of the domain value types, an empty string is interpreted as the unknown object, and is available as a singleton constant on the parent value type.
 
+The second line also closes the OutputStream, as it is of no more use once the control file data is written.
 
+Of course, it would be useful to see how to specify some of the needed arguments:-
 
+    ...
+    
+    final WorkflowIdentifier workflowIdentifier = new WorkflowIdentifier("workflow");
+    final Subject subject = UnknownSubject;
+    final LocalIdentifier localIdentifier = UnknownLocalIdentifier;
+    final DtsIdentifier dtsIdentifier = UnknownDtsIdentifier;
+    final ContentEncoding contentEncoding = AsIs;
+    final AddressPair<SmtpAddress> smtpAddresses = new AddressPair<>(new SmtpAddress("raphael.cohn@stormmq.com"), new SmtpAddress("adam.hatherly@nhs.net"));
+    final AddressPair<DtsName> dtsNames = UnknownDtsNames;
+    
+   ...
 
+To make things easy, the library can also create a control file correctly named and copy in and correctly name the data file to send:-
 
+    ...
+    
+    final File outFolder = new File("/path/to/dts/out/folder");
+    final File inDataFile = new File("/path/to/data/file/to/send");
+    final String siteIdentifierIncludingApp = "SOME_APP_NAME";
+    final TransactionSequenceIdentifier sequenceIdentifier = valueOf("00000002");
+    final OutputStream controlFileOutputStream = copyDataFileAndCreateEmptyControlFile(outFolder, inDataFile, siteIdentifierIncludingApp, sequenceIdentifier);
+    
+    ...
 
+Putting it altogether, a sample class might look like:-
 
+    /*
+     * © Crown Copyright 2013
+     *
+     * Licensed under the Apache License, Version 2.0 (the "License");
+     * you may not use this file except in compliance with the License.
+     * You may obtain a copy of the License at
+     *
+     *     http://www.apache.org/licenses/LICENSE-2.0
+     *
+     * Unless required by applicable law or agreed to in writing, software
+     * distributed under the License is distributed on an "AS IS" BASIS,
+     * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     * See the License for the specific language governing permissions and
+     * limitations under the License.
+     */
+    
+    package uk.nhs.hdn.dts.client.out;
+    
+    import uk.nhs.hdn.common.serialisers.CouldNotSerialiseException;
+    import uk.nhs.hdn.dts.domain.*;
+    import uk.nhs.hdn.dts.domain.identifiers.DtsIdentifier;
+    import uk.nhs.hdn.dts.domain.identifiers.LocalIdentifier;
+    import uk.nhs.hdn.dts.domain.identifiers.WorkflowIdentifier;
+    
+    import java.io.File;
+    import java.io.IOException;
+    import java.io.OutputStream;
+    
+    import static uk.nhs.hdn.dts.client.out.ControlFileWriter.copyDataFileAndCreateEmptyControlFile;
+    import static uk.nhs.hdn.dts.domain.AddressPair.UnknownDtsNames;
+    import static uk.nhs.hdn.dts.domain.ContentEncoding.AsIs;
+    import static uk.nhs.hdn.dts.domain.Subject.UnknownSubject;
+    import static uk.nhs.hdn.dts.domain.TransactionSequenceIdentifier.valueOf;
+    import static uk.nhs.hdn.dts.domain.identifiers.DtsIdentifier.UnknownDtsIdentifier;
+    import static uk.nhs.hdn.dts.domain.identifiers.LocalIdentifier.UnknownLocalIdentifier;
+    
+    public class Example1
+    {
+    	public void example() throws IOException, CouldNotSerialiseException
+    	{
+    		final File outFolder = new File("/path/to/dts/out/folder");
+    		final File inDataFile = new File("/path/to/data/file/to/send");
+    		final String siteIdentifierIncludingApp = "SOME_APP_NAME";
+    		final TransactionSequenceIdentifier sequenceIdentifier = valueOf("00000002");
+    		final OutputStream controlFileOutputStream = copyDataFileAndCreateEmptyControlFile(outFolder, inDataFile, siteIdentifierIncludingApp, sequenceIdentifier);
+    
+    		final WorkflowIdentifier workflowIdentifier = new WorkflowIdentifier("workflow");
+    		final Subject subject = UnknownSubject;
+    		final LocalIdentifier localIdentifier = UnknownLocalIdentifier;
+    		final DtsIdentifier dtsIdentifier = UnknownDtsIdentifier;
+    		final ContentEncoding contentEncoding = AsIs;
+    		final AddressPair<SmtpAddress> smtpAddresses = new AddressPair<>(new SmtpAddress("raphael.cohn@stormmq.com"), new SmtpAddress("adam.hatherly@nhs.net"));
+    		final AddressPair<DtsName> dtsNames = UnknownDtsNames;
+    
+    		final ControlFileWriter controlFileWriter = new ControlFileWriter(controlFileOutputStream);
+    		controlFileWriter.writeControlFile(workflowIdentifier, subject, localIdentifier, dtsIdentifier, contentEncoding, smtpAddresses, dtsNames);
+    	}
+    }
 
-
-
-
-
-
+This is available in the class `uk.nhs.hdn.dts.client.out.Example1`.
 
 
 # Installing the tools
