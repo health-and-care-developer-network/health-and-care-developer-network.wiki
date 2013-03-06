@@ -1,5 +1,5 @@
 # Data Transfer Service (DTS)
-The Data Transfer Service (DTS) is used to send and receiver files between NHS organisations and departments. It's widely used.
+The Data Transfer Service (DTS) is used to send and receive files between NHS organisations and departments. It's widely used.
 
 DTS itself uses polling clients with a control file format for both sending and receiving. (Yes, that's right, the design is rather dated and evolved from a SMTP layer - today one would just use an AMQP broker and have a solution in days for a few £K). In particular the control file format is a bit picky. Its also used for some status changes. Additionally, there's a special XML-RPC web service called RATS for tracking 'in-flight' data and whether it has been delivered. A bit like UPS, but without the nice brown vans.
 
