@@ -1,0 +1,369 @@
+# data.gov.uk and CKAN
+A lot of very useful NHS data is published by data.gov.uk. To find it, one uses their installation of CKAN. In particular, its REST API. So far, so good. However, the CKAN is just a little bit _too_ difficult to use from the command line or java.
+
+So, as with other things, we wrote some open source clients to make it a lot easier. There are 6 clients:-
+
+* hdn-ckan-list
+* hdn-ckan-details
+* hdn-ckan-relationships
+* hdn-ckan-query
+* hdn-ckan-dataset-search
+* hdn-ckan-resource-search
+
+The split is to cater for differences in using and manipulating the CKAN API.
+
+The clients are such that they can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as six java libraries (jar files). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decreasing convenience, are:-
+
+* Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
+* A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
+* Six standalone java jars, with all dependencies included, suitable for execution or as a library
+* A set of java code libraries with source
+* Forking from github
+
+See below for instructions on how to install one of these.
+
+The best way to get going is to use the command line. We'll look later on how to create requests programmatically using the java library.
+
+# Using the Clients on the Command Line
+
+The way you do this varies depending on what you used above:-
+
+* If you've installed the `deb` package or the tar ball, you'll have the programs on your `PATH`. To use one of them, open a terminal console and type its name, eg `hdn-ckan-list`. They take standard POSIX options. The programs are:-
+ * `hdn-ckan-list`
+ * `hdn-ckan-details`
+ * `hdn-ckan-relationships`
+ * `hdn-ckan-query`
+ * `hdn-ckan-dataset-search`, and
+ * `hdn-ckan-resource-search` 
+* If you've installed the standalone jar files, you'll need to run commands from the from the folder you downloaded the files to. Open a terminal console and change folder to the folder it is in. For example, for `hdn-ckan-list`, type `java -jar hdn-ckan-list.jar`. Each jar takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-ckan-XXXX ...` you can substitute `java -jar hdn-ckan-XXXX.jar ...`
+* If you've downloaded or forked source from github, you can use IntelliJ to run the main classes. Open `source\subprojects.ipr` and run the main classes in the group `ckan`, sub-group `client`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
+
+
+## Using hdn-ckan-list
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-list --help` (remember to substitute `java -jar hdn-ckan-list.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option           Description              
+    ------           -----------              
+    --dataset-ids    dataset-ids              
+    --dataset-names  dataset-names            
+    --group-ids      group-ids                
+    --group-names    group-names              
+    --help           Displays help for options
+    --licences       licences                 
+    --tag-counts     tag-counts               
+    --tags           tags                     
+    --version        Displays version         
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-list -h` and `hdn-ckan-list --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-list --version`:-
+
+    hdn-ckan-list 2013.03.06.1127-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+### Getting a List of all the Known Identifiers on data.gov.uk
+Apart from the options `--help` and `--version`, you need to specify one, and one only, of the options above. Each option returns a list of identifiers, with a header row.
+
+This really couldn't be easier:-
+
+    hdn-ckan-list --dataset-names
+
+Retrieves a list of dataset names, and displays it on standard out (`stdout`):-
+
+    datasetName
+    warwickshire-public-weighbridges
+    disclosure-ministerial-external-meetings-defra
+    sw-sha-financial-tansactions
+    staff-organograms-and-pay-joint-nature-conservation-committee
+    financial-transactions-over-25k-from-nottingham-city-pct-april-2012
+    student_loans_for_higher_education_in_england
+    special-waste-arisings-19867-to-2003
+    addressbase-premium
+    financial-transactions-data-bis-bbsrc-sept-2011
+
+    ...
+
+The exit code is `0`. Effectively, the results are a single column of tab separated value (TSV) data, with a header row. The data in data.gov.uk isn't particularly clean, and occasionally you'll find data with embedded CR (Carriage Return), LF (Line Feed) and HT (Horizontal Tab) control codes. When these are encountered, the data returned uses the Unicode replacement character U+FFFD, as these control codes are invalid in TSV. You'll know when this happens, as you'll see a black diamond with a question mark in it on most modern terminals.
+
+By the way, the sort order of the data isn't known, and the order of the results is unlikely to be stable.
+
+If you don't want the header row you can remove it using `tail` on POSIX systems:-
+
+    hdn-ckan-list --dataset-names | tail -n +2
+
+Which gives:-
+
+    warwickshire-public-weighbridges
+    disclosure-ministerial-external-meetings-defra
+    sw-sha-financial-tansactions
+    staff-organograms-and-pay-joint-nature-conservation-committee
+    financial-transactions-over-25k-from-nottingham-city-pct-april-2012
+    student_loans_for_higher_education_in_england
+    special-waste-arisings-19867-to-2003
+    addressbase-premium
+    financial-transactions-data-bis-bbsrc-sept-2011
+    
+    ...
+
+There are far more lists you can retrieve:-
+
+* dataset-ids
+* group-ids
+* group-names
+* tags
+* tag-counts
+* licences
+
+All of these return single columns, except for licences and tag-counts. Let's take a look at each of them.
+
+
+#### Dataset Ids
+
+    hdn-ckan-list --dataset-ids
+
+Retrieves a list of dataset ids, and displays it on standard out (`stdout`):-
+
+    datasetId
+    00055483-dd79-4ada-b4be-eb54eeaec19b
+    0011142e-93ba-4fc1-b27a-fc708a0aa84b
+    0023048e-6173-419f-9828-50965ea76d78
+    00285196-57e4-4048-9266-d3afde801c30
+    0033ca90-c6b4-400b-9f94-20b4fbadc0d4
+
+    ...
+
+Dataset ids are considered more useful by CKAN (!), as a dataset name can change. An id, being a UUID, does not.
+
+#### Group Ids
+
+    hdn-ckan-list --group-ids
+
+Retrieves a list of group ids, and displays it on standard out (`stdout`):-
+
+    groupId
+    f253ec11-900c-45da-86e0-4dd10f5f6b37
+    1cb62be8-50cd-4d87-869d-26dafeb5f649
+    27c0e1d8-d95e-4ead-8690-395228ec57d9
+    6c6263fc-bbe7-43cf-9907-cb5aad52e872
+    609c5a75-4967-40c4-959f-620d029cd390
+    
+    ...
+
+#### Group Names
+
+    hdn-ckan-list --group-names
+
+Retrieves a list of group names, and displays it on standard out (`stdout`):-
+
+    groupName
+    2gether-nhs-foundation-trust
+    aberdeen-city-council
+    advantage-west-midlands
+    advisory-conciliation-and-arbitration-service
+    agri-food-and-biosciences-institute
+    
+    ...
+
+#### Tags
+
+    hdn-ckan-list --tags
+
+Retrieves a list of tags, and displays it on standard out (`stdout`):-
+
+    tag
+    'Other' meteorological measurements
+    -10000
+    -asylum-seekers
+    -bad-weather
+    -bank-holidays
+    
+    ...
+
+
+#### Tag Counts
+
+    hdn-ckan-list --tag-counts
+
+Retrieves a list of tags and their counts and display in on standard out (`stdout`):-
+
+    name	count
+    'Other' meteorological measurements	1
+    -10000	1
+    -asylum-seekers	1
+    -bad-weather	1
+    -bank-holidays	1
+    
+    ...
+
+#### Licences
+
+    hdn-ckan-list --licences
+
+Retrieves a list of licences and their details and display in on standard out (`stdout`):-
+
+    status	maintainer	family	title	url	is_generic	is_okd_compliant	is_osi_compliant	domain_data	domain_content	domain_software	id
+    active			License Not Specified		true	false	false	false	false	false	notspecified
+    active			Open Data Commons Public Domain Dedication and Licence (PDDL)	http://www.opendefinition.org/licenses/odc-pddl	false	true	false	true	falsfalse	odc-pddl
+    active			Open Data Commons Open Database License (ODbL)	http://www.opendefinition.org/licenses/odc-odbl	false	true	false	true	false	false	odc-odbl
+    active			Open Data Commons Attribution License	http://www.opendefinition.org/licenses/odc-by	false	true	false	true	false	false	odc-by
+    active			Creative Commons CCZero	http://www.opendefinition.org/licenses/cc-zero	false	true	false	true	true	false	cc-zero
+
+
+
+
+
+
+
+
+
+
+# Installing the tools
+
+## Using the `apt` repository
+This is the preferred way, as it minimises the effort to use any of the other HDN provided code libraries. There are two steps:-
+
+* Configure your system to use the `apt` repository
+* Make sure your system is up-to-date _(Optional)_
+* Install the packages
+
+### Configuring your system to use our `apt` repository
+_If you've configured your system to use the `apt` repository before you can skip this step_
+
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+2. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/hdn.sh | bash` and press enter.
+3. Follow the prompts; where a password is requested, it is for the current user (you).
+4. Type `apt-get update` and press enter to update the system's list of available packages.
+
+_Note:_ The repository is currently served over HTTP. It could be served over HTTPS, but there is not currently a certificate available for the server.
+
+If you want to, you can as an alternative to the steps above you can download the entire repository using `wget`, and then set up it up locally by running `hdn.sh file`. Be aware that this will mean that you will not receive updates.
+
+### Make sure your system is up-to-date _(Optional)_
+You can skip this if your system is up-to-date or you're familiar with using `apt` and its finer points.
+
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type apt-get update and press enter to update the system's list of available packages. _(You can skip this step if you're installing the `apt` repository for the first time using the instructions above)._
+1. Make sure your distribution is current. Type `apt-get --auto-remove --no-install-recommends --purge --yes dist-upgrade` and press enter. You may receive prompts if your system is in an unstable state.
+
+### Installing the `deb` packages
+
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Install the client. Type `apt-get --auto-remove --no-install-recommends --purge --yes install hdn-ckan-client` and press enter.
+
+These steps will install the latest versions of these packages. If you need to install an older version, browse to [http://services.developer.nhs.uk/repositories/hdn/precise/main/](http://services.developer.nhs.uk/repositories/hdn/precise/main/), find the version you want and then use `apt-get` pinning features to constrain the version. (For details, see the `apt-get` man pages).
+
+## Using the tar balls
+This way is most suitable if you're using a non Debian/Ubuntu based Linux (or one which is older than Ubuntu 12.04 LTS), a POSIX based system (eg Mac OS X) or cygwin. There are two steps:-
+
+* Installing any necessary prerequisites
+* Downloading, decompressing and installing the tar ball
+
+### Installing Necessary Prerequisites
+To use the tar balls, you'll need to make sure the following are installed on your system and are available on the `PATH` of any terminal console you'll be using:-
+
+* bash (at least version 3.2)
+* tar (ideally the GNU variant; the BSD one has been known to cause trouble)
+* cURL (usually present as the curl binary; not present by default in cygwin)
+* Preferably one of gzip, bzip2 or XZ Utils (usually present as the xz binary), but these are not essential
+
+### Downloading, decompressing and installing the tar ball
+Which tar ball you download and decompress depends on whether you have XZ Utils, bzip2 or gzip (or nothing at all). They all produce the same installation, but can reduce the size of the download substantially. The tar balls include a version number. You'll need to know the version number of the tar ball you wish to download. The tar balls are named `hdn-ckan-client_VERSION_all.tarEXT`, where `EXT` is either `xz`, `bz2`, `gz` or `` (blank). `EXT` identifiers the way the tar ball has been compressed. In the instructions below, `VERSION` refers to the version of the tar ball you are downloading. Versions are based on time stamps. If you're not sure which one you want, the latest one is always stable. Browse to [http://services.developer.nhs.uk/repositories/hdn/tarballs/](http://services.developer.nhs.uk/repositories/hdn/tarballs/) to see the possibilities.
+
+#### If you have XZ Utils installed (it is present on all newer Linux distros)
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-ckan-client_VERSION_all.tar.xz >hdn-ckan-client_VERSION_all.tar.xz` where `VERSION` is substituted as above.
+1. Type `sudo tar --extract --xz --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-ckan-client_VERSION_all.tar.xz --directory /`.
+1. Type `rm hdn-ckan-client_VERSION_all.tar.xz`.
+
+#### If you have bzip2 installed
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-ckan-client_VERSION_all.tar.bz2 >hdn-ckan-client_VERSION_all.tar.bz2` where `VERSION` is substituted as above.
+1. Type `sudo tar --extract --bzip2 --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-ckan-client_VERSION_all.tar.bz2 --directory /`.
+1. Type `rm hdn-ckan-client_VERSION_all.tar.bz2`.
+
+#### If you have gzip installed
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type `curl -fsSkL http://services.developer.nhs.uk/repositories/hdn/tarballs/hdn-ckan-client_VERSION_all.tar.gz >hdn-ckan-client_VERSION_all.tar.gz` where `VERSION` is substituted as above.
+1. Type `sudo tar --extract --gzip --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-ckan-client_VERSION_all.tar.gz --directory /`.
+1. Type `rm hdn-ckan-client_VERSION_all.tar.gz`.
+
+#### If you don't have XZ Utils, Bzip2 or Gzip installed
+1. Open a terminal console (command prompt or command line) or ssh onto your chosen computer.
+1. Type `curl --compressed -fsSkL http://services.developer.nhs.uk/repositories/hdn/precise/main/hdn-ckan-client_VERSION_all.tar >hdn-ckan-client_VERSION_all.tar` where `VERSION` is substituted as above.
+1. Type `sudo tar --extract --numeric-owner --preserve --same-owner --no-overwrite-dir --verbose --file hdn-ckan-client_VERSION_all.tar --directory /`.
+1. Type `rm hdn-ckan-client_VERSION_all.tar`.
+
+## Using the standalone jars
+The jars are listed under a version number (`VERSION` below). You'll need to know the version number of the jar you wish to download. Browse to [http://services.developer.nhs.uk/repositories/hdn/jars/](http://services.developer.nhs.uk/repositories/hdn/jars/) to see the possibilities. The jars you'll need are called:-
+
+* `hdn-ckan-list.jar`
+* `hdn-ckan-details.jar`
+* `hdn-ckan-relationships.jar`
+* `hdn-ckan-query.jar`
+* `hdn-ckan-dataset-search.jar`
+* `hdn-ckan-resource-search.jar`
+
+These jars are _standalone_. This means that it they:-
+
+* have a manifest so you can run as just `java -jar FILE_NAME.jar`
+* include all dependent jars, including third party dependencies.
+
+Once you have downloaded the _standalone_ jar file you want, you can run it. For example, this runs `hdn-ckan-list.jar`
+
+    java -jar hdn-ckan-list.jar
+
+If for some reason, you don't want the embedded dependencies, you can download them without. These files are:-
+
+* `hdn-ckan-list-without-third-party-dependencies.jar`
+* `hdn-ckan-details-without-third-party-dependencies.jar`
+* `hdn-ckan-relationships-without-third-party-dependencies.jar`
+* `hdn-ckan-query-without-third-party-dependencies.jar`
+* `hdn-ckan-dataset-search-without-third-party-dependencies.jar`
+* `hdn-ckan-resource-search-without-third-party-dependencies.jar`
+
+This is not to be recommended. If you don't want the dependencies because you want to use the underlying libraries or source (or both), jump to the next section.
+
+## Using the Java libraries with source
+The jars are listed under a version number (`VERSION` below). The sources are named the same as the jar, but with a `.zip` extension. You'll need to know the version number of the jar and zip you wish to download. Browse to [http://services.developer.nhs.uk/repositories/hdn/jars/](http://services.developer.nhs.uk/repositories/hdn/jars/) to see the possibilities.
+
+These jar files are _not standalone_, but they do have a `Class-Path` annotation in their manifest which resolves to the other jar files they depend on. This includes a modicum of third-party dependencies (which, for the libraries, are a compile time dependency on annotations.jar, and for the executable clients, jopt-simple at runtime as well). The 'Class-Path' is set so that the dependencies are in the same folder.
+
+The easiest thing to do is probably to `wget` all the jar files and sources for a particular version:-
+
+    wget --no-parent --recursive 1 --no-directories --no-host-directories http://services.developer.nhs.uk/repositories/hdn/jars/VERSION/ FOLDER_TO_SAVE_IN/ && rm -r FOLDER_TO_SAVE_IN/index.html
+
+Where `VERSION` is the version (above) and `FOLDER_TO_SAVE_IN` is a local path. You may want to make sure there's nothing in `FOLDER_TO_SAVE_IN` before downloading. We recommend naming it after the `VERSION`.
+
+_*Note:* The source is designed to be compiled using Java 7, in particular `javac`, and has only been tested using OpenJDK 7. There shouldn't be issues with other JDKs, but your mileage may vary. In particular, the Eclipse compiler has been known in the past to differ in its compilation of annotations._
+
+##Forking and Hacking on GitHub
+It's very hard to write superb libraries for others to use 'in a vacuum'. The very best libraries are always extracted from real, working systems. (To some extent, this explains the exceedingly poor design of many java-supplied packages, such as collections, and the excellent third-party replacements (eg from Google)). A good counter to this is to see code as suitable to be forked, changed and shared for your projects. This is what we want with the HDN code. Without your efforts, and changes for your environments, we can't improve things. 
+
+One can see the impact of the vacuum in this code. In many places, the Java code exposes fields as public final values. There are types which do no more than wrap strings. For those brought up used to 'bean-style' java programming, this might seem odd. However, it makes it far easier for you to find the place for your functionality, and add it. We can't encapsulate properties and provide behaviours as methods as we don't know your use cases - but we don't want to commit to an anaemic domain full of getters and setters that do nothing but add noise. Indeed, we don't want setters - we want you to use immutability, and constructor injection. Treat the arrays as immutable, and the collections, and it becomes simple to work with.
+
+We'd encourage you to fork from github. The repository is at `https://github.com/health-and-care-developer-network/health-and-care-developer-network`. Take a look at [[Building]] to see how to get using it.
