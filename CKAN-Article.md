@@ -234,6 +234,293 @@ Retrieves a list of licences and their details and display in on standard out (`
     active			Creative Commons CCZero	http://www.opendefinition.org/licenses/cc-zero	false	true	false	true	true	false	cc-zero
 
 
+## Using hdn-ckan-details
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-details --help` (remember to substitute `java -jar hdn-ckan-details.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option                            Description              
+    ------                            -----------              
+    --dataset-by-id <Dataset UUID>    dataset-by-id            
+    --dataset-by-name <Dataset Name>  dataset-by-name          
+    --group-by-id <Group UUID>        group-by-id              
+    --group-by-name <Group Name>      group-by-name            
+    --help                            Displays help for options
+    --revision-by-id <Revision UUID>  revision-by-id           
+    --version                         Displays version         
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-details -h` and `hdn-ckan-details --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-details --version`:-
+
+    hdn-ckan-details 2013.03.06.1127-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+
+
+
+### Getting a Dataset by name
+Apart from the options `--help` and `--version`, you need to specify one, and one only, of the options above. Each option returns a single row of data, with a header row, as tab separated values (TSV).
+
+This really couldn't be easier:-
+
+    hdn-ckan-details --dataset-by-name warwickshire-public-weighbridges
+
+Retrieves details of `warwickshire-public-weighbridges`:-
+
+    license_title	maintainer	maintainer_email	id	metadata_created	relationships	license	metadata_modified	author	author_email	state	version	license_id	type	resources	tags	tracking_summarytotal	tracking_summaryrecent	groups	name	isopen	notes_rendered	url	ckan_url	notetitle	ratings_average	extras	license_url	ratings_count	revision_id
+    UK Open Government Licence (OGL)			00055483-dd79-4ada-b4be-eb54eeaec19b	2010-05-19T12:33:30.420431		UK Open Government Licence (OGL)	2012-11-12T09:09:11.337779	Trading Standards, Environment and Economy	opendata@warwickshire.gov.uk	active		uk-ogl		Resource(ResourceGroupId(f97959e2-c651-a5ad-8586-acb8746f7c38), 2012-06-27T04:19:59.597590, PackageId(00055483-dd79-4ada-b4be-eb54eeaec19b), null, false, ResourceId(fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9), 19968, /mnt/shared/ckan_resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls, 2012-06-27T04:19:59.597703, Hash(c436142061293acbca81ae81280fca06989f039f), , Format([Excel]), TrackingSummary(0, 0), null, application/vnd.ms-excel, KnownUrl(http://data.gov.uk/data/resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls), null, null, KnownUrl(http://opendata.s3.amazonaws.com/public-weighbridges.xls), UnknownUnknownUrl, 0, null, 19968, 0, 1, The format entered for the resource doesn't match the description from the web server, application/vnd.ms-excel, null, null, null, , UnknownUnknownUrl, null, null, null, , UnknownUnknownUrl)	warwickshirewarwickshire-county-councilweighbridges	0	0	d615a457-c8a6-4474-9974-02171a5de623	warwickshire-public-weighbridges	true	<p>A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees�</p>		http://data.gov.uk//dataset/warwickshire-public-weighbridges	A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees	Public Weighbridges			http://reference.data.gov.uk/id/open-government-licence	0	8894f663-cbab-4e06-a2bf-9b22db575b68
+
+The exit code is `0`. The data in data.gov.uk isn't particularly clean, and occasionally you'll find data with embedded CR (Carriage Return), LF (Line Feed) and HT (Horizontal Tab) control codes. When these are encountered, the data returned uses the Unicode replacement character U+FFFD, as these control codes are invalid in TSV. You'll know when this happens, as you'll see a black diamond with a question mark in it on most modern terminals. This is the case above.
+
+By the way, the sort order of the data isn't known, and the order of the results is unlikely to be stable.
+
+If you don't want the header row you can remove it using `tail` on POSIX systems:-
+
+    hdn-ckan-details --dataset-by-name warwickshire-public-weighbridges | tail -n +2
+
+Which gives:-
+
+    UK Open Government Licence (OGL)			00055483-dd79-4ada-b4be-eb54eeaec19b	2010-05-19T12:33:30.420431		UK Open Government Licence (OGL)	2012-11-12T09:09:11.337779	Trading Standards, Environment and Economy	opendata@warwickshire.gov.uk	active		uk-ogl		Resource(ResourceGroupId(f97959e2-c651-a5ad-8586-acb8746f7c38), 2012-06-27T04:19:59.597590, PackageId(00055483-dd79-4ada-b4be-eb54eeaec19b), null, false, ResourceId(fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9), 19968, /mnt/shared/ckan_resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls, 2012-06-27T04:19:59.597703, Hash(c436142061293acbca81ae81280fca06989f039f), , Format([Excel]), TrackingSummary(0, 0), null, application/vnd.ms-excel, KnownUrl(http://data.gov.uk/data/resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls), null, null, KnownUrl(http://opendata.s3.amazonaws.com/public-weighbridges.xls), UnknownUnknownUrl, 0, null, 19968, 0, 1, The format entered for the resource doesn't match the description from the web server, application/vnd.ms-excel, null, null, null, , UnknownUnknownUrl, null, null, null, , UnknownUnknownUrl)	warwickshirewarwickshire-county-councilweighbridges	0	0	d615a457-c8a6-4474-9974-02171a5de623	warwickshire-public-weighbridges	true	<p>A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees�</p>		http://data.gov.uk//dataset/warwickshire-public-weighbridges	A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees	Public Weighbridges			http://reference.data.gov.uk/id/open-government-licence	0	8894f663-cbab-4e06-a2bf-9b22db575b68
+
+
+Sometimes, a dataset name might start with a hyphen. This causes a problem for the program to know where options finish. To overcome this, use the alternative POSIX long argument syntax:-
+
+    hdn-ckan-details --dataset-by-name=-has-hyphen-name
+
+If there is nothing found, then only the header is returned:-
+
+    hdn-ckan-details --dataset-by-name BLAH_HDN
+
+gives just
+
+    license_title	maintainer	maintainer_email	id	metadata_created	relationships	license	metadata_modified	author	author_email	state	version	license_id	type	resources	tags	tracking_summarytotal	tracking_summaryrecent	groups	name	isopen	notes_rendered	url	ckan_url	notetitle	ratings_average	extras	license_url	ratings_count	revision_id
+
+Other things you can get detail on are:-
+
+* dataset-by-id
+* group-by-name
+* group-by-id
+* revision-by-id
+
+All of these return single columns, except for licences and tag-counts. Let's take a look at each of them.
+
+#### Datasets by id
+
+    hdn-ckan-details --dataset-by-id 00055483-dd79-4ada-b4be-eb54eeaec19b
+
+Gives the same information as above:-
+
+    license_title	maintainer	maintainer_email	id	metadata_created	relationships	license	metadata_modified	author	author_email	state	version	license_id	type	resources	tags	tracking_summarytotal	tracking_summaryrecent	groups	name	isopen	notes_rendered	url	ckan_url	notetitle	ratings_average	extras	license_url	ratings_count	revision_id
+    UK Open Government Licence (OGL)			00055483-dd79-4ada-b4be-eb54eeaec19b	2010-05-19T12:33:30.420431		UK Open Government Licence (OGL)	2012-11-12T09:09:11.337779	Trading Standards, Environment and Economy	opendata@warwickshire.gov.uk	active		uk-ogl		Resource(ResourceGroupId(f97959e2-c651-a5ad-8586-acb8746f7c38), 2012-06-27T04:19:59.597590, PackageId(00055483-dd79-4ada-b4be-eb54eeaec19b), null, false, ResourceId(fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9), 19968, /mnt/shared/ckan_resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls, 2012-06-27T04:19:59.597703, Hash(c436142061293acbca81ae81280fca06989f039f), , Format([Excel]), TrackingSummary(0, 0), null, application/vnd.ms-excel, KnownUrl(http://data.gov.uk/data/resource_cache/fe/fe5bd141-d2a4-40d6-ac8f-cc9225f5b5b9/public-weighbridges.xls), null, null, KnownUrl(http://opendata.s3.amazonaws.com/public-weighbridges.xls), UnknownUnknownUrl, 0, null, 19968, 0, 1, The format entered for the resource doesn't match the description from the web server, application/vnd.ms-excel, null, null, null, , UnknownUnknownUrl, null, null, null, , UnknownUnknownUrl)	warwickshirewarwickshire-county-councilweighbridges	0	0	d615a457-c8a6-4474-9974-02171a5de623	warwickshire-public-weighbridges	true	<p>A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees�</p>		http://data.gov.uk//dataset/warwickshire-public-weighbridges	A list of all public weighbridges in Warwickshire, including address, telephone, capacity, approximate dimensions, opening times and fees	Public Weighbridges			http://reference.data.gov.uk/id/open-government-licence	0	8894f663-cbab-4e06-a2bf-9b22db575b68
+
+#### Groups by name
+
+    hdn-ckan-details --group-by-name aberdeen-city-council
+
+Gives:-
+
+    users	display_name	description	title	created	approval_status	state	extras	image_url	groups	revision_id	packages	type	id	tags	name
+    User(null, User account imported from Drupal system., editor, UserName(user_d120811), 2012-11-15T08:26:40.000000, Hash(2d215346b4762b0f43f216a5f556302f), 0, 0, IanWatt, IanWatt, UserId(5a18c60a-ff25-4c73-a1ce-fab769ca5b2a)) User(null, null, admin, UserName(user_d13491), 2012-06-28T08:06:37.301558, Hash(de24ef8a7a6b6dbff054314c4565894d), 16, 0, hazel lee, hazel lee, UserId(0306e72b-17ba-4e6f-8fd3-67ca4e1ca426))	Aberdeen City Council	Aberdeen City Council	Aberdeen City Council	2013-01-08T09:11:23.076216	pending	active				b71d3b1c-9648-419e-a28e-b39b6b2bfac9		publisher	1cb62be8-50cd-4d87-869d-26dafeb5f649		aberdeen-city-council
+
+#### Groups by id
+
+    hdn-ckan-details --group-by-id 1cb62be8-50cd-4d87-869d-26dafeb5f649
+
+Gives the same information as above:-
+
+    users	display_name	description	title	created	approval_status	state	extras	image_url	groups	revision_id	packages	type	id	tags	name
+    User(null, User account imported from Drupal system., editor, UserName(user_d120811), 2012-11-15T08:26:40.000000, Hash(2d215346b4762b0f43f216a5f556302f), 0, 0, IanWatt, IanWatt, UserId(5a18c60a-ff25-4c73-a1ce-fab769ca5b2a)) User(null, null, admin, UserName(user_d13491), 2012-06-28T08:06:37.301558, Hash(de24ef8a7a6b6dbff054314c4565894d), 16, 0, hazel lee, hazel lee, UserId(0306e72b-17ba-4e6f-8fd3-67ca4e1ca426))	Aberdeen City Council	Aberdeen City Council	Aberdeen City Council	2013-01-08T09:11:23.076216	pending	active				b71d3b1c-9648-419e-a28e-b39b6b2bfac9		publisher	1cb62be8-50cd-4d87-869d-26dafeb5f649		aberdeen-city-council
+
+
+#### Revisions by id
+
+    hdn-ckan-details --revision-by-id b71d3b1c-9648-419e-a28e-b39b6b2bfac9
+
+Gives revision details:-
+
+    XXXX
+
+BROKEN
+
+
+## Using hdn-ckan-relationships
+This program finds the different kinds of relationships a dataset has to other datasets.
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-relationships --help` (remember to substitute `java -jar hdn-ckan-relationships.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option                                  Description                           
+    ------                                  -----------                           
+    --as-dataset-ids [Boolean: true if as   returns results as Dataset Ids (UUIDs)
+      dataset ids; false or unspecified to                                        
+      produce dataset names]                                                      
+    --child-of <DatasetName: Dataset Name   child-of                              
+      or UUID (UUIDs do not work when                                             
+      returning results as Dataset Names)>                                        
+    --dependency-on <DatasetName: Dataset   dependency-on                         
+      Name or UUID (UUIDs do not work when                                        
+    --depends-on <DatasetName: Dataset      depends-on                            
+    --derives-from <DatasetName: Dataset    derives-from                          
+    --has-derivation <DatasetName: Dataset  has-derivation                        
+    --help                                  Displays help for options             
+    --linked-from <DatasetName: Dataset     linked-from                           
+    --links-to <DatasetName: Dataset Name   links-to                              
+    --parent-of <DatasetName: Dataset Name  parent-of                             
+    --version                               Displays version                      
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-details -h` and `hdn-ckan-details --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-relationships --version`:-
+
+    hdn-ckan-relationships 2013.03.06.1127-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+
+
+
+### Finding the datasets a dataset is a child-of
+
+Apart from the options `--help` and `--version`, you need to specify one, and one only, of the options above.  Each option returns a listof data, with a header row, as tab separated values (TSV).
+
+For example,
+
+    hdn-ckan-relationships --child-of warwickshire-public-weighbridges
+
+Returns
+
+    datasetName
+    warwickshire-public-weighbridges
+    disclosure-ministerial-external-meetings-defra
+    sw-sha-financial-tansactions
+    staff-organograms-and-pay-joint-nature-conservation-committee
+    financial-transactions-over-25k-from-nottingham-city-pct-april-2012
+    
+    ...
+
+If you want the results as dataset ids, you can also use the `--as-dataset-ids` option:-
+
+    hdn-ckan-relationships --child-of warwickshire-public-weighbridges --as-dataset-ids
+
+Gives
+
+    datasetId
+    00055483-dd79-4ada-b4be-eb54eeaec19b
+    0011142e-93ba-4fc1-b27a-fc708a0aa84b
+    0023048e-6173-419f-9828-50965ea76d78
+    00285196-57e4-4048-9266-d3afde801c30
+    0033ca90-c6b4-400b-9f94-20b4fbadc0d4
+
+Note that the order does not have to match that for dataset names. `--as-dataset-ids` can also take an argument of either `true` or `false`. `true` returns ids; `false` returns names. This is useful for scripting:-
+
+    hdn-ckan-relationships --child-of warwickshire-public-weighbridges --as-dataset-ids false
+
+Gives
+
+    datasetName
+    warwickshire-public-weighbridges
+    disclosure-ministerial-external-meetings-defra
+    sw-sha-financial-tansactions
+    staff-organograms-and-pay-joint-nature-conservation-committee
+    financial-transactions-over-25k-from-nottingham-city-pct-april-2012
+    
+    ...
+
+It's also possible to search by data set id, too.
+
+    hdn-ckan-relationships --child-of 00055483-dd79-4ada-b4be-eb54eeaec19b
+
+Gives
+
+    datasetName
+    warwickshire-public-weighbridges
+    disclosure-ministerial-external-meetings-defra
+    sw-sha-financial-tansactions
+    staff-organograms-and-pay-joint-nature-conservation-committee
+    financial-transactions-over-25k-from-nottingham-city-pct-april-2012
+    
+    ...
+
+And
+
+    hdn-ckan-relationships --child-of 00055483-dd79-4ada-b4be-eb54eeaec19b --as-dataset-ids
+
+Gives
+
+    datasetId
+    00055483-dd79-4ada-b4be-eb54eeaec19b
+    0011142e-93ba-4fc1-b27a-fc708a0aa84b
+    0023048e-6173-419f-9828-50965ea76d78
+    00285196-57e4-4048-9266-d3afde801c30
+    0033ca90-c6b4-400b-9f94-20b4fbadc0d4
+
+
+
+### Finding other kinds of relationship
+
+To find a different a different kind of relationship, replace `--child-of` with one of:-
+
+* `--dependency-on`
+* `--depends-on`
+* `--dependency-on`
+* `--derives-from`
+* `--has-derivation`
+* `--linked-from`
+* `--links-to`
+* `--parent-of`
+
+
+
+
+
+
+
 
 
 
