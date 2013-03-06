@@ -149,7 +149,7 @@ Let's say we want to validate the number `1234567881`. We might run:-
 
     hdn-number-client --validate 1234567881
 
-This seems to very little, just returning the number as a LF-terminated line on standard out:-
+This seems to do very little, just returning the number as a LF-terminated line on standard out:-
 
     1234567881
 
