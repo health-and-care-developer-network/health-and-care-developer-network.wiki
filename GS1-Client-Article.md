@@ -63,20 +63,20 @@ The way you do this varies depending on what you used above:-
 ### Checking everything's OK
 Before we get going, let's check that everything works as expected. Run the command `hdn-gs1-client --help` (remember to substitute `java -jar hdn-gs1-client.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
     
-    Option                                 Description              
-    ------                                 -----------              
-    --cache                                                         
-    --domain-name <domain name to connect  (default: localhost)     
-      to>                                                           
-    --gtin <A sequence of 12, 13 or 14     (default: 5055220798768) 
-      barcode digits 0 to 9 inclusive                               
-      representing a GTIN-12, GTIN-13 or                            
-      GTIN-14 (Global Trade Item Number)>                           
-    --help                                 Displays help for options
-    --port <Integer: port to connect to    (default: 80)          
-      HTTP(S) on>                                                   
-    --use-https                                                     
-    --version                              Displays version         
+    Option                                 Description                         
+    ------                                 -----------                         
+    --cache                                                                    
+    --domain-name <domain name to connect  (default: services.developer.nhs.uk)
+      to>                                                                      
+    --gtin <A sequence of 12, 13 or 14     (default: 5055220798768)            
+      barcode digits 0 to 9 inclusive                                          
+      representing a GTIN-12, GTIN-13 or                                       
+      GTIN-14 (Global Trade Item Number)>                                      
+    --help                                 Displays help for options           
+    --port <Integer: port to connect to    (default: 80)                       
+      HTTP(S) on>                                                              
+    --use-https                                                                
+    --version                              Displays version                    
 
 If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `1`.
 
@@ -113,7 +113,21 @@ It couldn't be simpler to find all the NHS organisations and their GS1 company p
 
     hdn-gs1-client
 
-This will produce TSV (tab separated value) output to standard out (`stdout`) of all the known NHS organisations using GS1 company prefixes. It starts with a header line. If you don't want the header, you can use `tail` to remove it:-
+This will produce TSV (tab separated value) output to standard out (`stdout`) of all the known NHS organisations using GS1 company prefixes:-
+
+    gs1CompanyPrefix	trust	organisationName	PostCode
+    5050898	NHS connecting for Health	NHS Connecting for health	ls1 4HY
+    50552071	Cambridge University Hospitals NHS Foundation Trus	Addenbrooke's Hospital	CB2 0QQ
+    50552093	Airedale NHS Trust	Airedale General Hospital	BD20 6TD
+    50552323	Northumbria Healthcare NHS Foundation Trust	Alnwick Infirmary, Hillcrest Maternity Unit	NE63 9JJ
+    50552261	Leicestershire County & Rutland Community Health Services (LCRCHS)	Ashby & District Hospital	LE13 1SJ
+    50552171	Ashford & St Peters NHS Trust	Ashford Hospital	TW15 3AA
+    50552348	Barnet and Chase Farm Hospitals NHS Trust	Barnet and Chase Farm Hospitals NHS Trust	EN5 3DJL
+    50552207	Barts Health NHS Trust	Barts Hospital	E1 8PR
+    50552143	Basildon and Thurrock NHS Trust	Basildon University Hospital	SS16 5NJ
+    ...
+
+It starts with a header line. If you don't want the header, you can use `tail` to remove it:-
 
     hdn-gs1-client | tail -n +2
 
@@ -139,7 +153,12 @@ Let's say you have a known barcode, eg `5055220798768`. To find details for it, 
 
     hdn-gs1-client --gtin 5055220798768
 
-If successful, you'll get two lines on standard out: a header line and a details line. The format is identical to that for all organisations. The exit code will be `0`.
+If successful, you'll get two lines on standard out:-
+
+    gs1CompanyPrefix	trust	organisationName	PostCode
+    50552207	Barts Health NHS Trust	Barts Hospital	E1 8PR
+
+A header line and a details line. The format is identical to that for all organisations. The exit code will be `0`.
 
 If unsuccessful, the program will produce a stack trace and an exit code of `2`.
 
