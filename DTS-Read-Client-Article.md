@@ -115,7 +115,7 @@ Would produce a warning on standard error (`stderr`), as well as setting the exi
 
     --in x.bad because the file name was not valid (Filename x.bad has an unrecognised file extension bad)
 
-The best to use the command in this mode is with `stderr` redirected to `/dev/null`, eg
+Its probably best to use `--validate` with `stderr` redirected to `/dev/null`, eg
 
     hdn-dts-read --in /PATH/TO/CONTROL/FILE/WRONG/NAME --validate 2>/dev/null
 
@@ -250,6 +250,7 @@ If it fails to validate, an `IllegalArgumentException` will occur. In some rare 
 The name is easily obtained:-
 
     ...
+    
     final String filePath = "/PATH/TO/CONTROL/FILE";
     final File controlFile = new File(filePath);
     final String name = controlFile.getName();
