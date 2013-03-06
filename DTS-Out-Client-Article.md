@@ -107,7 +107,7 @@ Of course, DTS needs a file on disk. To do this, use the `--out` option to speci
 
     hdn-dts-out --workflow-identifier xxx --from-smtp raphael.cohn@stormmq.com --to-smtp adam.hatherly@nhs.net --out /tmp --sequence-identifier 00000001 --site-identifier APP_NAME --in /PATH/TO/DATA_FILE_TO_SEND
 
-For safety, we've specified `/tmp` for the out folder. If you look in there, you should see files ending `.dat` and `.ctl`. The folder you use could be the DTS monitored send folder (often called `out`). If you do this, DTS will send your data when it next polls!
+For safety, we've specified `/tmp` for the out folder. If you look in there, you should see files ending `.dat` and `.ctl`. Specifically, the files are named `APP_NAME00000001.ctl` and `APP_NAME00000001.dat`. The folder you use could be the DTS monitored send folder (often called `out`). If you do this, DTS will send your data when it next polls!
 
 Note that the `--sequence-identifier` must be monotonically increased for each send (and wraps around). It's awkward to use. A future design for the client might store the last transaction id for each workflow id.
 
