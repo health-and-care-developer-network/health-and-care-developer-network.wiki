@@ -79,7 +79,7 @@ If instead it says `unknown version` then it means you're using code you've comp
 ### Calculating a Check Digit
 If you've got 9 digits, then you have a nearly valid NHS number. To use it in other systems, you'll need all 10 digits - you need to calculate the check digit.
 
-We can do that. Let's say your number is hdn-number-client --create-check-digit 123456788, then we could run:-
+We can do that. Let's say your number is `123456788`, then we could run:-
 
     hdn-number-client --create-check-digit 123456788
 
