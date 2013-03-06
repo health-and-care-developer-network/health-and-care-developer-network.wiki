@@ -160,7 +160,11 @@ If successful, you'll get two lines on standard out:-
 
 A header line and a details line. The format is identical to that for all organisations. The exit code will be `0`.
 
-If unsuccessful, the program will produce a stack trace and an exit code of `2`:-
+If unsuccessful, the program will produce a stack trace on standard error (`stderr`) and an exit code of `2`. For example,
+
+    hdn-gs1-client --gtin 505522079876
+
+Produces
 
     uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException: Unacceptable response because was not a successful 2xx response code, but 404
     	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.guardResponseIsValid(JsonGetHttpResponseUser.java:89)
