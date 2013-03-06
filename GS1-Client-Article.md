@@ -160,7 +160,20 @@ If successful, you'll get two lines on standard out:-
 
 A header line and a details line. The format is identical to that for all organisations. The exit code will be `0`.
 
-If unsuccessful, the program will produce a stack trace and an exit code of `2`.
+If unsuccessful, the program will produce a stack trace and an exit code of `2`:-
+
+    uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException: Unacceptable response because was not a successful 2xx response code, but 404
+    	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.guardResponseIsValid(JsonGetHttpResponseUser.java:89)
+    	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.response(JsonGetHttpResponseUser.java:61)
+    	at uk.nhs.hdn.common.http.client.JavaHttpClient.receive(JavaHttpClient.java:132)
+    	at uk.nhs.hdn.common.http.client.JavaHttpClient.get(JavaHttpClient.java:101)
+    	at uk.nhs.hdn.barcodes.gs1.client.ClientApplication.listCompanyPrefixForGlobalTradeItemNumber(ClientApplication.java:57)
+    	at uk.nhs.hdn.barcodes.gs1.client.application.Demonstration.demonstrateClientApplication(Demonstration.java:52)
+    	at uk.nhs.hdn.barcodes.gs1.client.application.HdnGs1ClientConsoleEntryPoint.execute(HdnGs1ClientConsoleEntryPoint.java:75)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:340)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:67)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:61)
+    	at uk.nhs.hdn.barcodes.gs1.client.application.HdnGs1ClientConsoleEntryPoint.main(HdnGs1ClientConsoleEntryPoint.java:46)
 
 ### Using Caching
 You might haven noticed an additional option, `--cache`. This demonstrates how the organisation data can be downloaded (simple query above) and used as a cache to resolve advanced queries. The command line output is identical:-
