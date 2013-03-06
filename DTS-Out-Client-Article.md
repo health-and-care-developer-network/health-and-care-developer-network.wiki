@@ -101,7 +101,7 @@ In this example, `SOME_ID` is the workflow identifier. This is usually something
 
     <DTSControl><Version>1.0</Version><AddressType>SMTP</AddressType><MessageType>Data</MessageType><WorkflowId>xxx</WorkflowId><From_ESMTP>raphael.cohn@stormmq.com</From_ESMTP><To_ESMTP>adam.hatherly@nhs.net</To_ESMTP><Compress>Y</Compress><Encrypted>N</Encrypted></DTSControl>
 
-_Watch out:_ DTS doesn't specify which RFC it uses to validate SMTP addresses. You mileage may vary.
+_Watch out:_ DTS doesn't specify which RFC it uses to validate SMTP addresses. Your mileage may vary.
 
 Of course, DTS needs a file on disk. To do this, use the `--out` option to specify a folder for it to go in. Why a folder? Well, DTS requires files to be named a specific way. And it wants the data your sending to also be in that folder. So you'll also need to use the `--in`, `--sequence-identifier` and `--site-id` options:-
 
@@ -115,8 +115,8 @@ The value `APP_NAME` above is an application name for the sender.
 
 The `/PATH/TO/DATA_FILE_TO_SEND` must exist, but a copy is made (usually as a hard link).
 
+### Further permuatations
 Of course, you might want to use DTS names instead of SMTP addresses:-
-a from SMTP address and a to SMTP address:-
 
     hdn-dts-out --workflow-identifier SOME_ID --from-dts-name raphael.cohn@stormmq.com --to-dts-name adam.hatherly@nhs.net
 
@@ -128,13 +128,13 @@ If you want to send data compressed, you can use `--content-encoding compress`:-
 
     hdn-dts-out --workflow-identifier SOME_ID --from-dts-name raphael.cohn@stormmq.com --to-dts-name adam.hatherly@nhs.net --content-encoding compress
 
-Why this isn't done automatically by DTS is a bit beyond me. I suppose there's an argument that DTS can't determine compressibility, but that's bogus - one could just try to LZO the first few 1000 bytes if over 1Mb, say, and see if there's an impact. LZO and its ilk are so far fast that it really doesn't matter.
+Why this isn't done automatically by DTS is a bit beyond me. I suppose there's an argument that DTS can't determine compressibility, but that's bogus - one could just try to LZO the first few 1000 bytes if over 1Mb, say, and see if there's an advantage. LZO and its ilk are so fast that it really doesn't matter.
 
 Alternatively, if you want to use encryption, you can:-
 
     hdn-dts-out --workflow-identifier SOME_ID --from-dts-name raphael.cohn@stormmq.com --to-dts-name adam.hatherly@nhs.net --content-encoding encrypt
 
-Note that you can't compress and encrypt. This is sensible - well encrypted data should be incompressible.
+Note that you can't compress and encrypt. This is sensible: after all, properly encrypted data should be incompressible (although compressing before encryption might be beneficial, but it does expose the slight downside of a reduced range of plaintexts).
 
 If you want to, you can also specify a local-identifier using `--local-identifier`, and a subject using `--subject`.
 
