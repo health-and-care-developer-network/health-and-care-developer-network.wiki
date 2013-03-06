@@ -7,7 +7,7 @@ For convenience, we've written three open source java clients that create reques
 
 The first of these is called 'hdn-dts-out', and is used to create the control files you'll need to use DTS. Sadly, we haven't had time to wrap up DTS' shocking interface or crumby windows client.
 
-This client is such that it can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decreasing convenience, are:-
+This client is such that it can be used either as a standalone program or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decreasing convenience, are:-
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
 * A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
