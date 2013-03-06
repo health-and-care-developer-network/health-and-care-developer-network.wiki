@@ -93,7 +93,7 @@ Standard GNU-like stuff. It's worth understanding the version number, in this ca
 If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
 
 ### A Simple Control File
-That's a lot of options! However, most of them are quite simple in use. The absolute minimum we need is a workflow identifier, a from SMTP address and a to SMTP address:-
+The help describes a lot of options! However, most of them are quite simple in use. The absolute minimum we need is a workflow identifier, a from SMTP address and a to SMTP address:-
 
     hdn-dts-out --workflow-identifier SOME_ID --from-smtp raphael.cohn@stormmq.com --to-smtp adam.hatherly@nhs.net
 
@@ -101,7 +101,7 @@ In this example, `SOME_ID` is the workflow identifier. This is usually something
 
     <DTSControl><Version>1.0</Version><AddressType>SMTP</AddressType><MessageType>Data</MessageType><WorkflowId>xxx</WorkflowId><From_ESMTP>raphael.cohn@stormmq.com</From_ESMTP><To_ESMTP>adam.hatherly@nhs.net</To_ESMTP><Compress>Y</Compress><Encrypted>N</Encrypted></DTSControl>
 
-_Watch out: _ DTS doesn't specify which RFC it uses to validate SMTP addresses. You mileage may vary.
+_Watch out:_ DTS doesn't specify which RFC it uses to validate SMTP addresses. You mileage may vary.
 
 Of course, DTS needs a file on disk. To do this, use the `--out` option to specify a folder for it to go in. Why a folder? Well, DTS requires files to be named a specific way. And it wants the data your sending to also be in that folder. So you'll also need to use the `--in`, `--sequence-identifier` and `--site-id` options:-
 
