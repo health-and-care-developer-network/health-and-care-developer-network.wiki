@@ -515,6 +515,101 @@ To find a different a different kind of relationship, replace `--child-of` with 
 * `--links-to`
 * `--parent-of`
 
+## Using hdn-ckan-query
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-query --help` (remember to substitute `java -jar hdn-ckan-query.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option                                 Description              
+    ------                                 -----------              
+    --dataset-ids-by-tag <Tag>             dataset-ids-by-tag       
+    --dataset-names-by-tag <Tag>           dataset-names-by-tag     
+    --help                                 Displays help for options
+    --revisions-by-id <Revision UUID>      revisions-by-id          
+    --revisions-by-name <Revision Name>    revisions-by-name        
+    --revisions-since-id <Revision UUID>   revisions-since-id       
+    --revisions-since-timestamp            revisions-since-timestamp
+      <Microsecond Timestamp, eg 2013-01-                           
+      28T20:06:30.061645>                                           
+    --version                              Displays version         
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-query -h` and `hdn-ckan-query --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-query --version`:-
+
+    hdn-ckan-query 2013.03.06.1127-development
+    © Crown Copyright 2013
+    
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+    
+        http://www.apache.org/licenses/LICENSE-2.0
+    
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+    
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+### Getting dataset ids from a tag
+
+This really couldn't be easier:-
+
+    hdn-ckan-query --dataset-ids-by-tag Jurassic
+
+Retrieves a list of dataset ids, and displays it on standard out (`stdout`):-
+
+    datasetId
+    033c42fa-a433-4b13-af53-133bafa5c8df
+    59dab25a-ea5a-4df4-9c1d-e5a844bf5662
+    b54812d6-5706-4360-9a25-2e8664177c6d
+
+### Getting dataset names from a tag
+
+Likewise:-
+
+    hdn-ckan-query --dataset-names-by-tag Jurassic
+
+Retrieves a list of dataset name:-
+
+    datasetName
+    biostratigraphical-masterpacks
+    distribution-of-uk-north-sea-lithostratigraphic-units
+    london-register-of-microfossils
+
+### Getting revisions
+
+There are four ways to get revisions:-
+
+* `--revisions-by-id`
+* `--revisions-by-name`
+* `--revisions-since-id`
+* `--revisions-since-timestamp`
+
+These are fairly self-explanatory except the last, which is also probably the most interesting (and quite slow):-
+
+    hdn-ckan-query --revisions-since-timestamp 2013-01-28T20:06:30.061645
+
+which, using a timestamp with microsecond precision (but not accuracy) produces:-
+
+    revisionId
+    ff24e891-407f-4152-972c-b8052f1d5737
+    e523c8a8-553d-4ec7-90a7-530abf7f911a
+    506e7168-af05-47b4-b911-b30e9b6257aa
+    1590e5e0-b21e-4e70-8e9a-a1b6d9abc557
+    06d48005-60fe-472e-9e3e-fae795dac974
 
 
 
@@ -527,6 +622,270 @@ To find a different a different kind of relationship, replace `--child-of` with 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Using hdn-ckan-dataset-search
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-dataset-search --help` (remember to substitute `java -jar hdn-ckan-dataset-search.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+	Option                                  Description                           
+	------                                  -----------                           
+	--any <substring to search for case     search in any field                   
+	  insensitively>                                                              
+	--as-dataset-ids [Boolean: true if as   returns results as Dataset Ids (UUIDs)
+	  dataset ids; false or unspecified to                                        
+	  produce dataset names]                                                      
+	--author <substring to search for case  search in the author field            
+	--groups <substring to search for case  search in the groups field (name or   
+	  insensitively>                          UUID)                               
+	--help                                  Displays help for options             
+	--maintainer <substring to search for   search in the maintainer field        
+	  case insensitively>                                                         
+	--notes <substring to search for case   search in the notes field             
+	--tags <substring to search for case    search in the tags field (a hyphenated
+	  insensitively>                          tag)                                
+	--title <substring to search for case   search in the title field             
+	--update-frequency <substring to        search by update frequency (uncertain 
+	  search for case insensitively>          what this is)                       
+	--version                               Displays version                      
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-dataset-search -h` and `hdn-ckan-dataset-search --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-dataset-search --version`:-
+
+    hdn-ckan-dataset-search 2013.03.06.1127-development
+    © Crown Copyright 2013
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+### Getting dataset ids from a tag
+
+This really couldn't be easier:-
+
+    hdn-ckan-query --dataset-ids-by-tag Jurassic
+
+Retrieves a list of dataset ids, and displays it on standard out (`stdout`):-
+
+    datasetId
+    033c42fa-a433-4b13-af53-133bafa5c8df
+    59dab25a-ea5a-4df4-9c1d-e5a844bf5662
+    b54812d6-5706-4360-9a25-2e8664177c6d
+
+### Getting datasets using a text search
+The easiest search is one that looks for a string, case insensitively, in all the fields:-
+
+    hdn-ckan-dataset-search --any health
+
+This returns the by now familiar TSV format on standard out:-
+
+    datasetName
+    focus_on_health
+    health_inequalities
+    health_inequalities_
+    health_analysis
+    warwickshire-health-deprivation
+    health-survey-for-england-2010-respiratory-health
+    mental_health_-_prevalence_of_common_mental_health_problems
+    health_survey_for_england_2009_health_and_lifestyles
+    health_profile_of_england
+    
+    ...
+
+If you want dataset ids instead, you can use the `--as-dataset-ids` switch:-
+
+    hdn-ckan-dataset-search --any health --as-dataset-ids
+
+which gives:-
+
+    datasetId
+    1b45312a-a784-473e-b2f7-def3eadddf96
+    7ca3a54c-2d64-41d8-a19e-45cbd7d75b53
+    cd00bc6a-5555-46ca-a412-db1ad7678110
+    c4c2d9be-a749-455f-85aa-1d5e3dd7f9c5
+    98fd10dc-12b1-4d0c-9bd2-e28c11be51f3
+    58602501-49a6-4337-9747-cfdbb026bcd3
+    8a671aef-e9e3-4e99-a9a4-7af6c03d6190
+    342515de-9cfa-49a4-ae2a-8fe1b403bd56
+    49016034-c80b-4b9a-b9a5-0d10858df59f
+
+`--as-dataset-ids` works the same as it does for `hdn-ckan-relationships`.
+
+### Getting datasets by other criteria
+
+You can get datasets by similar string searches on other fields:-
+
+* `--author`
+* `--groups`
+* `--maintainer`
+* `--notes`
+* `--tags`
+* `--title`
+* `--update-frequency`
+
+These searches it seems are case sensitive and work on whole words only.
+
+The data in `author` and `maintainer` is not particularly well populated in data.gov.uk.
+
+An example using tags might be:-
+
+    hdn-ckan-dataset-search --tags HEALTH
+
+which gives:-
+
+    datasetName
+    comparative-merits-of-consuming-vegetables-produced-locally-and-overseas-greenhouse-2004-2008
+    development-plan-landuse-zones-metadata
+
+which differs to
+
+    hdn-ckan-dataset-search --tags health
+
+with results
+
+    datasetName
+    13-butadiene-running-annual-mean-at-automatic-sites-comparison-with-health-objective-for-2003-u-2010
+    a_section_75_analysis_of_mortality_patterns_in_northern_ireland
+    abortion_statistics
+    abortion_statistics_england_and_wales
+    
+    ...
+
+You have been warned!
+
+### Combining criteria
+
+It's possible to combine any number of criteria as an 'AND' query. For example
+
+    hdn-ckan-dataset-search --tags health --any nice
+
+Produces just
+
+    datasetName
+    use_of_nice-appraised_medicines_in_the_nhs_in_england
+    financial-transactions-data-nice
+    england-nhs-indicator-proportion-of-incident-cases-reviewed-by-multi-disciplinary-team-for-all-cance
+    england-nhs-indicator-for-iapt-services---the-number-of-people-who-are-moving-to-recovery-as-a-propo
+    england-nhs-indicator-percentage-compliance-with-peer-review-by-team-breast-lung-colorectal-local-an
+
+## Using hdn-ckan-resource-search
+
+### Checking everything's OK
+Before we get going, let's check that everything works as expected. Run the command `hdn-ckan-resource-search --help` (remember to substitute `java -jar hdn-ckan-resource-search.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+
+    Option                                  Description                         
+    ------                                  -----------                         
+    --description <substring to search for  search in the description field     
+      case insensitively>                                                       
+    --format <substring to search for case  search in the format field (stick to
+      insensitively>                          file extensions)                  
+    --help                                  Displays help for options           
+    --url <substring to search for case     search in the url field             
+      insensitively>                                                            
+    --version                               Displays version                    
+
+If the output seems a bit compressed, it's because we're formatting for a 40 character wide screen - useful if you're running this over ssh on Android. Whilst you can't see it above, help output always produces an exit code of `2`.
+
+Since the options are regular POSIX long options (and are named similarly to those in the GNU coding standards), we can abbreviate them. Hence `hdn-ckan-resource-search -h` and `hdn-ckan-resource-search --he` will produce the same output. The only time you can't do this is if the abbreviation would be ambiguous.
+
+Let's try out one of those options: `--version`.
+
+### Checking the version installed
+Let's run `hdn-ckan-resource-search --version`:-
+
+    hdn-ckan-resource-search 2013.03.06.1127-development
+    © Crown Copyright 2013
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+    Written by Raphael Cohn (raphael.cohn@stormmq.com)
+
+Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
+
+If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+
+### Finding resources
+Just like `hdn-ckan-dataset-search`, you can combine options to generate and queries. One difference is that the strings specified are supposed to be used case insensitively, and that substrings are supposed to match.
+
+A simple example to find all resources that are CSV files is:-
+
+    hdn-ckan-resource-search --format CSV
+
+which produces
+    
+    resourceId
+    04ae49d6-7664-4e0e-a160-9451495455e9
+    17874140-59a8-46d7-90cc-4ec634a22d83
+    10594353-39f1-44a5-92f0-7d6837abcbd2
+    8c6e6230-daa6-4641-8fa7-d5b4072d96b5
+    560eb837-8ace-4955-a8bb-b60e21d2adc6
+    
+    ...
+
+Resources only are returned by UUID, sadly.
+
+A combined query might be
+
+    hdn-ckan-resource-search --format CSV --description health
+
+which gives
+
+    resourceId
+    dcac1343-08fd-4aee-bd43-1d51d2c44d58
+    d244632a-33f3-4a66-bba8-1d596ca70951
+    fe900112-f6cb-4d69-9653-8a335b8d1f08
+    8f509afe-909a-471c-a59d-49551b28b382
+    8d0add74-e1da-462f-9e21-ac21b27494c7
 
 
 # Installing the tools
