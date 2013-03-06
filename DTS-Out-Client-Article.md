@@ -185,7 +185,7 @@ Of course, it would be useful to see how to specify some of the needed arguments
     final AddressPair<SmtpAddress> smtpAddresses = new AddressPair<>(new SmtpAddress("raphael.cohn@stormmq.com"), new SmtpAddress("adam.hatherly@nhs.net"));
     final AddressPair<DtsName> dtsNames = UnknownDtsNames;
     
-   ...
+    ...
 
 To make things easy, the library can also create a control file correctly named and copy in and correctly name the data file to send:-
 
