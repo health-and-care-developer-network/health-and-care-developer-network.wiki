@@ -102,7 +102,7 @@ The output is also friendly to using with bash and environment variables. For in
 
 As mentioned earlier, not all potential NHS numbers are valid. For instance, what happens if the 9 digits are not a valid sequence?
 
-Let's see what happens with a slightly different 9 digits, 123456789:-
+Let's see what happens with a slightly different 9 digits, `123456789`:-
 
     hdn-number-client --create-check-digit 123456789
 
