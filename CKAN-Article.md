@@ -362,9 +362,10 @@ Gives the same information as above:-
 
 Gives revision details:-
 
-    XXXX
+    id	timestamp	message	author	approved_timestamp	packages	groups
+    b71d3b1c-9648-419e-a28e-b39b6b2bfac9	2013-01-08T09:11:23.028649		user_d13491			1cb62be8-50cd-4d87-869d-26dafeb5f6494d1ddc1c-97f7-4d02-8c43-9bec05557d5a
 
-BROKEN
+Unfortunately, the groups are formatted as a long string - you'll can split this every 36 characters using `cut`.
 
 
 ## Using hdn-ckan-relationships
