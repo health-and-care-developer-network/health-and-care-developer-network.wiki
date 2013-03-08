@@ -888,6 +888,334 @@ which gives
     8d0add74-e1da-462f-9e21-ac21b27494c7
 
 
+## Using the java library programmatically
+
+The way you do this varies depending on what you used above:-
+
+* If you've downloaded or forked source from github, you can use IntelliJ. Open `source/subprojects.ipr` and start hacking.
+* If you've downloaded the jars (and source zips), create a project or add them to an existing project in your favourite IDE (if it isn't IntelliJ, then switch now).
+
+You'll need the jar files:-
+* ckan-api
+* ckan-domain
+* ckan-schema
+
+And their dependencies, which, at the time of writing, are:-
+* common
+* common-http
+* common-http-client
+* common-http-client-json
+* common-reflection
+* common-exceptions
+* common-tuples
+* common-naming
+* common-parsers
+* common-parsers-json
+* common-serialisers
+* common-serialisers-separatedValues
+* and the library, annotations.jar.
+
+This list may change. To find the most up-to-date list, either extract META-INF/MANIFEST.MF from `ckan-api.jar` and read the `Class-Path` entry, or open the IntelliJ project (`source/subprojects.ipr`) and look at the dependencies of the module `ckan-api (sensibly, module names match jar names and source zip names).
+
+### Making simple requests
+
+The 'guts' of the java library's API is the interface `CkanApi`. It's in the package `uk.nhs.hdn.ckan.api`. This interface provides methods for all the read-only operations one might want to do against CKAN. The methods take some parameters and return an immutable `ApiMethod`. This works a bit like a java `Method` - think of it as a late-bound method - but is strongly typed. Effectively, it's the same as .NET delegate. Calls on this object are thread-safe. The design idea here is that configuring everything for a REST call is quite a bit of work, but one might want to do the call many times.
+
+A concrete instance of the CkanApi interface is the class `ConcreteCkanApi`. The easiest way to use this is with the constant `DataGovUk` which provides a properly configured instance for data.gov.uk. For example:-
+
+    ...
+    
+    final ApiMethod<DatasetName[]> getAllDatasetNames = DataGovUk.allDatasetNames();
+    final DatasetName[] allDatasetNames = getAllDatasetNames.execute();
+    
+    ...
+
+The first line uses a static reference to `DataGovUk`, which is an instance of `ConcreteCkanApi`, to create everything that's needed to get all dataset names.
+
+The second line makes the REST call and returns all the dataset names. If it goes wrong, one of three exceptions will be thrown:-
+
+* `CouldNotConnectHttpException` - the service is unavailable due to network problems or remote server problems
+* `UnacceptableResponseException` - the response code was not 200 OK, there was no content or content was not JSON
+* `CorruptResponseException` - the response was not valid JSON that could be parsed and understood
+
+Of course, a request might be one off, so you could chain it together:-
+
+    ...
+    
+    final DatasetId[] execute = DataGovUk.allDatasetIds().execute();
+    
+    ...
+
+And so pretend it's like a regular java method (It's worth noting that if this were Python, we'd make `execute()` the default method for the object, so one could just do DataGovUk.allDatasetIds()(), but java lacks such syntactic sugar).
+
+So, putting it all together, a class might look like:-
+
+    package uk.nhs.hdn.ckan.api;
+    
+    import uk.nhs.hdn.ckan.domain.uniqueNames.DatasetName;
+    import uk.nhs.hdn.common.http.client.ApiMethod;
+    import uk.nhs.hdn.common.http.client.exceptions.CorruptResponseException;
+    import uk.nhs.hdn.common.http.client.exceptions.CouldNotConnectHttpException;
+    import uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException;
+    
+    import static uk.nhs.hdn.ckan.api.ConcreteCkanApi.DataGovUk;
+    
+    public class Example1
+    {
+    	public void example() throws UnacceptableResponseException, CouldNotConnectHttpException, CorruptResponseException
+    	{
+    		final ApiMethod<DatasetName[]> getAllDatasetNames = DataGovUk.allDatasetNames();
+    		final DatasetName[] allDatasetNames = getAllDatasetNames.execute();
+    		
+    		final DatasetId[] allDatasetIds = DataGovUk.allDatasetIds().execute();
+    	}
+    }
+
+This particular code is in the class `uk.nhs.hdn.ckan.api.Example1`.
+
+#### More Methods
+The remaining methods are nearly all the same. Indeed these ones can be treated identically and take no parameters:-
+
+* allDatasetNames()
+* allDatasetIds()
+* allGroupNames()
+* allGroupIds()
+* allTags()
+* allLicences()
+* tagCounts()
+
+For example:-
+
+    ...
+    
+    final GroupName[] allGroupNames = DataGovUk.allGroupNames().execute();
+    final GroupId[] allGroupIds = DataGovUk.allGroupIds().execute();
+    final TagName[] allTags = DataGovUk.allTags().execute();
+    final Licence[] allLicences = DataGovUk.allLicences().execute();
+    final TagCount[] allTagCounts = DataGovUk.tagCounts().execute();
+    
+    ...
+
+Some methods might take an argument or two. These are simple domain objects that are constructed from strings (those ending in `Name`) or from `valueOf` (typically UUIDs and dates). For example:-
+
+    ...
+    
+    final DatasetKey datasetName = new DatasetName("focus_on_health");
+    final Dataset dataset = DataGovUk.dataset(datasetName).execute();
+    
+    ...
+
+and
+
+    ...
+    
+    final DatasetKey datasetId = DatasetId.valueOf("1b45312a-a784-473e-b2f7-def3eadddf96");
+    final Dataset anotherDataset = DataGovUk.dataset(datasetName).execute();
+    
+    ...
+
+are identical. This is how we support both version 1 and version 2 of the CKAN API.
+
+Other requests are just as simple:-
+
+    ...
+    
+    final Group group = DataGovUk.group(aGroupName).execute();
+    
+    final DatasetName[] datasetNamesWithTag = DataGovUk.datasetNamesWithTag(aTagName).execute();
+    
+    final DatasetId[] datasetIdsWithTag = DataGovUk.datasetIdsWithTag(aTagName).execute();
+    
+    final Revision[] revisionsForDataset = DataGovUk.datasetRevisions(datasetName).execute();
+    
+    final Revision revision = DataGovUk.revision(aRevisionId).execute();
+    
+    final RevisionId[] revisionsSinceRevisioNId = DataGovUk.revisions(sinceRevisionId).execute();
+    
+    final RevisionId[] revisionsSinceTimestamp = DataGovUk.revisions(sinceTimestamp).execute();
+    
+    ...
+
+The variables for these are easily set-up:-
+
+    ...
+    
+    final GroupName aGroupName = allGroupNames[0];
+    final TagName aTagName = allTags[0];
+    final RevisionId aRevisionId = RevisionId.valueOf("ff24e891-407f-4152-972c-b8052f1d5737");
+    final RevisionId sinceRevisionId = aRevisionId;
+    final MicrosecondTimestamp sinceTimestamp = microsecondTimestamp("2013-01-28T20:06:30.061645");
+    
+    ...
+
+Slightly more complex are the two methods that find dataset relationships:-
+
+    ...
+    
+    final DatasetName[] datasetNamesByLinkedFrom = DataGovUk.datasetRelationshipsByDatasetName((DatasetName) datasetName, linked_from).execute();
+    
+    final DatasetId[] datasetIdsLinkedFrom = DataGovUk.datasetRelationshipsByDatasetId(datasetId, linked_from).execute();
+    
+    ...
+
+Putting it all together, the code might look like:-
+
+    package uk.nhs.hdn.ckan.api;
+    
+    import uk.nhs.hdn.ckan.domain.*;
+    import uk.nhs.hdn.ckan.domain.dates.MicrosecondTimestamp;
+    import uk.nhs.hdn.ckan.domain.ids.DatasetId;
+    import uk.nhs.hdn.ckan.domain.ids.GroupId;
+    import uk.nhs.hdn.ckan.domain.ids.RevisionId;
+    import uk.nhs.hdn.ckan.domain.uniqueNames.DatasetKey;
+    import uk.nhs.hdn.ckan.domain.uniqueNames.DatasetName;
+    import uk.nhs.hdn.ckan.domain.uniqueNames.GroupName;
+    import uk.nhs.hdn.ckan.domain.uniqueNames.TagName;
+    import uk.nhs.hdn.common.http.client.exceptions.CorruptResponseException;
+    import uk.nhs.hdn.common.http.client.exceptions.CouldNotConnectHttpException;
+    import uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException;
+    
+    import static uk.nhs.hdn.ckan.api.ConcreteCkanApi.DataGovUk;
+    import static uk.nhs.hdn.ckan.api.RelationshipType.linked_from;
+    import static uk.nhs.hdn.ckan.domain.dates.MicrosecondTimestamp.microsecondTimestamp;
+    
+    public class Example2
+    {
+    	public void example() throws UnacceptableResponseException, CouldNotConnectHttpException, CorruptResponseException
+    	{
+    		final GroupName[] allGroupNames = DataGovUk.allGroupNames().execute();
+    		final GroupId[] allGroupIds = DataGovUk.allGroupIds().execute();
+    		final TagName[] allTags = DataGovUk.allTags().execute();
+    		final Licence[] allLicences = DataGovUk.allLicences().execute();
+    		final TagCount[] allTagCounts = DataGovUk.tagCounts().execute();
+    
+    		final DatasetKey datasetName = new DatasetName("focus_on_health");
+    		final Dataset dataset = DataGovUk.dataset(datasetName).execute();
+    
+    		final DatasetKey datasetId = DatasetId.valueOf("1b45312a-a784-473e-b2f7-def3eadddf96");
+    		final Dataset anotherDataset = DataGovUk.dataset(datasetName).execute();
+    
+    		final GroupName aGroupName = allGroupNames[0];
+    		final TagName aTagName = allTags[0];
+    		final RevisionId aRevisionId = RevisionId.valueOf("ff24e891-407f-4152-972c-b8052f1d5737");
+    		final RevisionId sinceRevisionId = aRevisionId;
+    		final MicrosecondTimestamp sinceTimestamp = microsecondTimestamp("2013-01-28T20:06:30.061645");
+    
+    		final Group group = DataGovUk.group(aGroupName).execute();
+    
+    		final DatasetName[] datasetNamesWithTag = DataGovUk.datasetNamesWithTag(aTagName).execute();
+    
+    		final DatasetId[] datasetIdsWithTag = DataGovUk.datasetIdsWithTag(aTagName).execute();
+    
+    		final Revision[] revisionsForDataset = DataGovUk.datasetRevisions(datasetName).execute();
+    
+    		final Revision revision = DataGovUk.revision(aRevisionId).execute();
+    
+    		final RevisionId[] revisionsSinceRevisioNId = DataGovUk.revisions(sinceRevisionId).execute();
+    
+    		final RevisionId[] revisionsSinceTimestamp = DataGovUk.revisions(sinceTimestamp).execute();
+    
+    		final DatasetName[] datasetNamesByLinkedFrom = DataGovUk.datasetRelationshipsByDatasetName((DatasetName) datasetName, linked_from).execute();
+    
+    		final DatasetId[] datasetIdsLinkedFrom = DataGovUk.datasetRelationshipsByDatasetId(datasetId, linked_from).execute();
+    	}
+    }
+
+This is in the class in `Example2` in the package `uk.nhs.hdn.ckan.api`.
+
+### Search Requests
+
+Search requests are quite complex. There follow the same pattern as other API methods, but take three parameters:-
+
+* `searchCriteria` - zero or more clauses to match. Multiple clauses to match are treated as an AND.
+* `offset` - the CKAN API returns paged results. This specifies the first row to be returned.
+* `limit` - the maximum number of rows to return (values over 1000 are clamped to 1000).
+
+Interestingly, the offset and limit are implemented internally as search criteria by CKAN. For convenience,  there are two constants in `UnsignedLongSearchCriterion` to deal with useful values for offset and limit:-
+
+* `MinimumOffset`
+* `MaximumLimit`
+
+This design by CKAN means that one may have to issue the same search criteria more than once, interpreting the previous search response to see if one should increase the offset (and optionally reduce the limit). Such a design works well for a web page, but less well for a regular client. It is also not clear if the search results between requests are consistent (eg 'pages' of results don't get introduced) and stably sorted.
+
+The search criteria uses a Humane Interface Design. One creates an instance of a `SearchCriterion` and `ands` clauses on to it. For convenience, common search criterion creating methods are in `StringSearchCriterion`:-
+
+    ...
+    
+    // Note that this is highly unlikely to match anything!
+    final SearchCriteria<Dataset> datasetSearchCriteria = datasetAnySearchCriterion("health").and(datasetAuthorSearchCriterion("Joe Bloggs")).and(datasetGroupsSearchCriterion("PCTs"));
+    
+    ...
+
+Instead of using the direct search queries, we've wrapped up the iterative calling in something we call a `SearchDelegate`. So, to search for datasets and get results by name is really easy:-
+
+    ...
+    
+    final SearchDelegate<DatasetName,Dataset> datasetNameDatasetSearchDelegate = DataGovUk.datasetNameSearchDelegate();
+    final DatasetName[] datasetNames = datasetNameDatasetSearchDelegate.allResults(datasetSearchCriteria);
+    
+    ...
+
+The search delegate object is similar to the `ApiMethod` early - it is expensive to set up (but not terribly so) and so can be re-used by any number of threads.
+
+One can also get the results as Dataset UUIDs:-
+
+    ...
+    
+    final DatasetId[] datasetIds = DataGovUk.datasetIdSearchDelegate().allResults(datasetSearchCriteria);
+    
+    ...
+
+This also shows how you don't need to keep the instance of the search delegate.
+
+Similarly, it's also possible to search this way for resources:-
+
+    ...
+    
+    final ResourceId[] someExcelResources = DataGovUk.resourceSearchDelegate().allResults(resourceFormatSearchCriterion("XLS"));
+    
+    ...
+
+However, the quality of this data is pretty poor (the search above won't return all kinds of Excel spreadsheet, as multiple bits of text have been entered).
+
+Putting it altogether as code:-
+
+    package uk.nhs.hdn.ckan.api;
+    
+    import uk.nhs.hdn.ckan.api.search.SearchCriteria;
+    import uk.nhs.hdn.ckan.api.search.searchDelegates.SearchDelegate;
+    import uk.nhs.hdn.ckan.domain.Dataset;
+    import uk.nhs.hdn.ckan.domain.ids.DatasetId;
+    import uk.nhs.hdn.ckan.domain.ids.ResourceId;
+    import uk.nhs.hdn.ckan.domain.uniqueNames.DatasetName;
+    import uk.nhs.hdn.common.http.client.exceptions.CorruptResponseException;
+    import uk.nhs.hdn.common.http.client.exceptions.CouldNotConnectHttpException;
+    import uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException;
+    
+    import static uk.nhs.hdn.ckan.api.ConcreteCkanApi.DataGovUk;
+    import static uk.nhs.hdn.ckan.api.search.StringSearchCriterion.*;
+    
+    public class Example3
+    {
+    	public void example() throws UnacceptableResponseException, CouldNotConnectHttpException, CorruptResponseException
+    	{
+    		// Note that this is highly unlikely to match anything!
+    		final SearchCriteria<Dataset> datasetSearchCriteria = datasetAnySearchCriterion("health").and(datasetAuthorSearchCriterion("Joe Bloggs")).and(datasetGroupsSearchCriterion("PCTs"));
+    		final SearchDelegate<DatasetName,Dataset> datasetNameDatasetSearchDelegate = DataGovUk.datasetNameSearchDelegate();
+    		final DatasetName[] datasetNames = datasetNameDatasetSearchDelegate.allResults(datasetSearchCriteria);
+    
+    		final DatasetId[] datasetIds = DataGovUk.datasetIdSearchDelegate().allResults(datasetSearchCriteria);
+    
+    		final ResourceId[] someExcelResources = DataGovUk.resourceSearchDelegate().allResults(resourceFormatSearchCriterion("XLS"));
+    	}
+    }
+
+
+This is in the class `Example3` in the package `uk.nhs.hdn.ckan.api`.
+
+The generic nature of the search delegate lets you create generic search code for different types of data...
+
+
 # Installing the tools
 
 ## Using the `apt` repository
