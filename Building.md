@@ -6,6 +6,10 @@ The build's ultimate output is a secure apt repository. This can be referenced l
 # One-Off Preparation
 The build is supported currently on Mac OS X and Debian/Ubuntu. The preparation ensures build dependencies are present and then clones the git repository to a standard location.
 
+For git, make sure the following is set on all machines:-
+
+    git config --global core.autocrlf false
+
 ## OS Specific
 ### Mac OS X
 Open a terminal and paste at the prompt:-
