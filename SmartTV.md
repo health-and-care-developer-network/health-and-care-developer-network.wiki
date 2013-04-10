@@ -113,5 +113,6 @@ It seems that the SmartTV Alliance will have a lot of work to do to offer a suit
 
 
 ## Useful Links
-<http://www.smarttvradar.com/1407/lg-sharp-and-phillips-form-smart-tv-alliance/>
-<http://stackoverflow.com/questions/12940572/smarttv-development-for-starters>
+
+* <http://www.smarttvradar.com/1407/lg-sharp-and-phillips-form-smart-tv-alliance/>
+* <http://stackoverflow.com/questions/12940572/smarttv-development-for-starters>
