@@ -1,8 +1,8 @@
 # SmartTV for TeleHealth
-SmartTV offers substantial potential for TeleHealth. The television is an ubiquitous, familiar device in the home. Internet connected, with a large, easy ready screen, it is a convenient choice for many vulnerable patients. To better understand its potential, we've explored what it is and how one can develop for it. To put things in context, we've used a sample application we might write: A dementia calendar. This would provide a big visible screen, with prompts and reminders, and include the ability to run short video segments (eg of family reminding the sufferer to take their medication) on timed events. It would also be able to control the television's power, turning it on when a timed event occurred.
+SmartTV offers substantial potential for TeleHealth. The television is an ubiquitous, familiar device in the home. Internet connected, with a large, easily read screen, it is a convenient choice for many vulnerable patients. To better understand its potential, we've explored what it is and how one can develop for it. To help us put things in context, we've used a sample application we might write: A dementia calendar. This would provide a big visible screen, with prompts and reminders, and include the ability to run short video segments (eg of family reminding the sufferer to take their medication) on timed events. It would also be able to control the television's power, turning it on when a timed event occurred.
 
 ## What is Smart TV?
-Like any new technology, Smart TV has many definitions, frequently chosen by those using them to reflect a company's commercial offerings and the definers preference for, or against, them. For us, Smart TV is additional technology that:-
+Like any new technology, Smart TV has many definitions, frequently chosen by those using them to reflect a company's commercial offerings and the definers preference for, or against, them. For us, Smart TV is technology additional to a television that:-
 
 * Provides rich, bi-directional internet access using a television
 * Provides non-trivial software applications (apps) that are displayed one or manipulate the television or its accessories, like remote controls
@@ -17,6 +17,8 @@ Smart TV platforms fall into 3 main kinds:-
 Wikipedia maintains a moderately current list of platforms: <http://en.wikipedia.org/wiki/List_of_notable_Smart_TV_platforms_and_middleware_software>
 
 ### Proprietary Platforms by Manufacturer
+
+These are listed for the major manufacturers available in the UK.
 
 #### Sony
 Sony seems to be transitioning from a twin-track approach to Smart TV take-up, with a proprietary offering based around Yahoo Apps and Google TV, to an open platform based solely on Google TV. Unlike other vendors, Sony's offerings for Google TV use a black box to be directly connected to the television. Sony maintains an active developer program for Google TV, although its offering seems a little weak. Given that Google TV provides a very rich, accessibly developer programme, it seems unlikely that this will change - and that Sony will continue to offer a modicum of resources for bespoke features in their televisions.
@@ -59,6 +61,8 @@ Samsungs' developer programme is the most comprehensive. Their devices support a
 However, there doesn't appear to be a way to run applications in the background, or at start-up.
 
 User opinion is that the SmartTV apps are very slow, and tedious to interact with.
+
+Samsung is also an adopter of the GoogleTV platform.
 
 ### Third-Party Platforms
 
