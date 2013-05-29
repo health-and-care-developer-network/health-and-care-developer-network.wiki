@@ -1,5 +1,5 @@
 # Finding information - the HDN CRDS Metadata Web Service
-To make it easier to find out information about the range of barcodes in use in the NHS, the CRDS Metadata Web Service has been written. It's a simple REST interface with an endpoint at `http://services.developer.nhs.uk/crds/registry/metadata/`. More details on the service are HERE.
+To make it easier to find out information about the registry metadata we capture as part of CRDS, the CRDS Metadata Web Service has been written. It's a simple REST interface with an endpoint at `http://services.developer.nhs.uk/crds/registry/metadata/`.
 
 The service provides a way to find out details (metadata) about the source of patient data. A source is usually a system (or sub-system), known as a repository, which exists inside a provider (such as a NHS trust) which provides a particular kind of patient data - known for want of a better term write now as a 'stuff identifier'. Such stuff might be patient administration records, or end of life care details. The idea is that the absolute minimum of metadata is get - just enough to identify where information is stored, where it has changed and to be able to subscribe to notifications of changes to it.
 
