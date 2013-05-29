@@ -28,3 +28,5 @@ This is the repository for the NHS Commissioning Board's Health and Care Develop
 * [[SmartTV]]
 * CRDS
  * [[CRDS Metadata Client]]
+ * [[CRDS Patient Client]]
+
