@@ -196,20 +196,20 @@ If unsuccessful, the program will produce a stack trace on standard error (`stde
 
 Produces:-
 
-uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException: Unacceptable response because was not a successful 2xx response code, but 404
-	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.guardResponseIsValid(JsonGetHttpResponseUser.java:89)
-	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.response(JsonGetHttpResponseUser.java:61)
-	at uk.nhs.hdn.common.http.client.JavaHttpClient.receive(JavaHttpClient.java:132)
-	at uk.nhs.hdn.common.http.client.JavaHttpClient.get(JavaHttpClient.java:101)
-	at uk.nhs.hdn.common.http.client.json.JsonApiMethod.execute(JsonApiMethod.java:47)
-	at uk.nhs.hdn.crds.registry.client.ConcreteCrdsRestApi$1.execute(ConcreteCrdsRestApi.java:78)
-	at uk.nhs.hdn.crds.registry.client.ConcreteCrdsRestApi$1.execute(ConcreteCrdsRestApi.java:71)
-	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.execute(PatientRecordStoreConsoleEntryPoint.java:98)
-	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.execute(PatientRecordStoreConsoleEntryPoint.java:90)
-	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:354)
-	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:68)
-	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:62)
-	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.main(PatientRecordStoreConsoleEntryPoint.java:51)
+    uk.nhs.hdn.common.http.client.exceptions.UnacceptableResponseException: Unacceptable response because was not a successful 2xx response code, but 404
+    	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.guardResponseIsValid(JsonGetHttpResponseUser.java:89)
+    	at uk.nhs.hdn.common.http.client.json.JsonGetHttpResponseUser.response(JsonGetHttpResponseUser.java:61)
+    	at uk.nhs.hdn.common.http.client.JavaHttpClient.receive(JavaHttpClient.java:132)
+    	at uk.nhs.hdn.common.http.client.JavaHttpClient.get(JavaHttpClient.java:101)
+    	at uk.nhs.hdn.common.http.client.json.JsonApiMethod.execute(JsonApiMethod.java:47)
+    	at uk.nhs.hdn.crds.registry.client.ConcreteCrdsRestApi$1.execute(ConcreteCrdsRestApi.java:78)
+    	at uk.nhs.hdn.crds.registry.client.ConcreteCrdsRestApi$1.execute(ConcreteCrdsRestApi.java:71)
+    	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.execute(PatientRecordStoreConsoleEntryPoint.java:98)
+    	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.execute(PatientRecordStoreConsoleEntryPoint.java:90)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:354)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:68)
+    	at uk.nhs.hdn.common.commandLine.AbstractConsoleEntryPoint.execute(AbstractConsoleEntryPoint.java:62)
+    	at uk.nhs.hdn.crds.registry.client.patient.PatientRecordStoreConsoleEntryPoint.main(PatientRecordStoreConsoleEntryPoint.java:51)
 
 The exit code is `1`.
 
