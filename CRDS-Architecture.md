@@ -97,6 +97,12 @@ Postgresql is a typical open source database system in widespread use, and, incr
 
 We use Postgresql's native notifications feature, which inform a consumer when data has been changed. We listen for these changes using a Java-based daemon (using Postgresql's JDBC extensions), and route them as simple messages to a queue.
 
+To install the example, simply install the `crds-repository-example` package from our repository. It'll start up all by itself. Then, using a database tool of your choice, eg `psql`, simply add data to the one and only table, `patients` - and see it appear later as events in the registry. The normal credentials are:-
+
+* database: `postgres`
+* user: `postgres`
+* password: `postgres`
+
 #### Windows-based database using SQL Server
 SQL Server is a popular database inside the NHS, despite its high TCO, Windows Server dependencies and poor support of non-Microsoft languages (if you're going to argue with this, than either you don't know your arse from your elbow or you're a naive fool. Please resign from making important IT decisions).
 
@@ -104,12 +110,24 @@ SQL server requires more intrusive changes to be integrated (no real surprise th
 
 Regardless of the increase in difficulty (and so slightly greater cost) in adapting SQL server, it is quite possible to do so.
 
+To install the example, untar the tar ball `crds-repository-example-windows` from our repository. Make sure you've got a local copy of SQL Server / SQL Server Express installed (with the `sa` account enable with SQL server logins and with a password of `password`). Then run the jar file `crds-repository-example-windows-application.jar`:-
+
+    java -jar crds-repository-example-windows-application.jar
+
+This will automatically create the database and start listening for data changes. Using SQL Server Administrator Tools, add data to the `patients` table. After a period of time, events will appear in the registry.
+
+The normal credentials are:-
+
+* Database: `crds`
+* User: `sa`
+* Password: `password`
+
 ## Extending the Design
 
 ### Routing
 Whilst it's not implemented in this design, a production roll-out would require legal and practical separation of the providers from the registry. This is so one can gracefully handle downtime, outages, upgrades and legal separation of concerns (eg data privacy) with minimal impact. The way to do this is for providers to use a local queue which routes (forwards) messages to the central queue: the current design simply sends everything directly to the central queue. Should a need arise for a change in data structures, security rules or the like, then it would be simple to introduce here using a 'pipes and filters' architecture entirely under the provider's control. Such a design can scale almost infinitely to deal with the realities of integration (eg the need for horizontal partitioning because of the vast amount of data being transferred). Note that we see scaling as not just 'pick a product and use it' but as 'change the physical facts of the ground as usage changes'. One can predict, one can model, but one can never be very certain. Messaging designs, more than anything else, are scaled best by being measured heuristically.
 
-### Dead Letter Queues: _"Dead men tell no tails"._
+### Dead Letter Queues: _"Dead men tell no tales"._
 How do you deal with the inevitable bad messages? The classic answer is the dead letter queue. But they don't work in practice. Entire systems have failed because messages that the recipient can't handle are put in a dead letter queue. It fills up over time, and, in extremis, bloats with decay so badly it kills the entire system. Why? Simply, the owner of the dead letter queue - the infrastructure, knows nothing of how to deal with its contents. The recipient knows a bit more - the message is bad - but might not be able to inform the sender in detail. Consequently, the problem's hidden. The right way to deal with such problems is the same way Toyota deal with faulty cars: stop the assembly line. In other words, shutdown until the problem's fixed. It might seem anathema to English managerial thinking, but it might not be the first time that's been the case. After all, there's no longer Rover...
 
 Even better, is to use a gatekeeper to shift the blame back to the sender. If one uses the routing approach above, then the central queue, the recipient of the routed messages, can simply say 'No' - and reject it. It then becomes the responsibility of the sender - the provider - who's best placed to put their house in order. Of course, a lazy provider might simply not want to - but stream event processing (see below) could be used to find, erm, repeat offenders...
@@ -125,6 +143,12 @@ The current design uses a simple queue. A queue is a first-in, first-out constru
 * Correlating changes and trends;
 * Understanding the size, scale and scope of patient data, and how it changes, by the minute;
 * Correlating 'bursts' of data change to identify patients at risk and likely to be re-admitted
+
+All these scenarios can be handled using subscriptions. Instead of first-in, first-out, we have first-in to many-out. The registry becomes just one of the many - a subscriber.
+
+So how do we subscribe? When we publish our messages, we ensure that they have the main identifiers as meta-data headers - application-properties in AMQP-speak. In current NHS systems, these are placed in inside the payload, wrongly, - in our solution, we prominently put them on the envelope.
+
+Each key can be thought of as a separate axis - giving rise to the concept of a tuplespace (the keys form a tuple). However, unlikely a classic tuplespace, there's the equivalent of a queue at every point, giving what I call a queued tuplespace - a powerful design capable of serving many, many needs. And trivial to implement with modern technology.
 
 ### Stream Event Processing
 Imagine that we want to rapidly respond to a pattern of deaths related to discharges from A&E within 24 hours (or less dramatically, ambulance call outs). We could load up all our data in a big data warehouse every three months, and 'hunt' for patterns. But it's far more effective, and response, to hunt for patterns in the _stream_ of messages as they pass through the queue. This is known as 'stream event processing'. A near analog is the way a bass boost filter works on a hi-fi. It records the frequency and amplitude of the music passing through it over a small amount of time. If the pattern matches, then it changes the signal. A stream event processor looks for a particular sequence of events, separated by or within a certain window of time (known as a 'sliding window').
