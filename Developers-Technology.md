@@ -1,4 +1,4 @@
-We currently the following to provide the development and other environments:-
+We currently use the following to provide the development and other environments:-
 
 * Windows Azure Services
 * Github _see ([[Source Control]])_
