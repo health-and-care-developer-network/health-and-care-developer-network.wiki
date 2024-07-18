@@ -1,18 +1,6 @@
 # NHS Numbers
 NHS Numbers are used to uniquely identify patients in the NHS. There have been several formats used since the NHS was established. For at least the last decade, all NHS Numbers have been 10 digits long.
 
-To make it possible for both people and computers to use NHS numbers in both written and electronic records, they are internally self-consistent: they have a check digit at the end. HDN has developed a client and java code library to make it easier to model them in software.
-
-To understand the sorts of domain rules to apply, have a look at the pop-out section to the LEFT|RIGHT.
-
-## Overview of the format of a NHS Number
-* NHS Numbers are 10 digits long.
-* They consist solely of the numerals 0 through 9.
-* The digits are numbered from left to right.
-* The first digit is number 1, not 0, as most Java, C or .NET programmers might expect
-* The final digit, 10, is the check digit.
-* Some combinations of the first 9 digits are impermissible.
-
 For convenience, we've written an open source java client that implements some of these rules. The client is such that it can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decreasing convenience, are:-
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
