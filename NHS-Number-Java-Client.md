@@ -1,12 +1,12 @@
 # NHS Numbers
 NHS Numbers are used to uniquely identify patients in the NHS.
 
-We've written an open source java client that implements some of these rules. The client can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices are:
+We've written an open-source Java client that implements some of these rules. The client can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a Java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices are:
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
 * a tar ball
-* a standalone java jar, with all dependencies included, suitable for execution or as a library
-* a set of java code libraries with source
+* a standalone Java jar, with all dependencies included, suitable for execution or as a library
+* a set of Java code libraries with source
 * forking from github
 
 See below for instructions on how to install one of these.
@@ -105,7 +105,7 @@ We get an exit code of `1` and a stack trace explanation on standard error (`std
     	at uk.nhs.hdn.number.client.HdnNumberClientConsoleEntryPoint.generateNhsNumberWithCheckDigit(HdnNumberClientConsoleEntryPoint.java:86)
     	... 5 more
 
-The stack trace gives a hint at how the java library might work - we can look at that latter.
+The stack trace gives a hint at how the Java library might work - we can look at that latter.
 
 It's worth pointing out that separators and anything not a digit is not allowed. For instance,
 
@@ -182,7 +182,7 @@ Gives
     1
 
 
-## Using the java library to make requests programmatically
+## Using the Java library to make requests programmatically
 
 If you've downloaded:
 
@@ -199,7 +199,7 @@ This list may change. To find the most up-to-date list, either extract META-INF/
 
 ### Modelling NHS Numbers
 
-The 'guts' of the java library's API is the class `NhsNumber`. It's in the package `uk.nhs.hdn.number`.
+The 'guts' of the Java library's API is the class `NhsNumber`. It's in the package `uk.nhs.hdn.number`.
 
 The simplest way to create NhsNumber is to use the static `valueOf` method:-
 
@@ -365,6 +365,6 @@ _*Note:* The source is designed to be compiled using Java 7, in particular `java
 ##Forking and Hacking on GitHub
 It's very hard to write superb libraries for others to use 'in a vacuum'. The very best libraries are always extracted from real, working systems. (To some extent, this explains the exceedingly poor design of many java-supplied packages, such as collections, and the excellent third-party replacements (eg from Google)). A good counter to this is to see code as suitable to be forked, changed and shared for your projects. This is what we want with the HDN code. Without your efforts, and changes for your environments, we can't improve things. 
 
-One can see the impact of the vacuum in this code. In many places, the Java code exposes fields as public final values. There are types which do no more than wrap strings. For those brought up used to 'bean-style' java programming, this might seem odd. However, it makes it far easier for you to find the place for your functionality, and add it. We can't encapsulate properties and provide behaviours as methods as we don't know your use cases - but we don't want to commit to an anaemic domain full of getters and setters that do nothing but add noise. Indeed, we don't want setters - we want you to use immutability, and constructor injection. Treat the arrays as immutable, and the collections, and it becomes simple to work with.
+One can see the impact of the vacuum in this code. In many places, the Java code exposes fields as public final values. There are types which do no more than wrap strings. For those brought up used to 'bean-style' Java programming, this might seem odd. However, it makes it far easier for you to find the place for your functionality, and add it. We can't encapsulate properties and provide behaviours as methods as we don't know your use cases - but we don't want to commit to an anaemic domain full of getters and setters that do nothing but add noise. Indeed, we don't want setters - we want you to use immutability, and constructor injection. Treat the arrays as immutable, and the collections, and it becomes simple to work with.
 
 We'd encourage you to fork from github. The repository is at `https://github.com/health-and-care-developer-network/health-and-care-developer-network`. Take a look at [[Building]] to see how to get using it.
