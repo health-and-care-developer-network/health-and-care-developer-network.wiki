@@ -195,9 +195,9 @@ You can either add the `hdn-number-client.jar` as is (simple option), or, for mo
 
 * number
 * common-digits
-* and the third-party library `annotations.jar`. This is a compile-time only dependency.
+* and the third-party library `annotations.jar`, which is a compile-time only dependency.
 
-This list may change. To find the most up-to-date list, either extract META-INF/MANIFEST.MF from `hdn-number-client.jar` and read the `Class-Path` entry, or open the IntelliJ project (`source/subprojects.ipr`) and look at the dependencies of the module `dbs-request-client` (sensibly, module names match jar names and source zip names). Note that you'll not need the `common-commandLine` module (jar) or `jopt-simple` library.
+This list may change. To find the most up-to-date list, either extract META-INF/MANIFEST.MF from `hdn-number-client.jar` and read the `Class-Path` entry, or open the IntelliJ project (`source/subprojects.ipr`) and look at the dependencies of the module `dbs-request-client` (module names match jar names and source zip names). Note that you'll not need the `common-commandLine` module (jar) or `jopt-simple` library.
 
 ### Modelling NHS Numbers
 
