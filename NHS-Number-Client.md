@@ -1,7 +1,7 @@
 # NHS Numbers
 NHS Numbers are used to uniquely identify patients in the NHS. There have been several formats used since the NHS was established. For at least the last decade, all NHS Numbers have been 10 digits long.
 
-For convenience, we've written an open source java client that implements some of these rules. The client is such that it can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices, in order of decreasing convenience, are:-
+For convenience, we've written an open source java client that implements some of these rules. The client is such that it can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices are:
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
 * A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
@@ -13,17 +13,15 @@ See below for instructions on how to install one of these.
 
 
 # Making Requests
-The best way to get going is to use the command line. We'll look later on how to create requests programmatically using the java library.
 
 ## Using the command line client to make requests
-The way you do this varies depending on what you used above:-
 
 * If you've installed the `deb` package or the tar ball, you'll have the program `hdn-number-client` on your `PATH`. To use it, open a terminal console and type `hdn-number-client`. It takes standard POSIX options.
 * If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-number-client.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-number-client ...` you can substitute `java -jar hdn-number-client.jar ...`
 * If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.number.client.HdnNumberClientConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
 
 ### Checking everything's OK
-Before we get going, let's check that everything works as expected. Run the command `hdn-number-client --help` (remember to substitute `java -jar hdn-number-client.jar` if you need to). You should see a list of supported options. At the time of writing, it looks like this:-
+Before we get going, let's check that everything works as expected. Run the command `hdn-number-client --help` (remember to substitute `java -jar hdn-number-client.jar` if you need to). You should see a list of supported options:
     
     Option                              Description              
     ------                              -----------              
