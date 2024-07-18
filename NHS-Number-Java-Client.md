@@ -1,13 +1,13 @@
 # NHS Numbers
 NHS Numbers are used to uniquely identify patients in the NHS.
 
-We've written an open source java client that implements some of these rules. The client is such that it can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices are:
+We've written an open source java client that implements some of these rules. The client can be used either as a standalone program (in which case, it produces results in TSV format for ease of use with standard POSIX tools) or as a java library (jar). To make things as easy as possible, we've also written some wrappers for POSIX and Debian/Ubuntu. Your choices are:
 
 * Debian/Ubuntu `deb` packages, hosted in our `apt` repository at `http://services.developer.nhs.uk/repositories/apt/hdn/`
-* A tar ball, which contains a complete file system to untar over your root `/`. These should work on any POSIX system, including Mac OS X and Cygwin.
-* A standalone java jar, with all dependencies included, suitable for execution or as a library
-* A set of java code libraries with source
-* Forking from github
+* a tar ball
+* a standalone java jar, with all dependencies included, suitable for execution or as a library
+* a set of java code libraries with source
+* forking from github
 
 See below for instructions on how to install one of these.
 
@@ -17,7 +17,7 @@ See below for instructions on how to install one of these.
 ## Using the command line client to make requests
 
 * If you've installed the `deb` package or the tar ball, you'll have the program `hdn-number-client` on your `PATH`. To use it, open a terminal console and type `hdn-number-client`. It takes standard POSIX options.
-* If you've installed the standalone jar file, you'll need to run commands from the from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-number-client.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-number-client ...` you can substitute `java -jar hdn-number-client.jar ...`
+* If you've installed the standalone jar file, you'll need to run commands from the folder you downloaded the file to. Open a terminal console and change folder to the folder it is in. Type `java -jar hdn-number-client.jar`. It takes the same standard POSIX options as the program above. For the rest of this document, wherever you see `hdn-number-client ...` you can substitute `java -jar hdn-number-client.jar ...`
 * If you've downloaded or forked source from github, you can use IntelliJ to run the main class. Open `source\subprojects.ipr` and run the main class `uk.nhs.hdn.number.client.HdnNumberClientConsoleEntryPoint`. There are already some sample configurations set up for you to debug in IntelliJ. If you don't have or use IntelliJ (and really should) then you can open in Eclipse or NetBeans. You'll need to add the libraries 'annotations' (`library/annotations/VERSION/annotations.jar`) and 'jopt-simple' (`library/jopt-simple/VERSION/jopt-simple-VERSION.jar`) to the class path.
 
 ### Checking everything's OK
@@ -58,9 +58,7 @@ Let's run `hdn-number-client --version`:-
     
     Written by Raphael Cohn (raphael.cohn@stormmq.com)
 
-Standard GNU-like stuff. It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
-
-If instead it says `unknown version` then it means you're using code you've compiled yourself or wasn't released 'officially'.
+It's worth understanding the version number, in this case, `2013.03.01.1537-development`. The part before the hyphen is the timestamp of the last git check in used to build the binary - you should be able to find it using `git log`. Additionally, this should match the version of the `deb` package. The part after is the git branch the code was built from. Usually this will be either `development` or `master`.
 
 ### Calculating a Check Digit
 If you've got 9 digits, then you have a nearly valid NHS number. To use it in other systems, you'll need all 10 digits - you need to calculate the check digit.
@@ -186,12 +184,12 @@ Gives
 
 ## Using the java library to make requests programmatically
 
-The way you do this varies depending on what you used above:-
+If you've downloaded:
 
-* If you've downloaded or forked source from github, you can use IntelliJ. Open `source/subprojects.ipr` and start hacking.
-* If you've downloaded the jars (and source zips), create a project or add them to an existing project in your favourite IDE (if it isn't IntelliJ, then switch now).
+* or forked source from github, you can use IntelliJ, by opening `source/subprojects.ipr` and start hacking
+* the jars (and source zips), create a project or add them to an existing project in your favourite IDE (if it isn't IntelliJ, then switch now)
 
-You can either add the `hdn-number-client.jar` as is (simple option), or, for more refinement and better integration with other HDN tools, its dependent jar files:-
+You can either add the `hdn-number-client.jar` as is (simple option), or, for more refinement and better integration with other HDN tools, its dependent jar files:
 
 * number
 * common-digits
